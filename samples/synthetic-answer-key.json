@@ -1,0 +1,91 @@
+{
+  "note": "Answer key for the synthetic sample. Every name, journal and DOI is invented.",
+  "totalUniquePapers": 133,
+  "wosRecords": 125,
+  "scopusRecords": 93,
+  "overlapping": 85,
+  "overlappingWithoutDoiInScopus": 12,
+  "communities": [
+    {
+      "id": "A",
+      "keywords": [
+        "teacher noticing",
+        "professional vision",
+        "video clubs",
+        "preservice teachers",
+        "classroom observation",
+        "mathematics teacher education",
+        "teachers noticing",
+        "behaviour"
+      ],
+      "authors": [
+        "HANSEN E",
+        "ORTIZ D",
+        "VISSER L",
+        "PRICE J",
+        "MOREAU C",
+        "BECKER L",
+        "SILVA A",
+        "NOVAK P",
+        "REYES M",
+        "LARSEN I"
+      ]
+    },
+    {
+      "id": "B",
+      "keywords": [
+        "mathematics anxiety",
+        "working memory",
+        "achievement",
+        "self-efficacy",
+        "primary school",
+        "attitudes",
+        "math anxiety",
+        "behavior"
+      ],
+      "authors": [
+        "WALKER H",
+        "SCHMIDT J",
+        "CHEN W",
+        "MURPHY S",
+        "WANG L",
+        "FISCHER M",
+        "PATEL R",
+        "ZHOU Y",
+        "KELLY A",
+        "BRAUN F"
+      ]
+    },
+    {
+      "id": "C",
+      "keywords": [
+        "lesson study",
+        "professional development",
+        "teacher collaboration",
+        "curriculum",
+        "knowledge for teaching",
+        "lesson study (LS)",
+        "professional-development",
+        "Japan"
+      ],
+      "authors": [
+        "TANAKA Y",
+        "SATO H",
+        "NGUYEN TL",
+        "PHAM VD",
+        "MILLER G",
+        "YAMADA A",
+        "VO TB",
+        "KOBAYASHI R",
+        "DAVIS O",
+        "HOANG M"
+      ]
+    }
+  ],
+  "bridgeAuthor": "TRAN M",
+  "risingAuthor": "LE H",
+  "isolatedStar": "OKAFOR C",
+  "hiddenConnector": "BERGSTROM K",
+  "highlyCitedButLocallyUncited": "Achievement and mathematics anxiety: a longitudinal study",
+  "policyBroker": "BERGSTROM K (few citations, many policy mentions, ties to a ministry)"
+}

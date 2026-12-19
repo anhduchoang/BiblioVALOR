@@ -1,0 +1,3893 @@
+FN Synthetic sample in Clarivate Web of Science plain text layout
+VR 1.0
+PT J
+AU Silva, A
+   Hansen, E
+   Reyes, M
+AF Silva, Ana
+   Hansen, Emma
+   Reyes, Miguel
+TI How video clubs shapes professional vision in practice
+SO JOURNAL OF TEACHER VISION STUDIES
+LA English
+DT Review
+DE video clubs; professional vision; classroom observation; mathematics teacher education
+AB This synthetic abstract describes a study on video clubs, professional vision, classroom observation, mathematics teacher education.
+C1 [Silva, Ana] Minist Educ Culture & Sci, Dept Teacher Policy, The Hague, Netherlands.
+   [Hansen, Emma; Reyes, Miguel] Univ Northfield, Sch Educ, Boston, MA 02115 USA.
+CR Shulman LS, 1986, EDUC RESEARCHER, V15, P4, DOI 10.3102/0013189X015002004
+NR 1
+TC 145
+Z9 147
+PY 2013
+VL 13
+IS 4
+BP 289
+EP 303
+DI 10.99999/synth.1000
+UT WOS:SYNTH000000
+ER
+PT J
+AU Zhou, Y
+   Fischer, M
+AF Zhou, Yan
+   Fischer, Mia
+TI The role of attitudes in primary school
+SO EDUCATIONAL MIND REVIEW
+LA English
+DT Article
+DE attitudes; primary school; mathematics anxiety
+AB This synthetic abstract describes a study on attitudes, primary school, mathematics anxiety.
+C1 [Zhou, Yan] Rhine Valley Univ, Inst Educ Sci, Bonn, Germany.
+   [Fischer, Mia] East Lake Normal Univ, Sch Educ, Wuhan, Peoples R China.
+NR 0
+TC 92
+Z9 94
+PY 2013
+VL 13
+IS 4
+BP 69
+EP 83
+DI 10.99999/synth.1001
+UT WOS:SYNTH000001
+ER
+PT J
+AU Hoang, M
+   Yamada, A
+AF Hoang, Mai
+   Yamada, Aoi
+TI Knowledge for teaching as a route to teacher collaboration
+SO JOURNAL OF COLLABORATIVE TEACHER LEARNING
+LA English
+DT Article
+DE knowledge for teaching; teacher collaboration; curriculum; professional development
+AB This synthetic abstract describes a study on knowledge for teaching, teacher collaboration, curriculum, professional development.
+C1 [Hoang, Mai] Univ Greenhill, Coll Educ, Austin, TX 78712 USA.
+   [Yamada, Aoi] Kanto Univ Educ, Grad Sch Educ, Tokyo, Japan.
+NR 0
+TC 33
+Z9 35
+PY 2013
+VL 13
+IS 2
+BP 242
+EP 256
+DI 10.99999/synth.1002
+UT WOS:SYNTH000002
+ER
+PT J
+AU Larsen, I
+   Becker, L
+AF Larsen, Ida
+   Becker, Lukas
+TI Developing professional vision through classroom observation
+SO JOURNAL OF TEACHER VISION STUDIES
+LA English
+DT Article
+DE professional vision; classroom observation; mathematics teacher education; mathematics education
+AB This synthetic abstract describes a study on professional vision, classroom observation, mathematics teacher education, mathematics education.
+C1 [Larsen, Ida; Becker, Lukas] Univ Northfield, Sch Educ, Boston, MA 02115 USA.
+CR Ball DL, 2008, J TEACH EDUC, V59, P389, DOI 10.1177/0022487108324554
+NR 1
+TC 53
+Z9 55
+PY 2013
+VL 13
+IS 2
+BP 280
+EP 294
+DI 10.99999/synth.1003
+UT WOS:SYNTH000003
+ER
+PT J
+AU Chen, W
+   Murphy, S
+   Braun, F
+   Zhou, Y
+AF Chen, Wei
+   Murphy, Sean
+   Braun, Felix
+   Zhou, Yan
+TI The role of achievement in mathematics anxiety
+SO JOURNAL OF NUMERICAL COGNITION AND LEARNING
+LA English
+DT Article
+DE achievement; mathematics anxiety; attitudes; math anxiety; mathematics education
+AB This synthetic abstract describes a study on achievement, mathematics anxiety, attitudes, math anxiety, mathematics education.
+C1 [Chen, Wei] Univ Westbridge, Dept Psychol, Leeds, England.
+   [Murphy, Sean] Rhine Valley Univ, Inst Educ Sci, Bonn, Germany.
+   [Braun, Felix; Zhou, Yan] East Lake Normal Univ, Sch Educ, Wuhan, Peoples R China.
+NR 0
+TC 49
+Z9 51
+PY 2013
+VL 13
+IS 3
+BP 230
+EP 244
+DI 10.99999/synth.1004
+UT WOS:SYNTH000004
+ER
+PT J
+AU Miller, G
+   Tanaka, Y
+   Nguyen, TL
+AF Miller, Grace
+   Tanaka, Yuki
+   Nguyen, Thi Lan
+TI Professional development in schools: lessons for curriculum
+SO JOURNAL OF COLLABORATIVE TEACHER LEARNING
+LA English
+DT Article
+DE professional development; curriculum; lesson study; teacher collaboration; qualitative research
+AB This synthetic abstract describes a study on professional development, curriculum, lesson study, teacher collaboration, qualitative research.
+C1 [Miller, Grace] Central Vietnam Univ, Fac Math Educ, Da Nang, Vietnam.
+   [Tanaka, Yuki] Univ Greenhill, Coll Educ, Austin, TX 78712 USA.
+   [Nguyen, Thi Lan] Kanto Univ Educ, Grad Sch Educ, Tokyo, Japan.
+NR 0
+TC 117
+Z9 119
+PY 2013
+VL 13
+IS 1
+BP 93
+EP 107
+DI 10.99999/synth.1005
+UT WOS:SYNTH000005
+ER
+PT J
+AU Fischer, M
+   Murphy, S
+AF Fischer, Mia
+   Murphy, Sean
+TI Achievement and mathematics anxiety: a longitudinal study
+SO EDUCATIONAL MIND REVIEW
+LA English
+DT Article
+DE achievement; mathematics anxiety; primary school; working memory
+AB This synthetic abstract describes a study on achievement, mathematics anxiety, primary school, working memory.
+C1 [Fischer, Mia] Rhine Valley Univ, Inst Educ Sci, Bonn, Germany.
+   [Murphy, Sean] Univ Westbridge, Dept Psychol, Leeds, England.
+CR Ashcraft MH, 2002, CURR DIR PSYCHOL SCI, V11, P181, DOI 10.1111/1467-8721.00196
+NR 1
+TC 950
+Z9 952
+PY 2013
+VL 13
+IS 4
+BP 268
+EP 282
+DI 10.99999/synth.1126
+UT WOS:SYNTH000006
+ER
+PT J
+AU Larsen, I
+   Moreau, C
+   Ortiz, D
+   Becker, L
+AF Larsen, Ida
+   Moreau, Claire
+   Ortiz, Daniel
+   Becker, Lukas
+TI Supporting classroom observation with teacher noticing
+SO INTERNATIONAL REVIEW OF MATHEMATICS TEACHING
+LA English
+DT Article
+DE classroom observation; teacher noticing; mathematics teacher education; teachers noticing
+AB This synthetic abstract describes a study on classroom observation, teacher noticing, mathematics teacher education, teachers noticing.
+C1 [Larsen, Ida] Lakeside Univ, Inst Teacher Educ, Utrecht, Netherlands.
+   [Moreau, Claire; Ortiz, Daniel; Becker, Lukas] Univ Northfield, Sch Educ, Boston, MA 02115 USA.
+CR Larsen I, 2013, J TEACH VIS STUD, V13, P280, DOI 10.99999/synth.1003
+   Miller G, 2013, J COLLAB TEACH LEARN, V13, P93, DOI 10.99999/synth.1005
+NR 2
+TC 67
+Z9 69
+PY 2014
+VL 14
+IS 1
+BP 18
+EP 32
+DI 10.99999/synth.1006
+UT WOS:SYNTH000007
+ER
+PT J
+AU Schmidt, J
+   Wang, L
+   Kelly, A
+AF Schmidt, Jonas
+   Wang, Li
+   Kelly, Aoife
+TI Effects of self-efficacy on mathematics anxiety
+SO JOURNAL OF NUMERICAL COGNITION AND LEARNING
+LA English
+DT Article
+DE self-efficacy; mathematics anxiety; working memory; behavior
+AB This synthetic abstract describes a study on self-efficacy, mathematics anxiety, working memory, behavior.
+C1 [Schmidt, Jonas] East Lake Normal Univ, Sch Educ, Wuhan, Peoples R China.
+   [Wang, Li] Univ Westbridge, Dept Psychol, Leeds, England.
+   [Kelly, Aoife] Rhine Valley Univ, Inst Educ Sci, Bonn, Germany.
+CR Larsen I, 2013, J TEACH VIS STUD, V13, P280, DOI 10.99999/synth.1003
+   Zhou Y, 2013, EDUC MIND REV, V13, P69, DOI 10.99999/synth.1001
+   Chen W, 2013, J NUMER COGN LEARN, V13, P230, DOI 10.99999/synth.1004
+NR 3
+TC 29
+Z9 31
+PY 2014
+VL 14
+IS 1
+BP 62
+EP 76
+DI 10.99999/synth.1007
+UT WOS:SYNTH000008
+ER
+PT J
+AU Nguyen, TL
+   Tanaka, Y
+   Yamada, A
+   Davis, O
+AF Nguyen, Thi Lan
+   Tanaka, Yuki
+   Yamada, Aoi
+   Davis, Owen
+TI Teachers learning teacher collaboration via professional development
+SO ASIAN PACIFIC MATHEMATICS EDUCATION
+LA English
+DT Article
+DE teacher collaboration; professional development; lesson study; lesson study (LS); Japan; teachers
+AB This synthetic abstract describes a study on teacher collaboration, professional development, lesson study, lesson study (LS), Japan, teachers.
+C1 [Nguyen, Thi Lan; Tanaka, Yuki] Central Vietnam Univ, Fac Math Educ, Da Nang, Vietnam.
+   [Yamada, Aoi] Kanto Univ Educ, Grad Sch Educ, Tokyo, Japan.
+   [Davis, Owen] Univ Greenhill, Coll Educ, Austin, TX 78712 USA.
+CR Hoang M, 2013, J COLLAB TEACH LEARN, V13, P242, DOI 10.99999/synth.1002
+   Miller G, 2013, J COLLAB TEACH LEARN, V13, P93, DOI 10.99999/synth.1005
+   Zhou Y, 2013, EDUC MIND REV, V13, P69, DOI 10.99999/synth.1001
+   Ball DL, 2008, J TEACH EDUC, V59, P389, DOI 10.1177/0022487108324554
+NR 4
+TC 57
+Z9 59
+PY 2014
+VL 14
+IS 3
+BP 225
+EP 239
+DI 10.99999/synth.1008
+UT WOS:SYNTH000009
+ER
+PT J
+AU Novak, P
+   Becker, L
+   Tran, M
+AF Novak, Petra
+   Becker, Lukas
+   Tran, Minh
+TI Developing classroom observation through preservice teachers
+SO INTERNATIONAL REVIEW OF MATHEMATICS TEACHING
+LA English
+DT Article
+DE classroom observation; preservice teachers; teacher noticing
+AB This synthetic abstract describes a study on classroom observation, preservice teachers, teacher noticing.
+C1 [Novak, Petra; Becker, Lukas] Lakeside Univ, Inst Teacher Educ, Utrecht, Netherlands.
+   [Tran, Minh] Central Vietnam Univ, Fac Math Educ, Da Nang, Vietnam.
+CR Silva A, 2013, J TEACH VIS STUD, V13, P289, DOI 10.99999/synth.1000
+   Larsen I, 2013, J TEACH VIS STUD, V13, P280, DOI 10.99999/synth.1003
+NR 2
+TC 100
+Z9 102
+PY 2014
+VL 14
+IS 4
+BP 91
+EP 105
+DI 10.99999/synth.1009
+UT WOS:SYNTH000010
+ER
+PT J
+AU Walker, H
+   Patel, R
+AF Walker, Hannah
+   Patel, Ravi
+TI Effects of attitudes on working memory
+SO JOURNAL OF NUMERICAL COGNITION AND LEARNING
+LA English
+DT Article
+DE attitudes; working memory; mathematics anxiety; self-efficacy
+AB This synthetic abstract describes a study on attitudes, working memory, mathematics anxiety, self-efficacy.
+C1 [Walker, Hannah; Patel, Ravi] Univ Westbridge, Dept Psychol, Leeds, England.
+CR Zhou Y, 2013, EDUC MIND REV, V13, P69, DOI 10.99999/synth.1001
+   Miller G, 2013, J COLLAB TEACH LEARN, V13, P93, DOI 10.99999/synth.1005
+   Chen W, 2013, J NUMER COGN LEARN, V13, P230, DOI 10.99999/synth.1004
+NR 3
+TC 23
+Z9 25
+PY 2014
+VL 14
+IS 1
+BP 199
+EP 213
+DI 10.99999/synth.1010
+UT WOS:SYNTH000011
+ER
+PT J
+AU Nguyen, TL
+   Pham, VD
+   Miller, G
+   Vo, TB
+AF Nguyen, Thi Lan
+   Pham, Van Duc
+   Miller, Grace
+   Vo, Thanh Binh
+TI Building teacher collaboration through curriculum
+SO ASIAN PACIFIC MATHEMATICS EDUCATION
+LA English
+DT Article
+DE teacher collaboration; curriculum; knowledge for teaching; qualitative research
+AB This synthetic abstract describes a study on teacher collaboration, curriculum, knowledge for teaching, qualitative research.
+C1 [Nguyen, Thi Lan] Minist Educ & Training, Dept Teacher Management, Hanoi, Vietnam.
+   [Pham, Van Duc] Kanto Univ Educ, Grad Sch Educ, Tokyo, Japan.
+   [Miller, Grace] Central Vietnam Univ, Fac Math Educ, Da Nang, Vietnam.
+   [Vo, Thanh Binh] Univ Greenhill, Coll Educ, Austin, TX 78712 USA.
+CR Miller G, 2013, J COLLAB TEACH LEARN, V13, P93, DOI 10.99999/synth.1005
+   Silva A, 2013, J TEACH VIS STUD, V13, P289, DOI 10.99999/synth.1000
+   Shulman LS, 1986, EDUC RESEARCHER, V15, P4, DOI 10.3102/0013189X015002004
+NR 3
+TC 46
+Z9 48
+PY 2014
+VL 14
+IS 1
+BP 164
+EP 178
+DI 10.99999/synth.1011
+UT WOS:SYNTH000012
+ER
+PT J
+AU Okafor, C
+AF Okafor, Chidi
+TI Exploring mathematics anxiety and achievement among pupils
+SO EDUCATIONAL MIND REVIEW
+LA English
+DT Article
+DE mathematics anxiety; achievement; working memory; teachers
+AB This synthetic abstract describes a study on mathematics anxiety, achievement, working memory, teachers.
+C1 [Okafor, Chidi] Univ Westbridge, Dept Psychol, Leeds, England.
+CR Silva A, 2013, J TEACH VIS STUD, V13, P289, DOI 10.99999/synth.1000
+   Chen W, 2013, J NUMER COGN LEARN, V13, P230, DOI 10.99999/synth.1004
+   Miller G, 2013, J COLLAB TEACH LEARN, V13, P93, DOI 10.99999/synth.1005
+   Zhou Y, 2013, EDUC MIND REV, V13, P69, DOI 10.99999/synth.1001
+NR 4
+TC 420
+Z9 422
+PY 2014
+VL 14
+IS 1
+BP 97
+EP 111
+DI 10.99999/synth.1123
+UT WOS:SYNTH000013
+ER
+PT J
+AU Hansen, E
+   Silva, A
+   Novak, P
+AF Hansen, Emma
+   Silva, Ana
+   Novak, Petra
+TI Supporting video clubs with teacher noticing
+SO INTERNATIONAL REVIEW OF MATHEMATICS TEACHING
+LA English
+DT Article
+DE video clubs; teacher noticing; mathematics teacher education; behaviour
+AB This synthetic abstract describes a study on video clubs, teacher noticing, mathematics teacher education, behaviour.
+C1 [Hansen, Emma; Silva, Ana] Univ Northfield, Sch Educ, Boston, MA 02115 USA.
+   [Novak, Petra] Lakeside Univ, Inst Teacher Educ, Utrecht, Netherlands.
+CR Silva A, 2013, J TEACH VIS STUD, V13, P289, DOI 10.99999/synth.1000
+   Larsen I, 2013, J TEACH VIS STUD, V13, P280, DOI 10.99999/synth.1003
+   Nguyen TL, 2014, ASIAN PAC MATH EDUC, V14, P164, DOI 10.99999/synth.1011
+NR 3
+TC 90
+Z9 92
+PY 2015
+VL 15
+IS 3
+BP 11
+EP 25
+DI 10.99999/synth.1012
+UT WOS:SYNTH000014
+ER
+PT J
+AU Kelly, A
+   Chen, W
+   Walker, H
+AF Kelly, Aoife
+   Chen, Wei
+   Walker, Hannah
+TI Effects of primary school on attitudes
+SO EDUCATIONAL MIND REVIEW
+LA English
+DT Article
+DE primary school; attitudes; achievement
+AB This synthetic abstract describes a study on primary school, attitudes, achievement.
+C1 [Kelly, Aoife; Chen, Wei; Walker, Hannah] Rhine Valley Univ, Inst Educ Sci, Bonn, Germany.
+CR Silva A, 2013, J TEACH VIS STUD, V13, P289, DOI 10.99999/synth.1000
+   Walker H, 2014, J NUMER COGN LEARN, V14, P199, DOI 10.99999/synth.1010
+   Chen W, 2013, J NUMER COGN LEARN, V13, P230, DOI 10.99999/synth.1004
+   Okafor C, 2014, EDUC MIND REV, V14, P97, DOI 10.99999/synth.1123
+   Ashcraft MH, 2002, CURR DIR PSYCHOL SCI, V11, P181, DOI 10.1111/1467-8721.00196
+NR 5
+TC 59
+Z9 61
+PY 2015
+VL 15
+IS 1
+BP 27
+EP 41
+DI 10.99999/synth.1013
+UT WOS:SYNTH000015
+ER
+PT J
+AU Vo, TB
+   Nguyen, TL
+   Bergstrom, K
+AF Vo, Thanh Binh
+   Nguyen, Thi Lan
+   Bergstrom, Karin
+TI Knowledge for teaching in schools: lessons for teacher collaboration
+SO ASIAN PACIFIC MATHEMATICS EDUCATION
+LA English
+DT Article
+DE knowledge for teaching; teacher collaboration; curriculum
+AB This synthetic abstract describes a study on knowledge for teaching, teacher collaboration, curriculum.
+C1 [Vo, Thanh Binh] Minist Educ & Training, Dept Teacher Management, Hanoi, Vietnam.
+   [Nguyen, Thi Lan] Kanto Univ Educ, Grad Sch Educ, Tokyo, Japan.
+   [Bergstrom, Karin] Nordic Inst Teaching, Uppsala, Sweden.
+CR Miller G, 2013, J COLLAB TEACH LEARN, V13, P93, DOI 10.99999/synth.1005
+   Hoang M, 2013, J COLLAB TEACH LEARN, V13, P242, DOI 10.99999/synth.1002
+   Nguyen TL, 2014, ASIAN PAC MATH EDUC, V14, P225, DOI 10.99999/synth.1008
+   Novak P, 2014, INT REV MATH TEACH, V14, P91, DOI 10.99999/synth.1009
+NR 4
+TC 10
+Z9 12
+PY 2015
+VL 15
+IS 4
+BP 25
+EP 39
+DI 10.99999/synth.1014
+UT WOS:SYNTH000016
+ER
+PT J
+AU Larsen, I
+   Silva, A
+   Becker, L
+   Tran, M
+AF Larsen, Ida
+   Silva, Ana
+   Becker, Lukas
+   Tran, Minh
+TI A study of professional vision and classroom observation
+SO JOURNAL OF TEACHER VISION STUDIES
+LA English
+DT Review
+DE professional vision; classroom observation; mathematics teacher education; teachers noticing
+AB This synthetic abstract describes a study on professional vision, classroom observation, mathematics teacher education, teachers noticing.
+C1 [Larsen, Ida; Silva, Ana] Lakeside Univ, Inst Teacher Educ, Utrecht, Netherlands.
+   [Becker, Lukas] Univ Northfield, Sch Educ, Boston, MA 02115 USA.
+   [Tran, Minh] Central Vietnam Univ, Fac Math Educ, Da Nang, Vietnam.
+CR Larsen I, 2014, INT REV MATH TEACH, V14, P18, DOI 10.99999/synth.1006
+   Okafor C, 2014, EDUC MIND REV, V14, P97, DOI 10.99999/synth.1123
+   Larsen I, 2013, J TEACH VIS STUD, V13, P280, DOI 10.99999/synth.1003
+   Novak P, 2014, INT REV MATH TEACH, V14, P91, DOI 10.99999/synth.1009
+NR 4
+TC 12
+Z9 14
+PY 2015
+VL 15
+IS 4
+BP 195
+EP 209
+DI 10.99999/synth.1015
+UT WOS:SYNTH000017
+ER
+PT J
+AU Zhou, Y
+   Chen, W
+   Schmidt, J
+   Walker, H
+AF Zhou, Yan
+   Chen, Wei
+   Schmidt, Jonas
+   Walker, Hannah
+TI Effects of primary school on self-efficacy
+SO JOURNAL OF NUMERICAL COGNITION AND LEARNING
+LA English
+DT Article
+DE primary school; self-efficacy; mathematics anxiety; attitudes
+AB This synthetic abstract describes a study on primary school, self-efficacy, mathematics anxiety, attitudes.
+C1 [Zhou, Yan; Chen, Wei; Schmidt, Jonas] Univ Westbridge, Dept Psychol, Leeds, England.
+   [Walker, Hannah] Rhine Valley Univ, Inst Educ Sci, Bonn, Germany.
+CR Zhou Y, 2013, EDUC MIND REV, V13, P69, DOI 10.99999/synth.1001
+   Schmidt J, 2014, J NUMER COGN LEARN, V14, P62, DOI 10.99999/synth.1007
+   Hoang M, 2013, J COLLAB TEACH LEARN, V13, P242, DOI 10.99999/synth.1002
+   Okafor C, 2014, EDUC MIND REV, V14, P97, DOI 10.99999/synth.1123
+   Nguyen TL, 2014, ASIAN PAC MATH EDUC, V14, P225, DOI 10.99999/synth.1008
+   Chen W, 2013, J NUMER COGN LEARN, V13, P230, DOI 10.99999/synth.1004
+   Ashcraft MH, 2002, CURR DIR PSYCHOL SCI, V11, P181, DOI 10.1111/1467-8721.00196
+NR 7
+TC 19
+Z9 21
+PY 2015
+VL 15
+IS 3
+BP 44
+EP 58
+DI 10.99999/synth.1016
+UT WOS:SYNTH000018
+ER
+PT J
+AU Vo, TB
+   Sato, H
+   Yamada, A
+   Tanaka, Y
+AF Vo, Thanh Binh
+   Sato, Haruto
+   Yamada, Aoi
+   Tanaka, Yuki
+TI Lesson study (LS) as a route to professional development
+SO ASIAN PACIFIC MATHEMATICS EDUCATION
+LA English
+DT Article
+DE lesson study (LS); professional development; teacher collaboration; lesson study
+AB This synthetic abstract describes a study on lesson study (LS), professional development, teacher collaboration, lesson study.
+C1 [Vo, Thanh Binh; Sato, Haruto; Yamada, Aoi] Kanto Univ Educ, Grad Sch Educ, Tokyo, Japan.
+   [Tanaka, Yuki] Central Vietnam Univ, Fac Math Educ, Da Nang, Vietnam.
+CR Hoang M, 2013, J COLLAB TEACH LEARN, V13, P242, DOI 10.99999/synth.1002
+   Miller G, 2013, J COLLAB TEACH LEARN, V13, P93, DOI 10.99999/synth.1005
+   Nguyen TL, 2014, ASIAN PAC MATH EDUC, V14, P225, DOI 10.99999/synth.1008
+NR 3
+TC 37
+Z9 39
+PY 2015
+VL 15
+IS 2
+BP 113
+EP 127
+DI 10.99999/synth.1017
+UT WOS:SYNTH000019
+ER
+PT J
+AU Novak, P
+   Moreau, C
+   Reyes, M
+AF Novak, Petra
+   Moreau, Claire
+   Reyes, Miguel
+TI A study of preservice teachers and professional vision
+SO JOURNAL OF TEACHER VISION STUDIES
+LA English
+DT Article
+DE preservice teachers; professional vision; classroom observation; qualitative research
+AB This synthetic abstract describes a study on preservice teachers, professional vision, classroom observation, qualitative research.
+C1 [Novak, Petra; Moreau, Claire; Reyes, Miguel] Univ Northfield, Sch Educ, Boston, MA 02115 USA.
+CR Silva A, 2013, J TEACH VIS STUD, V13, P289, DOI 10.99999/synth.1000
+   Novak P, 2014, INT REV MATH TEACH, V14, P91, DOI 10.99999/synth.1009
+NR 2
+TC 96
+Z9 98
+PY 2015
+VL 15
+IS 2
+BP 137
+EP 151
+DI 10.99999/synth.1018
+UT WOS:SYNTH000020
+ER
+PT J
+AU Ortiz, D
+   Moreau, C
+AF Ortiz, Daniel
+   Moreau, Claire
+TI A study of classroom observation and preservice teachers
+SO JOURNAL OF TEACHER VISION STUDIES
+LA English
+DT Article
+DE classroom observation; preservice teachers; professional vision; video clubs; behaviour
+AB This synthetic abstract describes a study on classroom observation, preservice teachers, professional vision, video clubs, behaviour.
+C1 [Ortiz, Daniel; Moreau, Claire] Lakeside Univ, Inst Teacher Educ, Utrecht, Netherlands.
+CR Silva A, 2013, J TEACH VIS STUD, V13, P289, DOI 10.99999/synth.1000
+   Hoang M, 2013, J COLLAB TEACH LEARN, V13, P242, DOI 10.99999/synth.1002
+   Larsen I, 2015, J TEACH VIS STUD, V15, P195, DOI 10.99999/synth.1015
+   Larsen I, 2013, J TEACH VIS STUD, V13, P280, DOI 10.99999/synth.1003
+   Chen W, 2013, J NUMER COGN LEARN, V13, P230, DOI 10.99999/synth.1004
+   Ball DL, 2008, J TEACH EDUC, V59, P389, DOI 10.1177/0022487108324554
+NR 6
+TC 62
+Z9 64
+PY 2016
+VL 16
+IS 1
+BP 93
+EP 107
+DI 10.99999/synth.1019
+UT WOS:SYNTH000021
+ER
+PT J
+AU Zhou, Y
+   Braun, F
+   Fischer, M
+   Kelly, A
+AF Zhou, Yan
+   Braun, Felix
+   Fischer, Mia
+   Kelly, Aoife
+TI Exploring achievement and self-efficacy among pupils
+SO JOURNAL OF NUMERICAL COGNITION AND LEARNING
+LA English
+DT Article
+DE achievement; self-efficacy; attitudes; mathematics anxiety; teachers
+AB This synthetic abstract describes a study on achievement, self-efficacy, attitudes, mathematics anxiety, teachers.
+C1 [Zhou, Yan; Kelly, Aoife] East Lake Normal Univ, Sch Educ, Wuhan, Peoples R China.
+   [Braun, Felix] Univ Westbridge, Dept Psychol, Leeds, England.
+   [Fischer, Mia] Rhine Valley Univ, Inst Educ Sci, Bonn, Germany.
+CR Chen W, 2013, J NUMER COGN LEARN, V13, P230, DOI 10.99999/synth.1004
+   Silva A, 2013, J TEACH VIS STUD, V13, P289, DOI 10.99999/synth.1000
+   Schmidt J, 2014, J NUMER COGN LEARN, V14, P62, DOI 10.99999/synth.1007
+   Okafor C, 2014, EDUC MIND REV, V14, P97, DOI 10.99999/synth.1123
+   Kelly A, 2015, EDUC MIND REV, V15, P27, DOI 10.99999/synth.1013
+NR 5
+TC 118
+Z9 120
+PY 2016
+VL 16
+IS 1
+BP 236
+EP 250
+DI 10.99999/synth.1020
+UT WOS:SYNTH000022
+ER
+PT J
+AU Pham, VD
+   Vo, TB
+   Tanaka, Y
+   Yamada, A
+   Bergstrom, K
+AF Pham, Van Duc
+   Vo, Thanh Binh
+   Tanaka, Yuki
+   Yamada, Aoi
+   Bergstrom, Karin
+TI Curriculum as a route to lesson study
+SO JOURNAL OF COLLABORATIVE TEACHER LEARNING
+LA English
+DT Article
+DE curriculum; lesson study; knowledge for teaching; professional development; qualitative research
+AB This synthetic abstract describes a study on curriculum, lesson study, knowledge for teaching, professional development, qualitative research.
+C1 [Pham, Van Duc] Minist Educ & Training, Dept Teacher Management, Hanoi, Vietnam.
+   [Vo, Thanh Binh; Tanaka, Yuki] Kanto Univ Educ, Grad Sch Educ, Tokyo, Japan.
+   [Yamada, Aoi] Univ Greenhill, Coll Educ, Austin, TX 78712 USA.
+   [Bergstrom, Karin] Nordic Inst Teaching, Uppsala, Sweden.
+CR Miller G, 2013, J COLLAB TEACH LEARN, V13, P93, DOI 10.99999/synth.1005
+   Vo TB, 2015, ASIAN PAC MATH EDUC, V15, P25, DOI 10.99999/synth.1014
+   Vo TB, 2015, ASIAN PAC MATH EDUC, V15, P113, DOI 10.99999/synth.1017
+   Walker H, 2014, J NUMER COGN LEARN, V14, P199, DOI 10.99999/synth.1010
+NR 4
+TC 2
+Z9 4
+PY 2016
+VL 16
+IS 2
+BP 196
+EP 210
+DI 10.99999/synth.1021
+UT WOS:SYNTH000023
+ER
+PT J
+AU Hansen, E
+   Price, J
+   Bergstrom, K
+AF Hansen, Emma
+   Price, Jordan
+   Bergstrom, Karin
+TI Developing teacher noticing through preservice teachers
+SO INTERNATIONAL REVIEW OF MATHEMATICS TEACHING
+LA English
+DT Article
+DE teacher noticing; preservice teachers; video clubs; teachers noticing; mathematics education
+AB This synthetic abstract describes a study on teacher noticing, preservice teachers, video clubs, teachers noticing, mathematics education.
+C1 [Hansen, Emma] Minist Educ Culture & Sci, Dept Teacher Policy, The Hague, Netherlands.
+   [Price, Jordan] Lakeside Univ, Inst Teacher Educ, Utrecht, Netherlands.
+   [Bergstrom, Karin] Nordic Inst Teaching, Uppsala, Sweden.
+CR Silva A, 2013, J TEACH VIS STUD, V13, P289, DOI 10.99999/synth.1000
+   Larsen I, 2014, INT REV MATH TEACH, V14, P18, DOI 10.99999/synth.1006
+   Shulman LS, 1986, EDUC RESEARCHER, V15, P4, DOI 10.3102/0013189X015002004
+NR 3
+TC 12
+Z9 14
+PY 2016
+VL 16
+IS 4
+BP 124
+EP 138
+DI 10.99999/synth.1022
+UT WOS:SYNTH000024
+ER
+PT J
+AU Murphy, S
+   Chen, W
+AF Murphy, Sean
+   Chen, Wei
+TI Exploring working memory and self-efficacy among pupils
+SO JOURNAL OF NUMERICAL COGNITION AND LEARNING
+LA English
+DT Article
+DE working memory; self-efficacy; primary school; teachers
+AB This synthetic abstract describes a study on working memory, self-efficacy, primary school, teachers.
+C1 [Murphy, Sean; Chen, Wei] Rhine Valley Univ, Inst Educ Sci, Bonn, Germany.
+CR Walker H, 2014, J NUMER COGN LEARN, V14, P199, DOI 10.99999/synth.1010
+   Schmidt J, 2014, J NUMER COGN LEARN, V14, P62, DOI 10.99999/synth.1007
+   Zhou Y, 2013, EDUC MIND REV, V13, P69, DOI 10.99999/synth.1001
+   Novak P, 2014, INT REV MATH TEACH, V14, P91, DOI 10.99999/synth.1009
+NR 4
+TC 85
+Z9 87
+PY 2016
+VL 16
+IS 2
+BP 107
+EP 121
+DI 10.99999/synth.1023
+UT WOS:SYNTH000025
+ER
+PT J
+AU Kobayashi, R
+   Nguyen, TL
+   Sato, H
+   Miller, G
+   Bergstrom, K
+AF Kobayashi, Ren
+   Nguyen, Thi Lan
+   Sato, Haruto
+   Miller, Grace
+   Bergstrom, Karin
+TI Building curriculum through professional development
+SO JOURNAL OF COLLABORATIVE TEACHER LEARNING
+LA English
+DT Article
+DE curriculum; professional development; lesson study; lesson study (LS)
+AB This synthetic abstract describes a study on curriculum, professional development, lesson study, lesson study (LS).
+C1 [Kobayashi, Ren] Minist Educ & Training, Dept Teacher Management, Hanoi, Vietnam.
+   [Nguyen, Thi Lan] Kanto Univ Educ, Grad Sch Educ, Tokyo, Japan.
+   [Sato, Haruto; Miller, Grace] Univ Greenhill, Coll Educ, Austin, TX 78712 USA.
+   [Bergstrom, Karin] Nordic Inst Teaching, Uppsala, Sweden.
+CR Nguyen TL, 2014, ASIAN PAC MATH EDUC, V14, P225, DOI 10.99999/synth.1008
+   Vo TB, 2015, ASIAN PAC MATH EDUC, V15, P25, DOI 10.99999/synth.1014
+   Nguyen TL, 2014, ASIAN PAC MATH EDUC, V14, P164, DOI 10.99999/synth.1011
+   Hoang M, 2013, J COLLAB TEACH LEARN, V13, P242, DOI 10.99999/synth.1002
+NR 4
+TC 4
+Z9 6
+PY 2016
+VL 16
+IS 2
+BP 101
+EP 115
+DI 10.99999/synth.1024
+UT WOS:SYNTH000026
+ER
+PT J
+AU Ortiz, D
+   Moreau, C
+   Hansen, E
+   Reyes, M
+AF Ortiz, Daniel
+   Moreau, Claire
+   Hansen, Emma
+   Reyes, Miguel
+TI Developing professional vision through teacher noticing
+SO JOURNAL OF TEACHER VISION STUDIES
+LA English
+DT Article
+DE professional vision; teacher noticing; classroom observation; teachers
+AB This synthetic abstract describes a study on professional vision, teacher noticing, classroom observation, teachers.
+C1 [Ortiz, Daniel; Moreau, Claire; Hansen, Emma] Univ Northfield, Sch Educ, Boston, MA 02115 USA.
+   [Reyes, Miguel] Lakeside Univ, Inst Teacher Educ, Utrecht, Netherlands.
+CR Hansen E, 2015, INT REV MATH TEACH, V15, P11, DOI 10.99999/synth.1012
+   Larsen I, 2013, J TEACH VIS STUD, V13, P280, DOI 10.99999/synth.1003
+   Zhou Y, 2015, J NUMER COGN LEARN, V15, P44, DOI 10.99999/synth.1016
+   Ball DL, 2008, J TEACH EDUC, V59, P389, DOI 10.1177/0022487108324554
+NR 4
+TC 43
+Z9 45
+PY 2016
+VL 16
+IS 1
+BP 115
+EP 129
+DI 10.99999/synth.1025
+UT WOS:SYNTH000027
+ER
+PT J
+AU Okafor, C
+AF Okafor, Chidi
+TI Achievement and primary school: a longitudinal study
+SO JOURNAL OF NUMERICAL COGNITION AND LEARNING
+LA English
+DT Article
+DE achievement; primary school; attitudes; self-efficacy
+AB This synthetic abstract describes a study on achievement, primary school, attitudes, self-efficacy.
+C1 [Okafor, Chidi] Univ Westbridge, Dept Psychol, Leeds, England.
+CR Walker H, 2014, J NUMER COGN LEARN, V14, P199, DOI 10.99999/synth.1010
+   Okafor C, 2014, EDUC MIND REV, V14, P97, DOI 10.99999/synth.1123
+   Larsen I, 2014, INT REV MATH TEACH, V14, P18, DOI 10.99999/synth.1006
+NR 3
+TC 310
+Z9 312
+PY 2016
+VL 16
+IS 2
+BP 128
+EP 142
+DI 10.99999/synth.1124
+UT WOS:SYNTH000028
+ER
+PT J
+AU Moreau, C
+   Becker, L
+   Price, J
+   Reyes, M
+   Tran, M
+AF Moreau, Claire
+   Becker, Lukas
+   Price, Jordan
+   Reyes, Miguel
+   Tran, Minh
+TI How teacher noticing shapes video clubs in practice
+SO INTERNATIONAL REVIEW OF MATHEMATICS TEACHING
+LA English
+DT Article
+DE teacher noticing; video clubs; preservice teachers; classroom observation; mathematics education
+AB This synthetic abstract describes a study on teacher noticing, video clubs, preservice teachers, classroom observation, mathematics education.
+C1 [Moreau, Claire; Price, Jordan; Reyes, Miguel] Univ Northfield, Sch Educ, Boston, MA 02115 USA.
+   [Becker, Lukas] Lakeside Univ, Inst Teacher Educ, Utrecht, Netherlands.
+   [Tran, Minh] Central Vietnam Univ, Fac Math Educ, Da Nang, Vietnam.
+CR Silva A, 2013, J TEACH VIS STUD, V13, P289, DOI 10.99999/synth.1000
+   Larsen I, 2013, J TEACH VIS STUD, V13, P280, DOI 10.99999/synth.1003
+   Larsen I, 2014, INT REV MATH TEACH, V14, P18, DOI 10.99999/synth.1006
+NR 3
+TC 37
+Z9 39
+PY 2017
+VL 17
+IS 1
+BP 20
+EP 34
+DI 10.99999/synth.1026
+UT WOS:SYNTH000029
+ER
+PT J
+AU Braun, F
+   Schmidt, J
+   Fischer, M
+AF Braun, Felix
+   Schmidt, Jonas
+   Fischer, Mia
+TI Exploring achievement and primary school among pupils
+SO EDUCATIONAL MIND REVIEW
+LA English
+DT Article
+DE achievement; primary school; attitudes; working memory; math anxiety
+AB This synthetic abstract describes a study on achievement, primary school, attitudes, working memory, math anxiety.
+C1 [Braun, Felix; Fischer, Mia] East Lake Normal Univ, Sch Educ, Wuhan, Peoples R China.
+   [Schmidt, Jonas] Univ Westbridge, Dept Psychol, Leeds, England.
+CR Zhou Y, 2013, EDUC MIND REV, V13, P69, DOI 10.99999/synth.1001
+   Murphy S, 2016, J NUMER COGN LEARN, V16, P107, DOI 10.99999/synth.1023
+   Novak P, 2014, INT REV MATH TEACH, V14, P91, DOI 10.99999/synth.1009
+   Schmidt J, 2014, J NUMER COGN LEARN, V14, P62, DOI 10.99999/synth.1007
+   Ashcraft MH, 2002, CURR DIR PSYCHOL SCI, V11, P181, DOI 10.1111/1467-8721.00196
+NR 5
+TC 21
+Z9 23
+PY 2017
+VL 17
+IS 3
+BP 32
+EP 46
+DI 10.99999/synth.1027
+UT WOS:SYNTH000030
+ER
+PT J
+AU Kobayashi, R
+   Yamada, A
+AF Kobayashi, Ren
+   Yamada, Aoi
+TI Teachers learning curriculum via professional development
+SO ASIAN PACIFIC MATHEMATICS EDUCATION
+LA English
+DT Article
+DE curriculum; professional development; lesson study (LS); qualitative research
+AB This synthetic abstract describes a study on curriculum, professional development, lesson study (LS), qualitative research.
+C1 [Kobayashi, Ren; Yamada, Aoi] Univ Greenhill, Coll Educ, Austin, TX 78712 USA.
+CR Nguyen TL, 2014, ASIAN PAC MATH EDUC, V14, P225, DOI 10.99999/synth.1008
+   Silva A, 2013, J TEACH VIS STUD, V13, P289, DOI 10.99999/synth.1000
+   Vo TB, 2015, ASIAN PAC MATH EDUC, V15, P113, DOI 10.99999/synth.1017
+NR 3
+TC 89
+Z9 91
+PY 2017
+VL 17
+IS 1
+BP 76
+EP 90
+DI 10.99999/synth.1028
+UT WOS:SYNTH000031
+ER
+PT J
+AU Reyes, M
+   Hansen, E
+   Price, J
+AF Reyes, Miguel
+   Hansen, Emma
+   Price, Jordan
+TI A study of mathematics teacher education and preservice teachers
+SO INTERNATIONAL REVIEW OF MATHEMATICS TEACHING
+LA English
+DT Article
+DE mathematics teacher education; preservice teachers; teacher noticing; mathematics education
+AB This synthetic abstract describes a study on mathematics teacher education, preservice teachers, teacher noticing, mathematics education.
+C1 [Reyes, Miguel; Hansen, Emma] Univ Northfield, Sch Educ, Boston, MA 02115 USA.
+   [Price, Jordan] Lakeside Univ, Inst Teacher Educ, Utrecht, Netherlands.
+CR Vo TB, 2015, ASIAN PAC MATH EDUC, V15, P113, DOI 10.99999/synth.1017
+   Hansen E, 2016, INT REV MATH TEACH, V16, P124, DOI 10.99999/synth.1022
+   Silva A, 2013, J TEACH VIS STUD, V13, P289, DOI 10.99999/synth.1000
+   Miller G, 2013, J COLLAB TEACH LEARN, V13, P93, DOI 10.99999/synth.1005
+   Novak P, 2014, INT REV MATH TEACH, V14, P91, DOI 10.99999/synth.1009
+   Larsen I, 2015, J TEACH VIS STUD, V15, P195, DOI 10.99999/synth.1015
+   Larsen I, 2014, INT REV MATH TEACH, V14, P18, DOI 10.99999/synth.1006
+NR 7
+TC 33
+Z9 35
+PY 2017
+VL 17
+IS 1
+BP 245
+EP 259
+DI 10.99999/synth.1029
+UT WOS:SYNTH000032
+ER
+PT J
+AU Wang, L
+   Schmidt, J
+   Tran, M
+AF Wang, Li
+   Schmidt, Jonas
+   Tran, Minh
+TI Mathematics anxiety and achievement: a longitudinal study
+SO EDUCATIONAL MIND REVIEW
+LA English
+DT Article
+DE mathematics anxiety; achievement; working memory; math anxiety
+AB This synthetic abstract describes a study on mathematics anxiety, achievement, working memory, math anxiety.
+C1 [Wang, Li] Rhine Valley Univ, Inst Educ Sci, Bonn, Germany.
+   [Schmidt, Jonas] Univ Westbridge, Dept Psychol, Leeds, England.
+   [Tran, Minh] Central Vietnam Univ, Fac Math Educ, Da Nang, Vietnam.
+CR Zhou Y, 2016, J NUMER COGN LEARN, V16, P236, DOI 10.99999/synth.1020
+   Okafor C, 2016, J NUMER COGN LEARN, V16, P128, DOI 10.99999/synth.1124
+   Kelly A, 2015, EDUC MIND REV, V15, P27, DOI 10.99999/synth.1013
+   Okafor C, 2014, EDUC MIND REV, V14, P97, DOI 10.99999/synth.1123
+   Ashcraft MH, 2002, CURR DIR PSYCHOL SCI, V11, P181, DOI 10.1111/1467-8721.00196
+NR 5
+TC 24
+Z9 26
+PY 2017
+VL 17
+IS 2
+BP 138
+EP 152
+DI 10.99999/synth.1030
+UT WOS:SYNTH000033
+ER
+PT J
+AU Davis, O
+   Nguyen, TL
+   Tran, M
+AF Davis, Owen
+   Nguyen, Thi Lan
+   Tran, Minh
+TI Teachers learning professional development via teacher collaboration
+SO JOURNAL OF COLLABORATIVE TEACHER LEARNING
+LA English
+DT Review
+DE professional development; teacher collaboration; lesson study; teachers
+AB This synthetic abstract describes a study on professional development, teacher collaboration, lesson study, teachers.
+C1 [Davis, Owen; Nguyen, Thi Lan; Tran, Minh] Central Vietnam Univ, Fac Math Educ, Da Nang, Vietnam.
+CR Silva A, 2013, J TEACH VIS STUD, V13, P289, DOI 10.99999/synth.1000
+   Nguyen TL, 2014, ASIAN PAC MATH EDUC, V14, P164, DOI 10.99999/synth.1011
+NR 2
+TC 95
+Z9 97
+PY 2017
+VL 17
+IS 2
+BP 124
+EP 138
+DI 10.99999/synth.1031
+UT WOS:SYNTH000034
+ER
+PT J
+AU Silva, A
+   Larsen, I
+   Becker, L
+   Moreau, C
+AF Silva, Ana
+   Larsen, Ida
+   Becker, Lukas
+   Moreau, Claire
+TI Supporting professional vision with video clubs
+SO JOURNAL OF TEACHER VISION STUDIES
+LA English
+DT Article
+DE professional vision; video clubs; mathematics teacher education; mathematics education
+AB This synthetic abstract describes a study on professional vision, video clubs, mathematics teacher education, mathematics education.
+C1 [Silva, Ana; Larsen, Ida; Moreau, Claire] Univ Northfield, Sch Educ, Boston, MA 02115 USA.
+   [Becker, Lukas] Lakeside Univ, Inst Teacher Educ, Utrecht, Netherlands.
+CR Larsen I, 2013, J TEACH VIS STUD, V13, P280, DOI 10.99999/synth.1003
+   Ortiz D, 2016, J TEACH VIS STUD, V16, P115, DOI 10.99999/synth.1025
+   Silva A, 2013, J TEACH VIS STUD, V13, P289, DOI 10.99999/synth.1000
+NR 3
+TC 17
+Z9 19
+PY 2017
+VL 17
+IS 4
+BP 147
+EP 161
+DI 10.99999/synth.1032
+UT WOS:SYNTH000035
+ER
+PT J
+AU Fischer, M
+   Zhou, Y
+   Schmidt, J
+   Chen, W
+AF Fischer, Mia
+   Zhou, Yan
+   Schmidt, Jonas
+   Chen, Wei
+TI Exploring mathematics anxiety and self-efficacy among pupils
+SO JOURNAL OF NUMERICAL COGNITION AND LEARNING
+LA English
+DT Article
+DE mathematics anxiety; self-efficacy; achievement; working memory; math anxiety
+AB This synthetic abstract describes a study on mathematics anxiety, self-efficacy, achievement, working memory, math anxiety.
+C1 [Fischer, Mia; Chen, Wei] Rhine Valley Univ, Inst Educ Sci, Bonn, Germany.
+   [Zhou, Yan] East Lake Normal Univ, Sch Educ, Wuhan, Peoples R China.
+   [Schmidt, Jonas] Univ Westbridge, Dept Psychol, Leeds, England.
+CR Zhou Y, 2016, J NUMER COGN LEARN, V16, P236, DOI 10.99999/synth.1020
+   Murphy S, 2016, J NUMER COGN LEARN, V16, P107, DOI 10.99999/synth.1023
+   Schmidt J, 2014, J NUMER COGN LEARN, V14, P62, DOI 10.99999/synth.1007
+   Ashcraft MH, 2002, CURR DIR PSYCHOL SCI, V11, P181, DOI 10.1111/1467-8721.00196
+NR 4
+TC 88
+Z9 90
+PY 2017
+VL 17
+IS 2
+BP 102
+EP 116
+DI 10.99999/synth.1033
+UT WOS:SYNTH000036
+ER
+PT J
+AU Larsen, I
+   Hansen, E
+   Tran, M
+AF Larsen, Ida
+   Hansen, Emma
+   Tran, Minh
+TI How preservice teachers shapes professional vision in practice
+SO JOURNAL OF TEACHER VISION STUDIES
+LA English
+DT Article
+DE preservice teachers; professional vision; classroom observation; mathematics education
+AB This synthetic abstract describes a study on preservice teachers, professional vision, classroom observation, mathematics education.
+C1 [Larsen, Ida; Hansen, Emma] Univ Northfield, Sch Educ, Boston, MA 02115 USA.
+   [Tran, Minh] Central Vietnam Univ, Fac Math Educ, Da Nang, Vietnam.
+CR Novak P, 2015, J TEACH VIS STUD, V15, P137, DOI 10.99999/synth.1018
+   Hansen E, 2016, INT REV MATH TEACH, V16, P124, DOI 10.99999/synth.1022
+   Hansen E, 2015, INT REV MATH TEACH, V15, P11, DOI 10.99999/synth.1012
+   Novak P, 2014, INT REV MATH TEACH, V14, P91, DOI 10.99999/synth.1009
+   Larsen I, 2014, INT REV MATH TEACH, V14, P18, DOI 10.99999/synth.1006
+   Ortiz D, 2016, J TEACH VIS STUD, V16, P115, DOI 10.99999/synth.1025
+NR 6
+TC 35
+Z9 37
+PY 2017
+VL 17
+IS 3
+BP 68
+EP 82
+DI 10.99999/synth.1127
+UT WOS:SYNTH000037
+ER
+PT J
+AU Murphy, S
+   Fischer, M
+   Tran, M
+AF Murphy, Sean
+   Fischer, Mia
+   Tran, Minh
+TI The role of primary school in self-efficacy
+SO EDUCATIONAL MIND REVIEW
+LA English
+DT Article
+DE primary school; self-efficacy; achievement; attitudes; math anxiety
+AB This synthetic abstract describes a study on primary school, self-efficacy, achievement, attitudes, math anxiety.
+C1 [Murphy, Sean] Univ Westbridge, Dept Psychol, Leeds, England.
+   [Fischer, Mia] East Lake Normal Univ, Sch Educ, Wuhan, Peoples R China.
+   [Tran, Minh] Central Vietnam Univ, Fac Math Educ, Da Nang, Vietnam.
+CR Hansen E, 2016, INT REV MATH TEACH, V16, P124, DOI 10.99999/synth.1022
+   Walker H, 2014, J NUMER COGN LEARN, V14, P199, DOI 10.99999/synth.1010
+   Okafor C, 2016, J NUMER COGN LEARN, V16, P128, DOI 10.99999/synth.1124
+   Schmidt J, 2014, J NUMER COGN LEARN, V14, P62, DOI 10.99999/synth.1007
+NR 4
+TC 113
+Z9 115
+PY 2017
+VL 17
+IS 1
+BP 298
+EP 312
+DI 10.99999/synth.1129
+UT WOS:SYNTH000038
+ER
+PT J
+AU Vo, TB
+   Sato, H
+   Tran, M
+AF Vo, Thanh Binh
+   Sato, Haruto
+   Tran, Minh
+TI Building professional development through knowledge for teaching
+SO JOURNAL OF COLLABORATIVE TEACHER LEARNING
+LA English
+DT Article
+DE professional development; knowledge for teaching; lesson study (LS); teacher collaboration
+AB This synthetic abstract describes a study on professional development, knowledge for teaching, lesson study (LS), teacher collaboration.
+C1 [Vo, Thanh Binh; Sato, Haruto] Univ Greenhill, Coll Educ, Austin, TX 78712 USA.
+   [Tran, Minh] Central Vietnam Univ, Fac Math Educ, Da Nang, Vietnam.
+CR Kobayashi R, 2016, J COLLAB TEACH LEARN, V16, P101, DOI 10.99999/synth.1024
+   Vo TB, 2015, ASIAN PAC MATH EDUC, V15, P25, DOI 10.99999/synth.1014
+   Nguyen TL, 2014, ASIAN PAC MATH EDUC, V14, P164, DOI 10.99999/synth.1011
+   Nguyen TL, 2014, ASIAN PAC MATH EDUC, V14, P225, DOI 10.99999/synth.1008
+   Ball DL, 2008, J TEACH EDUC, V59, P389, DOI 10.1177/0022487108324554
+NR 5
+TC 114
+Z9 116
+PY 2017
+VL 17
+IS 4
+BP 283
+EP 297
+DI 10.99999/synth.1131
+UT WOS:SYNTH000039
+ER
+PT J
+AU Novak, P
+   Moreau, C
+   Silva, A
+   Tran, M
+AF Novak, Petra
+   Moreau, Claire
+   Silva, Ana
+   Tran, Minh
+TI A study of teacher noticing and video clubs
+SO JOURNAL OF TEACHER VISION STUDIES
+LA English
+DT Article
+DE teacher noticing; video clubs; professional vision; mathematics teacher education; behaviour
+AB This synthetic abstract describes a study on teacher noticing, video clubs, professional vision, mathematics teacher education, behaviour.
+C1 [Novak, Petra] Lakeside Univ, Inst Teacher Educ, Utrecht, Netherlands.
+   [Moreau, Claire; Silva, Ana] Univ Northfield, Sch Educ, Boston, MA 02115 USA.
+   [Tran, Minh] Central Vietnam Univ, Fac Math Educ, Da Nang, Vietnam.
+CR Ortiz D, 2016, J TEACH VIS STUD, V16, P93, DOI 10.99999/synth.1019
+   Silva A, 2017, J TEACH VIS STUD, V17, P147, DOI 10.99999/synth.1032
+   Larsen I, 2015, J TEACH VIS STUD, V15, P195, DOI 10.99999/synth.1015
+   Larsen I, 2017, J TEACH VIS STUD, V17, P68, DOI 10.99999/synth.1127
+   Silva A, 2013, J TEACH VIS STUD, V13, P289, DOI 10.99999/synth.1000
+   Novak P, 2015, J TEACH VIS STUD, V15, P137, DOI 10.99999/synth.1018
+   Ortiz D, 2016, J TEACH VIS STUD, V16, P115, DOI 10.99999/synth.1025
+NR 7
+TC 73
+Z9 75
+PY 2018
+VL 18
+IS 2
+BP 292
+EP 306
+DI 10.99999/synth.1034
+UT WOS:SYNTH000040
+ER
+PT J
+AU Zhou, Y
+   Fischer, M
+AF Zhou, Yan
+   Fischer, Mia
+TI Exploring working memory and achievement among pupils
+SO JOURNAL OF NUMERICAL COGNITION AND LEARNING
+LA English
+DT Article
+DE working memory; achievement; mathematics anxiety; math anxiety; mathematics education
+AB This synthetic abstract describes a study on working memory, achievement, mathematics anxiety, math anxiety, mathematics education.
+C1 [Zhou, Yan] East Lake Normal Univ, Sch Educ, Wuhan, Peoples R China.
+   [Fischer, Mia] Univ Westbridge, Dept Psychol, Leeds, England.
+CR Wang L, 2017, EDUC MIND REV, V17, P138, DOI 10.99999/synth.1030
+   Zhou Y, 2016, J NUMER COGN LEARN, V16, P236, DOI 10.99999/synth.1020
+   Murphy S, 2017, EDUC MIND REV, V17, P298, DOI 10.99999/synth.1129
+   Okafor C, 2014, EDUC MIND REV, V14, P97, DOI 10.99999/synth.1123
+NR 4
+TC 41
+Z9 43
+PY 2018
+VL 18
+IS 1
+BP 90
+EP 104
+DI 10.99999/synth.1035
+UT WOS:SYNTH000041
+ER
+PT J
+AU Pham, VD
+   Tanaka, Y
+   Tran, M
+AF Pham, Van Duc
+   Tanaka, Yuki
+   Tran, Minh
+TI Knowledge for teaching in schools: lessons for lesson study (LS)
+SO ASIAN PACIFIC MATHEMATICS EDUCATION
+LA English
+DT Article
+DE knowledge for teaching; lesson study (LS); lesson study; curriculum; Japan
+AB This synthetic abstract describes a study on knowledge for teaching, lesson study (LS), lesson study, curriculum, Japan.
+C1 [Pham, Van Duc; Tran, Minh] Central Vietnam Univ, Fac Math Educ, Da Nang, Vietnam.
+   [Tanaka, Yuki] Kanto Univ Educ, Grad Sch Educ, Tokyo, Japan.
+CR Nguyen TL, 2014, ASIAN PAC MATH EDUC, V14, P164, DOI 10.99999/synth.1011
+   Hoang M, 2013, J COLLAB TEACH LEARN, V13, P242, DOI 10.99999/synth.1002
+   Miller G, 2013, J COLLAB TEACH LEARN, V13, P93, DOI 10.99999/synth.1005
+   Kobayashi R, 2016, J COLLAB TEACH LEARN, V16, P101, DOI 10.99999/synth.1024
+   Davis O, 2017, J COLLAB TEACH LEARN, V17, P124, DOI 10.99999/synth.1031
+   Vo TB, 2017, J COLLAB TEACH LEARN, V17, P283, DOI 10.99999/synth.1131
+   Shulman LS, 1986, EDUC RESEARCHER, V15, P4, DOI 10.3102/0013189X015002004
+NR 7
+TC 10
+Z9 12
+PY 2018
+VL 18
+IS 2
+BP 122
+EP 136
+DI 10.99999/synth.1036
+UT WOS:SYNTH000042
+ER
+PT J
+AU Novak, P
+   Price, J
+   Visser, L
+AF Novak, Petra
+   Price, Jordan
+   Visser, Lotte
+TI Developing classroom observation through professional vision
+SO INTERNATIONAL REVIEW OF MATHEMATICS TEACHING
+LA English
+DT Article
+DE classroom observation; professional vision; preservice teachers; video clubs; behaviour; teachers
+AB This synthetic abstract describes a study on classroom observation, professional vision, preservice teachers, video clubs, behaviour, teachers.
+C1 [Novak, Petra] Univ Northfield, Sch Educ, Boston, MA 02115 USA.
+   [Price, Jordan; Visser, Lotte] Lakeside Univ, Inst Teacher Educ, Utrecht, Netherlands.
+CR Larsen I, 2014, INT REV MATH TEACH, V14, P18, DOI 10.99999/synth.1006
+   Moreau C, 2017, INT REV MATH TEACH, V17, P20, DOI 10.99999/synth.1026
+   Novak P, 2014, INT REV MATH TEACH, V14, P91, DOI 10.99999/synth.1009
+NR 3
+TC 47
+Z9 49
+PY 2018
+VL 18
+IS 4
+BP 158
+EP 172
+DI 10.99999/synth.1037
+UT WOS:SYNTH000043
+ER
+PT J
+AU Schmidt, J
+   Kelly, A
+AF Schmidt, Jonas
+   Kelly, Aoife
+TI Effects of self-efficacy on achievement
+SO JOURNAL OF NUMERICAL COGNITION AND LEARNING
+LA English
+DT Article
+DE self-efficacy; achievement; working memory
+AB This synthetic abstract describes a study on self-efficacy, achievement, working memory.
+C1 [Schmidt, Jonas; Kelly, Aoife] Rhine Valley Univ, Inst Educ Sci, Bonn, Germany.
+CR Zhou Y, 2016, J NUMER COGN LEARN, V16, P236, DOI 10.99999/synth.1020
+   Zhou Y, 2015, J NUMER COGN LEARN, V15, P44, DOI 10.99999/synth.1016
+   Schmidt J, 2014, J NUMER COGN LEARN, V14, P62, DOI 10.99999/synth.1007
+   Zhou Y, 2013, EDUC MIND REV, V13, P69, DOI 10.99999/synth.1001
+   Reyes M, 2017, INT REV MATH TEACH, V17, P245, DOI 10.99999/synth.1029
+NR 5
+TC 28
+Z9 30
+PY 2018
+VL 18
+IS 4
+BP 84
+EP 98
+DI 10.99999/synth.1038
+UT WOS:SYNTH000044
+ER
+PT J
+AU Yamada, A
+   Pham, VD
+AF Yamada, Aoi
+   Pham, Van Duc
+TI Teachers learning lesson study (LS) via lesson study
+SO JOURNAL OF COLLABORATIVE TEACHER LEARNING
+LA English
+DT Article
+DE lesson study (LS); lesson study; knowledge for teaching; qualitative research
+AB This synthetic abstract describes a study on lesson study (LS), lesson study, knowledge for teaching, qualitative research.
+C1 [Yamada, Aoi] Kanto Univ Educ, Grad Sch Educ, Tokyo, Japan.
+   [Pham, Van Duc] Univ Greenhill, Coll Educ, Austin, TX 78712 USA.
+CR Vo TB, 2017, J COLLAB TEACH LEARN, V17, P283, DOI 10.99999/synth.1131
+   Vo TB, 2015, ASIAN PAC MATH EDUC, V15, P113, DOI 10.99999/synth.1017
+   Hoang M, 2013, J COLLAB TEACH LEARN, V13, P242, DOI 10.99999/synth.1002
+   Kobayashi R, 2016, J COLLAB TEACH LEARN, V16, P101, DOI 10.99999/synth.1024
+   Pham VD, 2016, J COLLAB TEACH LEARN, V16, P196, DOI 10.99999/synth.1021
+   Davis O, 2017, J COLLAB TEACH LEARN, V17, P124, DOI 10.99999/synth.1031
+   Ball DL, 2008, J TEACH EDUC, V59, P389, DOI 10.1177/0022487108324554
+NR 7
+TC 67
+Z9 69
+PY 2018
+VL 18
+IS 2
+BP 85
+EP 99
+DI 10.99999/synth.1039
+UT WOS:SYNTH000045
+ER
+PT J
+AU Moreau, C
+   Visser, L
+   Novak, P
+   Price, J
+AF Moreau, Claire
+   Visser, Lotte
+   Novak, Petra
+   Price, Jordan
+TI Developing preservice teachers through professional vision
+SO JOURNAL OF TEACHER VISION STUDIES
+LA English
+DT Article
+DE preservice teachers; professional vision; mathematics teacher education; behaviour
+AB This synthetic abstract describes a study on preservice teachers, professional vision, mathematics teacher education, behaviour.
+C1 [Moreau, Claire; Novak, Petra] Lakeside Univ, Inst Teacher Educ, Utrecht, Netherlands.
+   [Visser, Lotte; Price, Jordan] Univ Northfield, Sch Educ, Boston, MA 02115 USA.
+CR Reyes M, 2017, INT REV MATH TEACH, V17, P245, DOI 10.99999/synth.1029
+   Ortiz D, 2016, J TEACH VIS STUD, V16, P93, DOI 10.99999/synth.1019
+   Silva A, 2013, J TEACH VIS STUD, V13, P289, DOI 10.99999/synth.1000
+   Wang L, 2017, EDUC MIND REV, V17, P138, DOI 10.99999/synth.1030
+   Silva A, 2017, J TEACH VIS STUD, V17, P147, DOI 10.99999/synth.1032
+   Moreau C, 2017, INT REV MATH TEACH, V17, P20, DOI 10.99999/synth.1026
+NR 6
+TC 31
+Z9 33
+PY 2018
+VL 18
+IS 3
+BP 159
+EP 173
+DI 10.99999/synth.1040
+UT WOS:SYNTH000046
+ER
+PT J
+AU Fischer, M
+   Chen, W
+   Tran, M
+AF Fischer, Mia
+   Chen, Wei
+   Tran, Minh
+TI The role of attitudes in mathematics anxiety
+SO JOURNAL OF NUMERICAL COGNITION AND LEARNING
+LA English
+DT Article
+DE attitudes; mathematics anxiety; self-efficacy; working memory; behavior
+AB This synthetic abstract describes a study on attitudes, mathematics anxiety, self-efficacy, working memory, behavior.
+C1 [Fischer, Mia; Chen, Wei] East Lake Normal Univ, Sch Educ, Wuhan, Peoples R China.
+   [Tran, Minh] Central Vietnam Univ, Fac Math Educ, Da Nang, Vietnam.
+CR Zhou Y, 2013, EDUC MIND REV, V13, P69, DOI 10.99999/synth.1001
+   Okafor C, 2014, EDUC MIND REV, V14, P97, DOI 10.99999/synth.1123
+   Zhou Y, 2015, J NUMER COGN LEARN, V15, P44, DOI 10.99999/synth.1016
+NR 3
+TC 36
+Z9 38
+PY 2018
+VL 18
+IS 1
+BP 252
+EP 266
+DI 10.99999/synth.1041
+UT WOS:SYNTH000047
+ER
+PT J
+AU Tanaka, Y
+   Vo, TB
+   Kobayashi, R
+   Yamada, A
+AF Tanaka, Yuki
+   Vo, Thanh Binh
+   Kobayashi, Ren
+   Yamada, Aoi
+TI Knowledge for teaching as a route to curriculum
+SO ASIAN PACIFIC MATHEMATICS EDUCATION
+LA English
+DT Article
+DE knowledge for teaching; curriculum; lesson study
+AB This synthetic abstract describes a study on knowledge for teaching, curriculum, lesson study.
+C1 [Tanaka, Yuki] Minist Educ & Training, Dept Teacher Management, Hanoi, Vietnam.
+   [Vo, Thanh Binh; Kobayashi, Ren] Kanto Univ Educ, Grad Sch Educ, Tokyo, Japan.
+   [Yamada, Aoi] Univ Greenhill, Coll Educ, Austin, TX 78712 USA.
+CR Fischer M, 2017, J NUMER COGN LEARN, V17, P102, DOI 10.99999/synth.1033
+   Hansen E, 2016, INT REV MATH TEACH, V16, P124, DOI 10.99999/synth.1022
+   Kobayashi R, 2016, J COLLAB TEACH LEARN, V16, P101, DOI 10.99999/synth.1024
+   Shulman LS, 1986, EDUC RESEARCHER, V15, P4, DOI 10.3102/0013189X015002004
+NR 4
+TC 66
+Z9 68
+PY 2018
+VL 18
+IS 1
+BP 212
+EP 226
+DI 10.99999/synth.1042
+UT WOS:SYNTH000048
+ER
+PT J
+AU Larsen, I
+   Silva, A
+   Becker, L
+   Bergstrom, K
+AF Larsen, Ida
+   Silva, Ana
+   Becker, Lukas
+   Bergstrom, Karin
+TI A study of preservice teachers and professional vision
+SO JOURNAL OF TEACHER VISION STUDIES
+LA English
+DT Article
+DE preservice teachers; professional vision; teacher noticing
+AB This synthetic abstract describes a study on preservice teachers, professional vision, teacher noticing.
+C1 [Larsen, Ida] Univ Northfield, Sch Educ, Boston, MA 02115 USA.
+   [Silva, Ana; Becker, Lukas] Lakeside Univ, Inst Teacher Educ, Utrecht, Netherlands.
+   [Bergstrom, Karin] Nordic Inst Teaching, Uppsala, Sweden.
+CR Moreau C, 2018, J TEACH VIS STUD, V18, P159, DOI 10.99999/synth.1040
+   Larsen I, 2017, J TEACH VIS STUD, V17, P68, DOI 10.99999/synth.1127
+   Larsen I, 2013, J TEACH VIS STUD, V13, P280, DOI 10.99999/synth.1003
+NR 3
+TC 3
+Z9 5
+PY 2019
+VL 19
+IS 3
+BP 108
+EP 122
+DI 10.99999/synth.1043
+UT WOS:SYNTH000049
+ER
+PT J
+AU Patel, R
+   Walker, H
+   Tran, M
+AF Patel, Ravi
+   Walker, Hannah
+   Tran, Minh
+TI Working memory and achievement: a longitudinal study
+SO EDUCATIONAL MIND REVIEW
+LA English
+DT Article
+DE working memory; achievement; self-efficacy; attitudes
+AB This synthetic abstract describes a study on working memory, achievement, self-efficacy, attitudes.
+C1 [Patel, Ravi] Rhine Valley Univ, Inst Educ Sci, Bonn, Germany.
+   [Walker, Hannah] East Lake Normal Univ, Sch Educ, Wuhan, Peoples R China.
+   [Tran, Minh] Central Vietnam Univ, Fac Math Educ, Da Nang, Vietnam.
+CR Yamada A, 2018, J COLLAB TEACH LEARN, V18, P85, DOI 10.99999/synth.1039
+   Okafor C, 2014, EDUC MIND REV, V14, P97, DOI 10.99999/synth.1123
+   Zhou Y, 2013, EDUC MIND REV, V13, P69, DOI 10.99999/synth.1001
+   Fischer M, 2017, J NUMER COGN LEARN, V17, P102, DOI 10.99999/synth.1033
+   Schmidt J, 2018, J NUMER COGN LEARN, V18, P84, DOI 10.99999/synth.1038
+   Okafor C, 2016, J NUMER COGN LEARN, V16, P128, DOI 10.99999/synth.1124
+NR 6
+TC 46
+Z9 48
+PY 2019
+VL 19
+IS 2
+BP 5
+EP 19
+DI 10.99999/synth.1044
+UT WOS:SYNTH000050
+ER
+PT J
+AU Davis, O
+   Vo, TB
+   Yamada, A
+   Pham, VD
+   Bergstrom, K
+AF Davis, Owen
+   Vo, Thanh Binh
+   Yamada, Aoi
+   Pham, Van Duc
+   Bergstrom, Karin
+TI Professional development in schools: lessons for teacher collaboration
+SO JOURNAL OF COLLABORATIVE TEACHER LEARNING
+LA English
+DT Review
+DE professional development; teacher collaboration; curriculum; lesson study; Japan
+AB This synthetic abstract describes a study on professional development, teacher collaboration, curriculum, lesson study, Japan.
+C1 [Davis, Owen] Minist Educ & Training, Dept Teacher Management, Hanoi, Vietnam.
+   [Vo, Thanh Binh; Yamada, Aoi; Pham, Van Duc] Central Vietnam Univ, Fac Math Educ, Da Nang, Vietnam.
+   [Bergstrom, Karin] Nordic Inst Teaching, Uppsala, Sweden.
+CR Tanaka Y, 2018, ASIAN PAC MATH EDUC, V18, P212, DOI 10.99999/synth.1042
+   Yamada A, 2018, J COLLAB TEACH LEARN, V18, P85, DOI 10.99999/synth.1039
+   Vo TB, 2015, ASIAN PAC MATH EDUC, V15, P113, DOI 10.99999/synth.1017
+   Pham VD, 2018, ASIAN PAC MATH EDUC, V18, P122, DOI 10.99999/synth.1036
+   Moreau C, 2017, INT REV MATH TEACH, V17, P20, DOI 10.99999/synth.1026
+   Pham VD, 2016, J COLLAB TEACH LEARN, V16, P196, DOI 10.99999/synth.1021
+   Kobayashi R, 2016, J COLLAB TEACH LEARN, V16, P101, DOI 10.99999/synth.1024
+   Ball DL, 2008, J TEACH EDUC, V59, P389, DOI 10.1177/0022487108324554
+NR 8
+TC 8
+Z9 10
+PY 2019
+VL 19
+IS 2
+BP 59
+EP 73
+DI 10.99999/synth.1045
+UT WOS:SYNTH000051
+ER
+PT J
+AU Ortiz, D
+   Larsen, I
+   Novak, P
+AF Ortiz, Daniel
+   Larsen, Ida
+   Novak, Petra
+TI Supporting teacher noticing with classroom observation
+SO JOURNAL OF TEACHER VISION STUDIES
+LA English
+DT Article
+DE teacher noticing; classroom observation; video clubs; teachers noticing
+AB This synthetic abstract describes a study on teacher noticing, classroom observation, video clubs, teachers noticing.
+C1 [Ortiz, Daniel] Univ Northfield, Sch Educ, Boston, MA 02115 USA.
+   [Larsen, Ida; Novak, Petra] Lakeside Univ, Inst Teacher Educ, Utrecht, Netherlands.
+CR Tanaka Y, 2018, ASIAN PAC MATH EDUC, V18, P212, DOI 10.99999/synth.1042
+   Zhou Y, 2015, J NUMER COGN LEARN, V15, P44, DOI 10.99999/synth.1016
+   Moreau C, 2017, INT REV MATH TEACH, V17, P20, DOI 10.99999/synth.1026
+   Larsen I, 2013, J TEACH VIS STUD, V13, P280, DOI 10.99999/synth.1003
+   Moreau C, 2018, J TEACH VIS STUD, V18, P159, DOI 10.99999/synth.1040
+   Larsen I, 2017, J TEACH VIS STUD, V17, P68, DOI 10.99999/synth.1127
+   Vo TB, 2015, ASIAN PAC MATH EDUC, V15, P25, DOI 10.99999/synth.1014
+NR 7
+TC 13
+Z9 15
+PY 2019
+VL 19
+IS 4
+BP 294
+EP 308
+DI 10.99999/synth.1046
+UT WOS:SYNTH000052
+ER
+PT J
+AU Braun, F
+   Wang, L
+   Patel, R
+   Chen, W
+   Tran, M
+AF Braun, Felix
+   Wang, Li
+   Patel, Ravi
+   Chen, Wei
+   Tran, Minh
+TI Effects of primary school on self-efficacy
+SO JOURNAL OF NUMERICAL COGNITION AND LEARNING
+LA English
+DT Article
+DE primary school; self-efficacy; achievement; mathematics education
+AB This synthetic abstract describes a study on primary school, self-efficacy, achievement, mathematics education.
+C1 [Braun, Felix; Chen, Wei] Univ Westbridge, Dept Psychol, Leeds, England.
+   [Wang, Li; Patel, Ravi] East Lake Normal Univ, Sch Educ, Wuhan, Peoples R China.
+   [Tran, Minh] Central Vietnam Univ, Fac Math Educ, Da Nang, Vietnam.
+CR Walker H, 2014, J NUMER COGN LEARN, V14, P199, DOI 10.99999/synth.1010
+   Larsen I, 2015, J TEACH VIS STUD, V15, P195, DOI 10.99999/synth.1015
+   Wang L, 2017, EDUC MIND REV, V17, P138, DOI 10.99999/synth.1030
+   Ortiz D, 2016, J TEACH VIS STUD, V16, P115, DOI 10.99999/synth.1025
+   Fischer M, 2017, J NUMER COGN LEARN, V17, P102, DOI 10.99999/synth.1033
+   Schmidt J, 2018, J NUMER COGN LEARN, V18, P84, DOI 10.99999/synth.1038
+   Okafor C, 2014, EDUC MIND REV, V14, P97, DOI 10.99999/synth.1123
+NR 7
+TC 11
+Z9 13
+PY 2019
+VL 19
+IS 1
+BP 185
+EP 199
+DI 10.99999/synth.1047
+UT WOS:SYNTH000053
+ER
+PT J
+AU Tanaka, Y
+   Sato, H
+   Hoang, M
+   Kobayashi, R
+AF Tanaka, Yuki
+   Sato, Haruto
+   Hoang, Mai
+   Kobayashi, Ren
+TI Building professional development through lesson study (LS)
+SO JOURNAL OF COLLABORATIVE TEACHER LEARNING
+LA English
+DT Article
+DE professional development; lesson study (LS); knowledge for teaching; mathematics education
+AB This synthetic abstract describes a study on professional development, lesson study (LS), knowledge for teaching, mathematics education.
+C1 [Tanaka, Yuki; Kobayashi, Ren] Central Vietnam Univ, Fac Math Educ, Da Nang, Vietnam.
+   [Sato, Haruto; Hoang, Mai] Univ Greenhill, Coll Educ, Austin, TX 78712 USA.
+CR Yamada A, 2018, J COLLAB TEACH LEARN, V18, P85, DOI 10.99999/synth.1039
+   Reyes M, 2017, INT REV MATH TEACH, V17, P245, DOI 10.99999/synth.1029
+   Schmidt J, 2018, J NUMER COGN LEARN, V18, P84, DOI 10.99999/synth.1038
+   Miller G, 2013, J COLLAB TEACH LEARN, V13, P93, DOI 10.99999/synth.1005
+   Vo TB, 2015, ASIAN PAC MATH EDUC, V15, P113, DOI 10.99999/synth.1017
+   Shulman LS, 1986, EDUC RESEARCHER, V15, P4, DOI 10.3102/0013189X015002004
+NR 6
+TC 46
+Z9 48
+PY 2019
+VL 19
+IS 2
+BP 24
+EP 38
+DI 10.99999/synth.1048
+UT WOS:SYNTH000054
+ER
+PT J
+AU Becker, L
+   Larsen, I
+AF Becker, Lukas
+   Larsen, Ida
+TI Developing teacher noticing through classroom observation
+SO INTERNATIONAL REVIEW OF MATHEMATICS TEACHING
+LA English
+DT Article
+DE teacher noticing; classroom observation; mathematics teacher education; behaviour; mathematics education
+AB This synthetic abstract describes a study on teacher noticing, classroom observation, mathematics teacher education, behaviour, mathematics education.
+C1 [Becker, Lukas; Larsen, Ida] Univ Northfield, Sch Educ, Boston, MA 02115 USA.
+CR Novak P, 2015, J TEACH VIS STUD, V15, P137, DOI 10.99999/synth.1018
+   Pham VD, 2018, ASIAN PAC MATH EDUC, V18, P122, DOI 10.99999/synth.1036
+   Moreau C, 2018, J TEACH VIS STUD, V18, P159, DOI 10.99999/synth.1040
+NR 3
+TC 33
+Z9 35
+PY 2019
+VL 19
+IS 4
+BP 130
+EP 144
+DI 10.99999/synth.1049
+UT WOS:SYNTH000055
+ER
+PT J
+AU Schmidt, J
+   Wang, L
+   Kelly, A
+   Braun, F
+AF Schmidt, Jonas
+   Wang, Li
+   Kelly, Aoife
+   Braun, Felix
+TI The role of self-efficacy in achievement
+SO EDUCATIONAL MIND REVIEW
+LA English
+DT Article
+DE self-efficacy; achievement; attitudes; primary school; behavior
+AB This synthetic abstract describes a study on self-efficacy, achievement, attitudes, primary school, behavior.
+C1 [Schmidt, Jonas] OECD, Directorate Educ & Skills, Paris, France.
+   [Wang, Li; Kelly, Aoife] Univ Westbridge, Dept Psychol, Leeds, England.
+   [Braun, Felix] Rhine Valley Univ, Inst Educ Sci, Bonn, Germany.
+CR Fischer M, 2017, J NUMER COGN LEARN, V17, P102, DOI 10.99999/synth.1033
+   Walker H, 2014, J NUMER COGN LEARN, V14, P199, DOI 10.99999/synth.1010
+NR 2
+TC 13
+Z9 15
+PY 2019
+VL 19
+IS 1
+BP 146
+EP 160
+DI 10.99999/synth.1050
+UT WOS:SYNTH000056
+ER
+PT J
+AU Kobayashi, R
+   Miller, G
+AF Kobayashi, Ren
+   Miller, Grace
+TI Teachers learning knowledge for teaching via professional development
+SO ASIAN PACIFIC MATHEMATICS EDUCATION
+LA English
+DT Article
+DE knowledge for teaching; professional development; lesson study
+AB This synthetic abstract describes a study on knowledge for teaching, professional development, lesson study.
+C1 [Kobayashi, Ren] Central Vietnam Univ, Fac Math Educ, Da Nang, Vietnam.
+   [Miller, Grace] Univ Greenhill, Coll Educ, Austin, TX 78712 USA.
+CR Nguyen TL, 2014, ASIAN PAC MATH EDUC, V14, P225, DOI 10.99999/synth.1008
+   Novak P, 2018, INT REV MATH TEACH, V18, P158, DOI 10.99999/synth.1037
+   Pham VD, 2016, J COLLAB TEACH LEARN, V16, P196, DOI 10.99999/synth.1021
+   Ball DL, 2008, J TEACH EDUC, V59, P389, DOI 10.1177/0022487108324554
+NR 4
+TC 30
+Z9 32
+PY 2019
+VL 19
+IS 3
+BP 195
+EP 209
+DI 10.99999/synth.1051
+UT WOS:SYNTH000057
+ER
+PT J
+AU Okafor, C
+AF Okafor, Chidi
+TI Effects of achievement on primary school
+SO JOURNAL OF NUMERICAL COGNITION AND LEARNING
+LA English
+DT Article
+DE achievement; primary school; working memory; attitudes; math anxiety
+AB This synthetic abstract describes a study on achievement, primary school, working memory, attitudes, math anxiety.
+C1 [Okafor, Chidi] Univ Westbridge, Dept Psychol, Leeds, England.
+CR Hoang M, 2013, J COLLAB TEACH LEARN, V13, P242, DOI 10.99999/synth.1002
+   Zhou Y, 2016, J NUMER COGN LEARN, V16, P236, DOI 10.99999/synth.1020
+   Silva A, 2013, J TEACH VIS STUD, V13, P289, DOI 10.99999/synth.1000
+   Chen W, 2013, J NUMER COGN LEARN, V13, P230, DOI 10.99999/synth.1004
+   Novak P, 2015, J TEACH VIS STUD, V15, P137, DOI 10.99999/synth.1018
+   Schmidt J, 2018, J NUMER COGN LEARN, V18, P84, DOI 10.99999/synth.1038
+   Okafor C, 2014, EDUC MIND REV, V14, P97, DOI 10.99999/synth.1123
+NR 7
+TC 180
+Z9 182
+PY 2019
+VL 19
+IS 2
+BP 241
+EP 255
+DI 10.99999/synth.1125
+UT WOS:SYNTH000058
+ER
+PT J
+AU Moreau, C
+   Price, J
+   Ortiz, D
+AF Moreau, Claire
+   Price, Jordan
+   Ortiz, Daniel
+TI How mathematics teacher education shapes video clubs in practice
+SO INTERNATIONAL REVIEW OF MATHEMATICS TEACHING
+LA English
+DT Article
+DE mathematics teacher education; video clubs; teacher noticing
+AB This synthetic abstract describes a study on mathematics teacher education, video clubs, teacher noticing.
+C1 [Moreau, Claire; Price, Jordan] Univ Northfield, Sch Educ, Boston, MA 02115 USA.
+   [Ortiz, Daniel] Lakeside Univ, Inst Teacher Educ, Utrecht, Netherlands.
+CR Novak P, 2014, INT REV MATH TEACH, V14, P91, DOI 10.99999/synth.1009
+   Larsen I, 2019, J TEACH VIS STUD, V19, P108, DOI 10.99999/synth.1043
+   Becker L, 2019, INT REV MATH TEACH, V19, P130, DOI 10.99999/synth.1049
+   Reyes M, 2017, INT REV MATH TEACH, V17, P245, DOI 10.99999/synth.1029
+   Larsen I, 2015, J TEACH VIS STUD, V15, P195, DOI 10.99999/synth.1015
+NR 5
+TC 11
+Z9 13
+PY 2020
+VL 20
+IS 4
+BP 252
+EP 266
+DI 10.99999/synth.1052
+UT WOS:SYNTH000059
+ER
+PT J
+AU Murphy, S
+   Chen, W
+AF Murphy, Sean
+   Chen, Wei
+TI Achievement and primary school: a longitudinal study
+SO EDUCATIONAL MIND REVIEW
+LA English
+DT Article
+DE achievement; primary school; working memory; teachers
+AB This synthetic abstract describes a study on achievement, primary school, working memory, teachers.
+C1 [Murphy, Sean; Chen, Wei] Univ Westbridge, Dept Psychol, Leeds, England.
+CR Fischer M, 2017, J NUMER COGN LEARN, V17, P102, DOI 10.99999/synth.1033
+   Chen W, 2013, J NUMER COGN LEARN, V13, P230, DOI 10.99999/synth.1004
+   Zhou Y, 2015, J NUMER COGN LEARN, V15, P44, DOI 10.99999/synth.1016
+   Braun F, 2017, EDUC MIND REV, V17, P32, DOI 10.99999/synth.1027
+   Okafor C, 2016, J NUMER COGN LEARN, V16, P128, DOI 10.99999/synth.1124
+   Ashcraft MH, 2002, CURR DIR PSYCHOL SCI, V11, P181, DOI 10.1111/1467-8721.00196
+NR 6
+TC 29
+Z9 31
+PY 2020
+VL 20
+IS 4
+BP 237
+EP 251
+DI 10.99999/synth.1053
+UT WOS:SYNTH000060
+ER
+PT J
+AU Miller, G
+   Kobayashi, R
+   Tran, M
+AF Miller, Grace
+   Kobayashi, Ren
+   Tran, Minh
+TI Professional development as a route to teacher collaboration
+SO JOURNAL OF COLLABORATIVE TEACHER LEARNING
+LA English
+DT Article
+DE professional development; teacher collaboration; curriculum; lesson study; Japan; mathematics education
+AB This synthetic abstract describes a study on professional development, teacher collaboration, curriculum, lesson study, Japan, mathematics education.
+C1 [Miller, Grace; Tran, Minh] Central Vietnam Univ, Fac Math Educ, Da Nang, Vietnam.
+   [Kobayashi, Ren] Univ Greenhill, Coll Educ, Austin, TX 78712 USA.
+CR Hoang M, 2013, J COLLAB TEACH LEARN, V13, P242, DOI 10.99999/synth.1002
+   Davis O, 2019, J COLLAB TEACH LEARN, V19, P59, DOI 10.99999/synth.1045
+   Braun F, 2017, EDUC MIND REV, V17, P32, DOI 10.99999/synth.1027
+   Vo TB, 2017, J COLLAB TEACH LEARN, V17, P283, DOI 10.99999/synth.1131
+   Kobayashi R, 2017, ASIAN PAC MATH EDUC, V17, P76, DOI 10.99999/synth.1028
+NR 5
+TC 31
+Z9 33
+PY 2020
+VL 20
+IS 4
+BP 214
+EP 228
+DI 10.99999/synth.1054
+UT WOS:SYNTH000061
+ER
+PT J
+AU Larsen, I
+   Price, J
+   Reyes, M
+   Moreau, C
+   Tran, M
+AF Larsen, Ida
+   Price, Jordan
+   Reyes, Miguel
+   Moreau, Claire
+   Tran, Minh
+TI How preservice teachers shapes professional vision in practice
+SO INTERNATIONAL REVIEW OF MATHEMATICS TEACHING
+LA English
+DT Article
+DE preservice teachers; professional vision; teacher noticing; behaviour
+AB This synthetic abstract describes a study on preservice teachers, professional vision, teacher noticing, behaviour.
+C1 [Larsen, Ida; Price, Jordan; Reyes, Miguel; Moreau, Claire] Lakeside Univ, Inst Teacher Educ, Utrecht, Netherlands.
+   [Tran, Minh] Central Vietnam Univ, Fac Math Educ, Da Nang, Vietnam.
+CR Moreau C, 2017, INT REV MATH TEACH, V17, P20, DOI 10.99999/synth.1026
+   Larsen I, 2013, J TEACH VIS STUD, V13, P280, DOI 10.99999/synth.1003
+   Hansen E, 2016, INT REV MATH TEACH, V16, P124, DOI 10.99999/synth.1022
+   Moreau C, 2018, J TEACH VIS STUD, V18, P159, DOI 10.99999/synth.1040
+   Ortiz D, 2016, J TEACH VIS STUD, V16, P93, DOI 10.99999/synth.1019
+   Larsen I, 2015, J TEACH VIS STUD, V15, P195, DOI 10.99999/synth.1015
+NR 6
+TC 16
+Z9 18
+PY 2020
+VL 20
+IS 1
+BP 42
+EP 56
+DI 10.99999/synth.1055
+UT WOS:SYNTH000062
+ER
+PT J
+AU Schmidt, J
+   Fischer, M
+   Chen, W
+   Zhou, Y
+AF Schmidt, Jonas
+   Fischer, Mia
+   Chen, Wei
+   Zhou, Yan
+TI The role of self-efficacy in primary school
+SO EDUCATIONAL MIND REVIEW
+LA English
+DT Article
+DE self-efficacy; primary school; attitudes; working memory; teachers
+AB This synthetic abstract describes a study on self-efficacy, primary school, attitudes, working memory, teachers.
+C1 [Schmidt, Jonas] OECD, Directorate Educ & Skills, Paris, France.
+   [Fischer, Mia] Rhine Valley Univ, Inst Educ Sci, Bonn, Germany.
+   [Chen, Wei] Univ Westbridge, Dept Psychol, Leeds, England.
+   [Zhou, Yan] East Lake Normal Univ, Sch Educ, Wuhan, Peoples R China.
+CR Patel R, 2019, EDUC MIND REV, V19, P5, DOI 10.99999/synth.1044
+   Murphy S, 2017, EDUC MIND REV, V17, P298, DOI 10.99999/synth.1129
+   Schmidt J, 2019, EDUC MIND REV, V19, P146, DOI 10.99999/synth.1050
+   Okafor C, 2019, J NUMER COGN LEARN, V19, P241, DOI 10.99999/synth.1125
+   Ashcraft MH, 2002, CURR DIR PSYCHOL SCI, V11, P181, DOI 10.1111/1467-8721.00196
+NR 5
+TC 16
+Z9 18
+PY 2020
+VL 20
+IS 4
+BP 276
+EP 290
+DI 10.99999/synth.1056
+UT WOS:SYNTH000063
+ER
+PT J
+AU Nguyen, TL
+   Davis, O
+   Tanaka, Y
+   Pham, VD
+   Tran, M
+AF Nguyen, Thi Lan
+   Davis, Owen
+   Tanaka, Yuki
+   Pham, Van Duc
+   Tran, Minh
+TI Teachers learning knowledge for teaching via professional development
+SO JOURNAL OF COLLABORATIVE TEACHER LEARNING
+LA English
+DT Article
+DE knowledge for teaching; professional development; lesson study
+AB This synthetic abstract describes a study on knowledge for teaching, professional development, lesson study.
+C1 [Nguyen, Thi Lan] Minist Educ & Training, Dept Teacher Management, Hanoi, Vietnam.
+   [Davis, Owen; Tanaka, Yuki; Pham, Van Duc] Univ Greenhill, Coll Educ, Austin, TX 78712 USA.
+   [Tran, Minh] Central Vietnam Univ, Fac Math Educ, Da Nang, Vietnam.
+CR Nguyen TL, 2014, ASIAN PAC MATH EDUC, V14, P225, DOI 10.99999/synth.1008
+   Vo TB, 2015, ASIAN PAC MATH EDUC, V15, P25, DOI 10.99999/synth.1014
+   Kobayashi R, 2019, ASIAN PAC MATH EDUC, V19, P195, DOI 10.99999/synth.1051
+NR 3
+TC 23
+Z9 25
+PY 2020
+VL 20
+IS 1
+BP 8
+EP 22
+DI 10.99999/synth.1057
+UT WOS:SYNTH000064
+ER
+PT J
+AU Moreau, C
+   Visser, L
+   Hansen, E
+   Reyes, M
+AF Moreau, Claire
+   Visser, Lotte
+   Hansen, Emma
+   Reyes, Miguel
+TI A study of classroom observation and video clubs
+SO INTERNATIONAL REVIEW OF MATHEMATICS TEACHING
+LA English
+DT Article
+DE classroom observation; video clubs; preservice teachers; behaviour
+AB This synthetic abstract describes a study on classroom observation, video clubs, preservice teachers, behaviour.
+C1 [Moreau, Claire] Lakeside Univ, Inst Teacher Educ, Utrecht, Netherlands.
+   [Visser, Lotte; Hansen, Emma; Reyes, Miguel] Univ Northfield, Sch Educ, Boston, MA 02115 USA.
+CR Novak P, 2018, INT REV MATH TEACH, V18, P158, DOI 10.99999/synth.1037
+   Silva A, 2017, J TEACH VIS STUD, V17, P147, DOI 10.99999/synth.1032
+   Larsen I, 2013, J TEACH VIS STUD, V13, P280, DOI 10.99999/synth.1003
+   Larsen I, 2019, J TEACH VIS STUD, V19, P108, DOI 10.99999/synth.1043
+   Reyes M, 2017, INT REV MATH TEACH, V17, P245, DOI 10.99999/synth.1029
+   Silva A, 2013, J TEACH VIS STUD, V13, P289, DOI 10.99999/synth.1000
+NR 6
+TC 23
+Z9 25
+PY 2020
+VL 20
+IS 1
+BP 111
+EP 125
+DI 10.99999/synth.1058
+UT WOS:SYNTH000065
+ER
+PT J
+AU Walker, H
+   Kelly, A
+   Zhou, Y
+   Patel, R
+AF Walker, Hannah
+   Kelly, Aoife
+   Zhou, Yan
+   Patel, Ravi
+TI Working memory and mathematics anxiety: a longitudinal study
+SO EDUCATIONAL MIND REVIEW
+LA English
+DT Article
+DE working memory; mathematics anxiety; achievement; qualitative research
+AB This synthetic abstract describes a study on working memory, mathematics anxiety, achievement, qualitative research.
+C1 [Walker, Hannah] Univ Westbridge, Dept Psychol, Leeds, England.
+   [Kelly, Aoife; Patel, Ravi] East Lake Normal Univ, Sch Educ, Wuhan, Peoples R China.
+   [Zhou, Yan] Rhine Valley Univ, Inst Educ Sci, Bonn, Germany.
+CR Zhou Y, 2018, J NUMER COGN LEARN, V18, P90, DOI 10.99999/synth.1035
+   Kelly A, 2015, EDUC MIND REV, V15, P27, DOI 10.99999/synth.1013
+   Schmidt J, 2019, EDUC MIND REV, V19, P146, DOI 10.99999/synth.1050
+   Ashcraft MH, 2002, CURR DIR PSYCHOL SCI, V11, P181, DOI 10.1111/1467-8721.00196
+NR 4
+TC 30
+Z9 32
+PY 2020
+VL 20
+IS 1
+BP 166
+EP 180
+DI 10.99999/synth.1059
+UT WOS:SYNTH000066
+ER
+PT J
+AU Pham, VD
+   Kobayashi, R
+   Tanaka, Y
+   Yamada, A
+AF Pham, Van Duc
+   Kobayashi, Ren
+   Tanaka, Yuki
+   Yamada, Aoi
+TI Professional development as a route to curriculum
+SO ASIAN PACIFIC MATHEMATICS EDUCATION
+LA English
+DT Article
+DE professional development; curriculum; lesson study (LS); teacher collaboration
+AB This synthetic abstract describes a study on professional development, curriculum, lesson study (LS), teacher collaboration.
+C1 [Pham, Van Duc] Univ Greenhill, Coll Educ, Austin, TX 78712 USA.
+   [Kobayashi, Ren; Tanaka, Yuki] Kanto Univ Educ, Grad Sch Educ, Tokyo, Japan.
+   [Yamada, Aoi] Central Vietnam Univ, Fac Math Educ, Da Nang, Vietnam.
+CR Ortiz D, 2016, J TEACH VIS STUD, V16, P93, DOI 10.99999/synth.1019
+   Larsen I, 2014, INT REV MATH TEACH, V14, P18, DOI 10.99999/synth.1006
+   Vo TB, 2015, ASIAN PAC MATH EDUC, V15, P25, DOI 10.99999/synth.1014
+   Murphy S, 2017, EDUC MIND REV, V17, P298, DOI 10.99999/synth.1129
+   Okafor C, 2014, EDUC MIND REV, V14, P97, DOI 10.99999/synth.1123
+   Zhou Y, 2015, J NUMER COGN LEARN, V15, P44, DOI 10.99999/synth.1016
+NR 6
+TC 61
+Z9 63
+PY 2020
+VL 20
+IS 2
+BP 195
+EP 209
+DI 10.99999/synth.1060
+UT WOS:SYNTH000067
+ER
+PT J
+AU Larsen, I
+   Visser, L
+   Becker, L
+AF Larsen, Ida
+   Visser, Lotte
+   Becker, Lukas
+TI Supporting classroom observation with video clubs
+SO JOURNAL OF TEACHER VISION STUDIES
+LA English
+DT Review
+DE classroom observation; video clubs; professional vision; preservice teachers; teachers noticing
+AB This synthetic abstract describes a study on classroom observation, video clubs, professional vision, preservice teachers, teachers noticing.
+C1 [Larsen, Ida; Visser, Lotte; Becker, Lukas] Univ Northfield, Sch Educ, Boston, MA 02115 USA.
+CR Novak P, 2018, INT REV MATH TEACH, V18, P158, DOI 10.99999/synth.1037
+   Hansen E, 2015, INT REV MATH TEACH, V15, P11, DOI 10.99999/synth.1012
+   Larsen I, 2015, J TEACH VIS STUD, V15, P195, DOI 10.99999/synth.1015
+   Moreau C, 2018, J TEACH VIS STUD, V18, P159, DOI 10.99999/synth.1040
+NR 4
+TC 56
+Z9 58
+PY 2020
+VL 20
+IS 4
+BP 80
+EP 94
+DI 10.99999/synth.1061
+UT WOS:SYNTH000068
+ER
+PT J
+AU Silva, A
+   Hansen, E
+AF Silva, Ana
+   Hansen, Emma
+TI A study of video clubs and mathematics teacher education
+SO JOURNAL OF TEACHER VISION STUDIES
+LA English
+DT Article
+DE video clubs; mathematics teacher education; professional vision
+AB This synthetic abstract describes a study on video clubs, mathematics teacher education, professional vision.
+C1 [Silva, Ana] Univ Northfield, Sch Educ, Boston, MA 02115 USA.
+   [Hansen, Emma] Lakeside Univ, Inst Teacher Educ, Utrecht, Netherlands.
+CR Larsen I, 2014, INT REV MATH TEACH, V14, P18, DOI 10.99999/synth.1006
+   Silva A, 2013, J TEACH VIS STUD, V13, P289, DOI 10.99999/synth.1000
+   Becker L, 2019, INT REV MATH TEACH, V19, P130, DOI 10.99999/synth.1049
+   Moreau C, 2017, INT REV MATH TEACH, V17, P20, DOI 10.99999/synth.1026
+   Reyes M, 2017, INT REV MATH TEACH, V17, P245, DOI 10.99999/synth.1029
+   Ball DL, 2008, J TEACH EDUC, V59, P389, DOI 10.1177/0022487108324554
+NR 6
+TC 10
+Z9 12
+PY 2021
+VL 21
+IS 2
+BP 202
+EP 216
+DI 10.99999/synth.1062
+UT WOS:SYNTH000069
+ER
+PT J
+AU Schmidt, J
+   Kelly, A
+   Tran, M
+AF Schmidt, Jonas
+   Kelly, Aoife
+   Tran, Minh
+TI Attitudes and mathematics anxiety: a longitudinal study
+SO EDUCATIONAL MIND REVIEW
+LA English
+DT Article
+DE attitudes; mathematics anxiety; self-efficacy; primary school; math anxiety
+AB This synthetic abstract describes a study on attitudes, mathematics anxiety, self-efficacy, primary school, math anxiety.
+C1 [Schmidt, Jonas] OECD, Directorate Educ & Skills, Paris, France.
+   [Kelly, Aoife] Rhine Valley Univ, Inst Educ Sci, Bonn, Germany.
+   [Tran, Minh] Central Vietnam Univ, Fac Math Educ, Da Nang, Vietnam.
+CR Chen W, 2013, J NUMER COGN LEARN, V13, P230, DOI 10.99999/synth.1004
+   Schmidt J, 2020, EDUC MIND REV, V20, P276, DOI 10.99999/synth.1056
+   Okafor C, 2019, J NUMER COGN LEARN, V19, P241, DOI 10.99999/synth.1125
+   Walker H, 2020, EDUC MIND REV, V20, P166, DOI 10.99999/synth.1059
+   Fischer M, 2018, J NUMER COGN LEARN, V18, P252, DOI 10.99999/synth.1041
+   Okafor C, 2014, EDUC MIND REV, V14, P97, DOI 10.99999/synth.1123
+NR 6
+TC 7
+Z9 9
+PY 2021
+VL 21
+IS 3
+BP 187
+EP 201
+DI 10.99999/synth.1063
+UT WOS:SYNTH000070
+ER
+PT J
+AU Tanaka, Y
+   Kobayashi, R
+AF Tanaka, Yuki
+   Kobayashi, Ren
+TI Building curriculum through teacher collaboration
+SO JOURNAL OF COLLABORATIVE TEACHER LEARNING
+LA English
+DT Article
+DE curriculum; teacher collaboration; lesson study
+AB This synthetic abstract describes a study on curriculum, teacher collaboration, lesson study.
+C1 [Tanaka, Yuki] Central Vietnam Univ, Fac Math Educ, Da Nang, Vietnam.
+   [Kobayashi, Ren] Kanto Univ Educ, Grad Sch Educ, Tokyo, Japan.
+CR Tanaka Y, 2018, ASIAN PAC MATH EDUC, V18, P212, DOI 10.99999/synth.1042
+   Tanaka Y, 2019, J COLLAB TEACH LEARN, V19, P24, DOI 10.99999/synth.1048
+   Vo TB, 2015, ASIAN PAC MATH EDUC, V15, P113, DOI 10.99999/synth.1017
+   Nguyen TL, 2014, ASIAN PAC MATH EDUC, V14, P164, DOI 10.99999/synth.1011
+   Miller G, 2020, J COLLAB TEACH LEARN, V20, P214, DOI 10.99999/synth.1054
+   Pham VD, 2018, ASIAN PAC MATH EDUC, V18, P122, DOI 10.99999/synth.1036
+NR 6
+TC 53
+Z9 55
+PY 2021
+VL 21
+IS 1
+BP 162
+EP 176
+DI 10.99999/synth.1064
+UT WOS:SYNTH000071
+ER
+PT J
+AU Visser, L
+   Hansen, E
+   Larsen, I
+AF Visser, Lotte
+   Hansen, Emma
+   Larsen, Ida
+TI A study of professional vision and video clubs
+SO JOURNAL OF TEACHER VISION STUDIES
+LA English
+DT Article
+DE professional vision; video clubs; teacher noticing; mathematics teacher education; teachers
+AB This synthetic abstract describes a study on professional vision, video clubs, teacher noticing, mathematics teacher education, teachers.
+C1 [Visser, Lotte] Minist Educ Culture & Sci, Dept Teacher Policy, The Hague, Netherlands.
+   [Hansen, Emma; Larsen, Ida] Lakeside Univ, Inst Teacher Educ, Utrecht, Netherlands.
+CR Novak P, 2014, INT REV MATH TEACH, V14, P91, DOI 10.99999/synth.1009
+   Fischer M, 2018, J NUMER COGN LEARN, V18, P252, DOI 10.99999/synth.1041
+   Ortiz D, 2019, J TEACH VIS STUD, V19, P294, DOI 10.99999/synth.1046
+   Hansen E, 2015, INT REV MATH TEACH, V15, P11, DOI 10.99999/synth.1012
+   Novak P, 2018, INT REV MATH TEACH, V18, P158, DOI 10.99999/synth.1037
+   Silva A, 2017, J TEACH VIS STUD, V17, P147, DOI 10.99999/synth.1032
+   Shulman LS, 1986, EDUC RESEARCHER, V15, P4, DOI 10.3102/0013189X015002004
+NR 7
+TC 5
+Z9 7
+PY 2021
+VL 21
+IS 2
+BP 227
+EP 241
+DI 10.99999/synth.1065
+UT WOS:SYNTH000072
+ER
+PT J
+AU Murphy, S
+   Chen, W
+   Kelly, A
+AF Murphy, Sean
+   Chen, Wei
+   Kelly, Aoife
+TI Mathematics anxiety and working memory: a longitudinal study
+SO JOURNAL OF NUMERICAL COGNITION AND LEARNING
+LA English
+DT Article
+DE mathematics anxiety; working memory; self-efficacy; achievement
+AB This synthetic abstract describes a study on mathematics anxiety, working memory, self-efficacy, achievement.
+C1 [Murphy, Sean; Kelly, Aoife] Univ Westbridge, Dept Psychol, Leeds, England.
+   [Chen, Wei] East Lake Normal Univ, Sch Educ, Wuhan, Peoples R China.
+CR Murphy S, 2016, J NUMER COGN LEARN, V16, P107, DOI 10.99999/synth.1023
+   Braun F, 2019, J NUMER COGN LEARN, V19, P185, DOI 10.99999/synth.1047
+   Chen W, 2013, J NUMER COGN LEARN, V13, P230, DOI 10.99999/synth.1004
+   Okafor C, 2014, EDUC MIND REV, V14, P97, DOI 10.99999/synth.1123
+NR 4
+TC 12
+Z9 14
+PY 2021
+VL 21
+IS 4
+BP 204
+EP 218
+DI 10.99999/synth.1066
+UT WOS:SYNTH000073
+ER
+PT J
+AU Nguyen, TL
+   Pham, VD
+   Hoang, M
+AF Nguyen, Thi Lan
+   Pham, Van Duc
+   Hoang, Mai
+TI Professional development as a route to lesson study
+SO JOURNAL OF COLLABORATIVE TEACHER LEARNING
+LA English
+DT Article
+DE professional development; lesson study; lesson study (LS)
+AB This synthetic abstract describes a study on professional development, lesson study, lesson study (LS).
+C1 [Nguyen, Thi Lan] Univ Greenhill, Coll Educ, Austin, TX 78712 USA.
+   [Pham, Van Duc; Hoang, Mai] Central Vietnam Univ, Fac Math Educ, Da Nang, Vietnam.
+CR Hoang M, 2013, J COLLAB TEACH LEARN, V13, P242, DOI 10.99999/synth.1002
+   Davis O, 2017, J COLLAB TEACH LEARN, V17, P124, DOI 10.99999/synth.1031
+   Davis O, 2019, J COLLAB TEACH LEARN, V19, P59, DOI 10.99999/synth.1045
+   Vo TB, 2015, ASIAN PAC MATH EDUC, V15, P25, DOI 10.99999/synth.1014
+   Larsen I, 2020, INT REV MATH TEACH, V20, P42, DOI 10.99999/synth.1055
+NR 5
+TC 25
+Z9 27
+PY 2021
+VL 21
+IS 4
+BP 298
+EP 312
+DI 10.99999/synth.1067
+UT WOS:SYNTH000074
+ER
+PT J
+AU Becker, L
+   Reyes, M
+AF Becker, Lukas
+   Reyes, Miguel
+TI Developing mathematics teacher education through professional vision
+SO JOURNAL OF TEACHER VISION STUDIES
+LA English
+DT Article
+DE mathematics teacher education; professional vision; preservice teachers; classroom observation; behaviour; teachers
+AB This synthetic abstract describes a study on mathematics teacher education, professional vision, preservice teachers, classroom observation, behaviour, teachers.
+C1 [Becker, Lukas] Lakeside Univ, Inst Teacher Educ, Utrecht, Netherlands.
+   [Reyes, Miguel] Univ Northfield, Sch Educ, Boston, MA 02115 USA.
+CR Ortiz D, 2016, J TEACH VIS STUD, V16, P93, DOI 10.99999/synth.1019
+   Reyes M, 2017, INT REV MATH TEACH, V17, P245, DOI 10.99999/synth.1029
+   Silva A, 2013, J TEACH VIS STUD, V13, P289, DOI 10.99999/synth.1000
+   Larsen I, 2019, J TEACH VIS STUD, V19, P108, DOI 10.99999/synth.1043
+   Larsen I, 2020, J TEACH VIS STUD, V20, P80, DOI 10.99999/synth.1061
+   Ball DL, 2008, J TEACH EDUC, V59, P389, DOI 10.1177/0022487108324554
+NR 6
+TC 16
+Z9 18
+PY 2021
+VL 21
+IS 2
+BP 45
+EP 59
+DI 10.99999/synth.1068
+UT WOS:SYNTH000075
+ER
+PT J
+AU Braun, F
+   Chen, W
+AF Braun, Felix
+   Chen, Wei
+TI Achievement and mathematics anxiety: a longitudinal study
+SO EDUCATIONAL MIND REVIEW
+LA English
+DT Article
+DE achievement; mathematics anxiety; self-efficacy; attitudes; mathematics education
+AB This synthetic abstract describes a study on achievement, mathematics anxiety, self-efficacy, attitudes, mathematics education.
+C1 [Braun, Felix] Univ Westbridge, Dept Psychol, Leeds, England.
+   [Chen, Wei] Rhine Valley Univ, Inst Educ Sci, Bonn, Germany.
+CR Murphy S, 2020, EDUC MIND REV, V20, P237, DOI 10.99999/synth.1053
+   Schmidt J, 2018, J NUMER COGN LEARN, V18, P84, DOI 10.99999/synth.1038
+   Zhou Y, 2016, J NUMER COGN LEARN, V16, P236, DOI 10.99999/synth.1020
+   Ortiz D, 2016, J TEACH VIS STUD, V16, P93, DOI 10.99999/synth.1019
+   Zhou Y, 2018, J NUMER COGN LEARN, V18, P90, DOI 10.99999/synth.1035
+NR 5
+TC 14
+Z9 16
+PY 2021
+VL 21
+IS 2
+BP 266
+EP 280
+DI 10.99999/synth.1069
+UT WOS:SYNTH000076
+ER
+PT J
+AU Kobayashi, R
+   Hoang, M
+   Davis, O
+   Sato, H
+AF Kobayashi, Ren
+   Hoang, Mai
+   Davis, Owen
+   Sato, Haruto
+TI Teachers learning lesson study via curriculum
+SO ASIAN PACIFIC MATHEMATICS EDUCATION
+LA English
+DT Article
+DE lesson study; curriculum; knowledge for teaching; professional development
+AB This synthetic abstract describes a study on lesson study, curriculum, knowledge for teaching, professional development.
+C1 [Kobayashi, Ren; Hoang, Mai; Davis, Owen; Sato, Haruto] Kanto Univ Educ, Grad Sch Educ, Tokyo, Japan.
+CR Vo TB, 2015, ASIAN PAC MATH EDUC, V15, P25, DOI 10.99999/synth.1014
+   Tanaka Y, 2018, ASIAN PAC MATH EDUC, V18, P212, DOI 10.99999/synth.1042
+   Kobayashi R, 2019, ASIAN PAC MATH EDUC, V19, P195, DOI 10.99999/synth.1051
+   Miller G, 2013, J COLLAB TEACH LEARN, V13, P93, DOI 10.99999/synth.1005
+   Nguyen TL, 2020, J COLLAB TEACH LEARN, V20, P8, DOI 10.99999/synth.1057
+   Miller G, 2020, J COLLAB TEACH LEARN, V20, P214, DOI 10.99999/synth.1054
+   Larsen I, 2013, J TEACH VIS STUD, V13, P280, DOI 10.99999/synth.1003
+NR 7
+TC 44
+Z9 46
+PY 2021
+VL 21
+IS 1
+BP 156
+EP 170
+DI 10.99999/synth.1070
+UT WOS:SYNTH000077
+ER
+PT J
+AU Moreau, C
+   Becker, L
+   Visser, L
+   Tran, M
+AF Moreau, Claire
+   Becker, Lukas
+   Visser, Lotte
+   Tran, Minh
+TI A study of classroom observation and video clubs
+SO INTERNATIONAL REVIEW OF MATHEMATICS TEACHING
+LA English
+DT Article
+DE classroom observation; video clubs; teacher noticing
+AB This synthetic abstract describes a study on classroom observation, video clubs, teacher noticing.
+C1 [Moreau, Claire] Minist Educ Culture & Sci, Dept Teacher Policy, The Hague, Netherlands.
+   [Becker, Lukas; Visser, Lotte] Univ Northfield, Sch Educ, Boston, MA 02115 USA.
+   [Tran, Minh] Central Vietnam Univ, Fac Math Educ, Da Nang, Vietnam.
+CR Larsen I, 2019, J TEACH VIS STUD, V19, P108, DOI 10.99999/synth.1043
+   Novak P, 2018, INT REV MATH TEACH, V18, P158, DOI 10.99999/synth.1037
+   Reyes M, 2017, INT REV MATH TEACH, V17, P245, DOI 10.99999/synth.1029
+   Larsen I, 2020, INT REV MATH TEACH, V20, P42, DOI 10.99999/synth.1055
+   Novak P, 2018, J TEACH VIS STUD, V18, P292, DOI 10.99999/synth.1034
+   Moreau C, 2017, INT REV MATH TEACH, V17, P20, DOI 10.99999/synth.1026
+   Shulman LS, 1986, EDUC RESEARCHER, V15, P4, DOI 10.3102/0013189X015002004
+NR 7
+TC 28
+Z9 30
+PY 2021
+VL 21
+IS 2
+BP 236
+EP 250
+DI 10.99999/synth.1071
+UT WOS:SYNTH000078
+ER
+PT J
+AU Larsen, I
+   Price, J
+   Tran, M
+AF Larsen, Ida
+   Price, Jordan
+   Tran, Minh
+TI Supporting video clubs with teacher noticing
+SO INTERNATIONAL REVIEW OF MATHEMATICS TEACHING
+LA English
+DT Article
+DE video clubs; teacher noticing; classroom observation; preservice teachers
+AB This synthetic abstract describes a study on video clubs, teacher noticing, classroom observation, preservice teachers.
+C1 [Larsen, Ida] Lakeside Univ, Inst Teacher Educ, Utrecht, Netherlands.
+   [Price, Jordan] Univ Northfield, Sch Educ, Boston, MA 02115 USA.
+   [Tran, Minh] Central Vietnam Univ, Fac Math Educ, Da Nang, Vietnam.
+CR Schmidt J, 2014, J NUMER COGN LEARN, V14, P62, DOI 10.99999/synth.1007
+   Larsen I, 2014, INT REV MATH TEACH, V14, P18, DOI 10.99999/synth.1006
+   Ortiz D, 2016, J TEACH VIS STUD, V16, P115, DOI 10.99999/synth.1025
+   Larsen I, 2017, J TEACH VIS STUD, V17, P68, DOI 10.99999/synth.1127
+   Moreau C, 2017, INT REV MATH TEACH, V17, P20, DOI 10.99999/synth.1026
+NR 5
+TC 30
+Z9 32
+PY 2021
+VL 21
+IS 2
+BP 9
+EP 23
+DI 10.99999/synth.1128
+UT WOS:SYNTH000079
+ER
+PT J
+AU Wang, L
+   Chen, W
+   Tran, M
+AF Wang, Li
+   Chen, Wei
+   Tran, Minh
+TI Working memory and achievement: a longitudinal study
+SO JOURNAL OF NUMERICAL COGNITION AND LEARNING
+LA English
+DT Article
+DE working memory; achievement; primary school; qualitative research
+AB This synthetic abstract describes a study on working memory, achievement, primary school, qualitative research.
+C1 [Wang, Li] Univ Westbridge, Dept Psychol, Leeds, England.
+   [Chen, Wei] Rhine Valley Univ, Inst Educ Sci, Bonn, Germany.
+   [Tran, Minh] Central Vietnam Univ, Fac Math Educ, Da Nang, Vietnam.
+CR Novak P, 2015, J TEACH VIS STUD, V15, P137, DOI 10.99999/synth.1018
+   Reyes M, 2017, INT REV MATH TEACH, V17, P245, DOI 10.99999/synth.1029
+   Chen W, 2013, J NUMER COGN LEARN, V13, P230, DOI 10.99999/synth.1004
+   Patel R, 2019, EDUC MIND REV, V19, P5, DOI 10.99999/synth.1044
+   Okafor C, 2014, EDUC MIND REV, V14, P97, DOI 10.99999/synth.1123
+NR 5
+TC 37
+Z9 39
+PY 2021
+VL 21
+IS 4
+BP 252
+EP 266
+DI 10.99999/synth.1130
+UT WOS:SYNTH000080
+ER
+PT J
+AU Kobayashi, R
+   Pham, VD
+   Tran, M
+AF Kobayashi, Ren
+   Pham, Van Duc
+   Tran, Minh
+TI Knowledge for teaching in schools: lessons for lesson study
+SO ASIAN PACIFIC MATHEMATICS EDUCATION
+LA English
+DT Article
+DE knowledge for teaching; lesson study; lesson study (LS); curriculum
+AB This synthetic abstract describes a study on knowledge for teaching, lesson study, lesson study (LS), curriculum.
+C1 [Kobayashi, Ren] Kanto Univ Educ, Grad Sch Educ, Tokyo, Japan.
+   [Pham, Van Duc] Univ Greenhill, Coll Educ, Austin, TX 78712 USA.
+   [Tran, Minh] Central Vietnam Univ, Fac Math Educ, Da Nang, Vietnam.
+CR Vo TB, 2017, J COLLAB TEACH LEARN, V17, P283, DOI 10.99999/synth.1131
+   Pham VD, 2016, J COLLAB TEACH LEARN, V16, P196, DOI 10.99999/synth.1021
+   Nguyen TL, 2014, ASIAN PAC MATH EDUC, V14, P164, DOI 10.99999/synth.1011
+   Miller G, 2020, J COLLAB TEACH LEARN, V20, P214, DOI 10.99999/synth.1054
+   Tanaka Y, 2019, J COLLAB TEACH LEARN, V19, P24, DOI 10.99999/synth.1048
+   Ball DL, 2008, J TEACH EDUC, V59, P389, DOI 10.1177/0022487108324554
+NR 6
+TC 14
+Z9 16
+PY 2021
+VL 21
+IS 1
+BP 59
+EP 73
+DI 10.99999/synth.1132
+UT WOS:SYNTH000081
+ER
+PT J
+AU Novak, P
+   Visser, L
+AF Novak, Petra
+   Visser, Lotte
+TI Developing professional vision through video clubs
+SO JOURNAL OF TEACHER VISION STUDIES
+LA English
+DT Article
+DE professional vision; video clubs; preservice teachers
+AB This synthetic abstract describes a study on professional vision, video clubs, preservice teachers.
+C1 [Novak, Petra; Visser, Lotte] Lakeside Univ, Inst Teacher Educ, Utrecht, Netherlands.
+CR Silva A, 2013, J TEACH VIS STUD, V13, P289, DOI 10.99999/synth.1000
+   Novak P, 2018, INT REV MATH TEACH, V18, P158, DOI 10.99999/synth.1037
+   Moreau C, 2017, INT REV MATH TEACH, V17, P20, DOI 10.99999/synth.1026
+   Ortiz D, 2016, J TEACH VIS STUD, V16, P93, DOI 10.99999/synth.1019
+NR 4
+TC 11
+Z9 13
+PY 2022
+VL 22
+IS 3
+BP 209
+EP 223
+DI 10.99999/synth.1072
+UT WOS:SYNTH000082
+ER
+PT J
+AU Wang, L
+   Walker, H
+AF Wang, Li
+   Walker, Hannah
+TI Effects of mathematics anxiety on primary school
+SO JOURNAL OF NUMERICAL COGNITION AND LEARNING
+LA English
+DT Article
+DE mathematics anxiety; primary school; achievement; self-efficacy; mathematics education
+AB This synthetic abstract describes a study on mathematics anxiety, primary school, achievement, self-efficacy, mathematics education.
+C1 [Wang, Li; Walker, Hannah] Rhine Valley Univ, Inst Educ Sci, Bonn, Germany.
+CR Wang L, 2021, J NUMER COGN LEARN, V21, P252, DOI 10.99999/synth.1130
+   Braun F, 2017, EDUC MIND REV, V17, P32, DOI 10.99999/synth.1027
+   Murphy S, 2016, J NUMER COGN LEARN, V16, P107, DOI 10.99999/synth.1023
+   Chen W, 2013, J NUMER COGN LEARN, V13, P230, DOI 10.99999/synth.1004
+NR 4
+TC 39
+Z9 41
+PY 2022
+VL 22
+IS 4
+BP 81
+EP 95
+DI 10.99999/synth.1073
+UT WOS:SYNTH000083
+ER
+PT J
+AU Davis, O
+   Pham, VD
+   Yamada, A
+   Tran, M
+AF Davis, Owen
+   Pham, Van Duc
+   Yamada, Aoi
+   Tran, Minh
+TI Teacher collaboration in schools: lessons for knowledge for teaching
+SO JOURNAL OF COLLABORATIVE TEACHER LEARNING
+LA English
+DT Article
+DE teacher collaboration; knowledge for teaching; professional development; professional-development
+AB This synthetic abstract describes a study on teacher collaboration, knowledge for teaching, professional development, professional-development.
+C1 [Davis, Owen] Minist Educ & Training, Dept Teacher Management, Hanoi, Vietnam.
+   [Pham, Van Duc] Kanto Univ Educ, Grad Sch Educ, Tokyo, Japan.
+   [Yamada, Aoi; Tran, Minh] Central Vietnam Univ, Fac Math Educ, Da Nang, Vietnam.
+CR Nguyen TL, 2021, J COLLAB TEACH LEARN, V21, P298, DOI 10.99999/synth.1067
+   Kobayashi R, 2017, ASIAN PAC MATH EDUC, V17, P76, DOI 10.99999/synth.1028
+   Vo TB, 2015, ASIAN PAC MATH EDUC, V15, P25, DOI 10.99999/synth.1014
+   Larsen I, 2015, J TEACH VIS STUD, V15, P195, DOI 10.99999/synth.1015
+   Tanaka Y, 2021, J COLLAB TEACH LEARN, V21, P162, DOI 10.99999/synth.1064
+   Nguyen TL, 2014, ASIAN PAC MATH EDUC, V14, P164, DOI 10.99999/synth.1011
+   Kobayashi R, 2019, ASIAN PAC MATH EDUC, V19, P195, DOI 10.99999/synth.1051
+   Shulman LS, 1986, EDUC RESEARCHER, V15, P4, DOI 10.3102/0013189X015002004
+NR 8
+TC 52
+Z9 54
+PY 2022
+VL 22
+IS 1
+BP 44
+EP 58
+DI 10.99999/synth.1074
+UT WOS:SYNTH000084
+ER
+PT J
+AU Hansen, E
+   Becker, L
+   Novak, P
+   Ortiz, D
+AF Hansen, Emma
+   Becker, Lukas
+   Novak, Petra
+   Ortiz, Daniel
+TI A study of professional vision and video clubs
+SO INTERNATIONAL REVIEW OF MATHEMATICS TEACHING
+LA English
+DT Review
+DE professional vision; video clubs; mathematics teacher education; preservice teachers
+AB This synthetic abstract describes a study on professional vision, video clubs, mathematics teacher education, preservice teachers.
+C1 [Hansen, Emma; Novak, Petra; Ortiz, Daniel] Lakeside Univ, Inst Teacher Educ, Utrecht, Netherlands.
+   [Becker, Lukas] Univ Northfield, Sch Educ, Boston, MA 02115 USA.
+CR Novak P, 2018, INT REV MATH TEACH, V18, P158, DOI 10.99999/synth.1037
+   Vo TB, 2017, J COLLAB TEACH LEARN, V17, P283, DOI 10.99999/synth.1131
+   Hansen E, 2016, INT REV MATH TEACH, V16, P124, DOI 10.99999/synth.1022
+   Reyes M, 2017, INT REV MATH TEACH, V17, P245, DOI 10.99999/synth.1029
+   Ortiz D, 2016, J TEACH VIS STUD, V16, P115, DOI 10.99999/synth.1025
+   Novak P, 2018, J TEACH VIS STUD, V18, P292, DOI 10.99999/synth.1034
+NR 6
+TC 33
+Z9 35
+PY 2022
+VL 22
+IS 3
+BP 158
+EP 172
+DI 10.99999/synth.1075
+UT WOS:SYNTH000085
+ER
+PT J
+AU Fischer, M
+   Chen, W
+AF Fischer, Mia
+   Chen, Wei
+TI Exploring self-efficacy and mathematics anxiety among pupils
+SO EDUCATIONAL MIND REVIEW
+LA English
+DT Article
+DE self-efficacy; mathematics anxiety; working memory; attitudes
+AB This synthetic abstract describes a study on self-efficacy, mathematics anxiety, working memory, attitudes.
+C1 [Fischer, Mia; Chen, Wei] Univ Westbridge, Dept Psychol, Leeds, England.
+CR Braun F, 2021, EDUC MIND REV, V21, P266, DOI 10.99999/synth.1069
+   Murphy S, 2016, J NUMER COGN LEARN, V16, P107, DOI 10.99999/synth.1023
+   Murphy S, 2017, EDUC MIND REV, V17, P298, DOI 10.99999/synth.1129
+   Okafor C, 2016, J NUMER COGN LEARN, V16, P128, DOI 10.99999/synth.1124
+NR 4
+TC 35
+Z9 37
+PY 2022
+VL 22
+IS 4
+BP 19
+EP 33
+DI 10.99999/synth.1076
+UT WOS:SYNTH000086
+ER
+PT J
+AU Hoang, M
+   Nguyen, TL
+AF Hoang, Mai
+   Nguyen, Thi Lan
+TI Teachers learning lesson study (LS) via teacher collaboration
+SO ASIAN PACIFIC MATHEMATICS EDUCATION
+LA English
+DT Article
+DE lesson study (LS); teacher collaboration; curriculum; professional development; professional-development
+AB This synthetic abstract describes a study on lesson study (LS), teacher collaboration, curriculum, professional development, professional-development.
+C1 [Hoang, Mai] Central Vietnam Univ, Fac Math Educ, Da Nang, Vietnam.
+   [Nguyen, Thi Lan] Kanto Univ Educ, Grad Sch Educ, Tokyo, Japan.
+CR Miller G, 2013, J COLLAB TEACH LEARN, V13, P93, DOI 10.99999/synth.1005
+   Pham VD, 2016, J COLLAB TEACH LEARN, V16, P196, DOI 10.99999/synth.1021
+   Nguyen TL, 2014, ASIAN PAC MATH EDUC, V14, P225, DOI 10.99999/synth.1008
+   Yamada A, 2018, J COLLAB TEACH LEARN, V18, P85, DOI 10.99999/synth.1039
+   Kobayashi R, 2017, ASIAN PAC MATH EDUC, V17, P76, DOI 10.99999/synth.1028
+   Hoang M, 2013, J COLLAB TEACH LEARN, V13, P242, DOI 10.99999/synth.1002
+   Ball DL, 2008, J TEACH EDUC, V59, P389, DOI 10.1177/0022487108324554
+NR 7
+TC 15
+Z9 17
+PY 2022
+VL 22
+IS 2
+BP 88
+EP 102
+DI 10.99999/synth.1077
+UT WOS:SYNTH000087
+ER
+PT J
+AU Price, J
+   Hansen, E
+   Reyes, M
+   Novak, P
+AF Price, Jordan
+   Hansen, Emma
+   Reyes, Miguel
+   Novak, Petra
+TI How preservice teachers shapes professional vision in practice
+SO JOURNAL OF TEACHER VISION STUDIES
+LA English
+DT Article
+DE preservice teachers; professional vision; mathematics teacher education; classroom observation; behaviour
+AB This synthetic abstract describes a study on preservice teachers, professional vision, mathematics teacher education, classroom observation, behaviour.
+C1 [Price, Jordan; Hansen, Emma] Lakeside Univ, Inst Teacher Educ, Utrecht, Netherlands.
+   [Reyes, Miguel; Novak, Petra] Univ Northfield, Sch Educ, Boston, MA 02115 USA.
+CR Ortiz D, 2016, J TEACH VIS STUD, V16, P115, DOI 10.99999/synth.1025
+   Moreau C, 2017, INT REV MATH TEACH, V17, P20, DOI 10.99999/synth.1026
+   Novak P, 2018, J TEACH VIS STUD, V18, P292, DOI 10.99999/synth.1034
+   Becker L, 2019, INT REV MATH TEACH, V19, P130, DOI 10.99999/synth.1049
+   Moreau C, 2018, J TEACH VIS STUD, V18, P159, DOI 10.99999/synth.1040
+   Walker H, 2014, J NUMER COGN LEARN, V14, P199, DOI 10.99999/synth.1010
+NR 6
+TC 3
+Z9 5
+PY 2022
+VL 22
+IS 1
+BP 184
+EP 198
+DI 10.99999/synth.1078
+UT WOS:SYNTH000088
+ER
+PT J
+AU Wang, L
+   Zhou, Y
+   Murphy, S
+AF Wang, Li
+   Zhou, Yan
+   Murphy, Sean
+TI Effects of primary school on achievement
+SO JOURNAL OF NUMERICAL COGNITION AND LEARNING
+LA English
+DT Article
+DE primary school; achievement; attitudes
+AB This synthetic abstract describes a study on primary school, achievement, attitudes.
+C1 [Wang, Li; Murphy, Sean] Univ Westbridge, Dept Psychol, Leeds, England.
+   [Zhou, Yan] East Lake Normal Univ, Sch Educ, Wuhan, Peoples R China.
+CR Ortiz D, 2016, J TEACH VIS STUD, V16, P115, DOI 10.99999/synth.1025
+   Schmidt J, 2019, EDUC MIND REV, V19, P146, DOI 10.99999/synth.1050
+   Schmidt J, 2014, J NUMER COGN LEARN, V14, P62, DOI 10.99999/synth.1007
+NR 3
+TC 17
+Z9 19
+PY 2022
+VL 22
+IS 3
+BP 203
+EP 217
+DI 10.99999/synth.1079
+UT WOS:SYNTH000089
+ER
+PT J
+AU Davis, O
+   Nguyen, TL
+   Tran, M
+AF Davis, Owen
+   Nguyen, Thi Lan
+   Tran, Minh
+TI Teachers learning lesson study (LS) via curriculum
+SO JOURNAL OF COLLABORATIVE TEACHER LEARNING
+LA English
+DT Article
+DE lesson study (LS); curriculum; knowledge for teaching; teacher collaboration; mathematics education
+AB This synthetic abstract describes a study on lesson study (LS), curriculum, knowledge for teaching, teacher collaboration, mathematics education.
+C1 [Davis, Owen; Tran, Minh] Central Vietnam Univ, Fac Math Educ, Da Nang, Vietnam.
+   [Nguyen, Thi Lan] Kanto Univ Educ, Grad Sch Educ, Tokyo, Japan.
+CR Vo TB, 2015, ASIAN PAC MATH EDUC, V15, P25, DOI 10.99999/synth.1014
+   Braun F, 2017, EDUC MIND REV, V17, P32, DOI 10.99999/synth.1027
+   Zhou Y, 2015, J NUMER COGN LEARN, V15, P44, DOI 10.99999/synth.1016
+   Hoang M, 2013, J COLLAB TEACH LEARN, V13, P242, DOI 10.99999/synth.1002
+   Vo TB, 2017, J COLLAB TEACH LEARN, V17, P283, DOI 10.99999/synth.1131
+   Kobayashi R, 2021, ASIAN PAC MATH EDUC, V21, P156, DOI 10.99999/synth.1070
+   Shulman LS, 1986, EDUC RESEARCHER, V15, P4, DOI 10.3102/0013189X015002004
+NR 7
+TC 15
+Z9 17
+PY 2022
+VL 22
+IS 1
+BP 166
+EP 180
+DI 10.99999/synth.1080
+UT WOS:SYNTH000090
+ER
+PT J
+AU Becker, L
+   Silva, A
+   Bergstrom, K
+AF Becker, Lukas
+   Silva, Ana
+   Bergstrom, Karin
+TI A study of classroom observation and mathematics teacher education
+SO INTERNATIONAL REVIEW OF MATHEMATICS TEACHING
+LA English
+DT Article
+DE classroom observation; mathematics teacher education; teacher noticing
+AB This synthetic abstract describes a study on classroom observation, mathematics teacher education, teacher noticing.
+C1 [Becker, Lukas] Univ Northfield, Sch Educ, Boston, MA 02115 USA.
+   [Silva, Ana] Lakeside Univ, Inst Teacher Educ, Utrecht, Netherlands.
+   [Bergstrom, Karin] Nordic Inst Teaching, Uppsala, Sweden.
+CR Moreau C, 2020, INT REV MATH TEACH, V20, P252, DOI 10.99999/synth.1052
+   Larsen I, 2017, J TEACH VIS STUD, V17, P68, DOI 10.99999/synth.1127
+   Novak P, 2018, INT REV MATH TEACH, V18, P158, DOI 10.99999/synth.1037
+   Larsen I, 2014, INT REV MATH TEACH, V14, P18, DOI 10.99999/synth.1006
+NR 4
+TC 3
+Z9 5
+PY 2022
+VL 22
+IS 3
+BP 224
+EP 238
+DI 10.99999/synth.1081
+UT WOS:SYNTH000091
+ER
+PT J
+AU Wang, L
+   Walker, H
+   Braun, F
+   Fischer, M
+AF Wang, Li
+   Walker, Hannah
+   Braun, Felix
+   Fischer, Mia
+TI Effects of primary school on mathematics anxiety
+SO JOURNAL OF NUMERICAL COGNITION AND LEARNING
+LA English
+DT Article
+DE primary school; mathematics anxiety; attitudes; working memory
+AB This synthetic abstract describes a study on primary school, mathematics anxiety, attitudes, working memory.
+C1 [Wang, Li; Fischer, Mia] Univ Westbridge, Dept Psychol, Leeds, England.
+   [Walker, Hannah; Braun, Felix] East Lake Normal Univ, Sch Educ, Wuhan, Peoples R China.
+CR Okafor C, 2014, EDUC MIND REV, V14, P97, DOI 10.99999/synth.1123
+   Zhou Y, 2015, J NUMER COGN LEARN, V15, P44, DOI 10.99999/synth.1016
+   Schmidt J, 2020, EDUC MIND REV, V20, P276, DOI 10.99999/synth.1056
+NR 3
+TC 40
+Z9 42
+PY 2022
+VL 22
+IS 1
+BP 155
+EP 169
+DI 10.99999/synth.1082
+UT WOS:SYNTH000092
+ER
+PT J
+AU Moreau, C
+   Ortiz, D
+AF Moreau, Claire
+   Ortiz, Daniel
+TI How professional vision shapes preservice teachers in practice
+SO JOURNAL OF TEACHER VISION STUDIES
+LA English
+DT Article
+DE professional vision; preservice teachers; classroom observation
+AB This synthetic abstract describes a study on professional vision, preservice teachers, classroom observation.
+C1 [Moreau, Claire; Ortiz, Daniel] Univ Northfield, Sch Educ, Boston, MA 02115 USA.
+CR Visser L, 2021, J TEACH VIS STUD, V21, P227, DOI 10.99999/synth.1065
+   Novak P, 2018, J TEACH VIS STUD, V18, P292, DOI 10.99999/synth.1034
+   Novak P, 2015, J TEACH VIS STUD, V15, P137, DOI 10.99999/synth.1018
+   Ball DL, 2008, J TEACH EDUC, V59, P389, DOI 10.1177/0022487108324554
+NR 4
+TC 14
+Z9 16
+PY 2023
+VL 23
+IS 1
+BP 13
+EP 27
+DI 10.99999/synth.1083
+UT WOS:SYNTH000093
+ER
+PT J
+AU Fischer, M
+   Murphy, S
+AF Fischer, Mia
+   Murphy, Sean
+TI Self-efficacy and achievement: a longitudinal study
+SO EDUCATIONAL MIND REVIEW
+LA English
+DT Article
+DE self-efficacy; achievement; primary school; behavior; qualitative research
+AB This synthetic abstract describes a study on self-efficacy, achievement, primary school, behavior, qualitative research.
+C1 [Fischer, Mia; Murphy, Sean] Univ Westbridge, Dept Psychol, Leeds, England.
+CR Zhou Y, 2018, J NUMER COGN LEARN, V18, P90, DOI 10.99999/synth.1035
+   Larsen I, 2021, INT REV MATH TEACH, V21, P9, DOI 10.99999/synth.1128
+   Fischer M, 2022, EDUC MIND REV, V22, P19, DOI 10.99999/synth.1076
+   Wang L, 2021, J NUMER COGN LEARN, V21, P252, DOI 10.99999/synth.1130
+   Wang L, 2022, J NUMER COGN LEARN, V22, P81, DOI 10.99999/synth.1073
+   Fischer M, 2017, J NUMER COGN LEARN, V17, P102, DOI 10.99999/synth.1033
+   Wang L, 2022, J NUMER COGN LEARN, V22, P203, DOI 10.99999/synth.1079
+   Okafor C, 2016, J NUMER COGN LEARN, V16, P128, DOI 10.99999/synth.1124
+NR 8
+TC 12
+Z9 14
+PY 2023
+VL 23
+IS 3
+BP 43
+EP 57
+DI 10.99999/synth.1084
+UT WOS:SYNTH000094
+ER
+PT J
+AU Miller, G
+   Davis, O
+AF Miller, Grace
+   Davis, Owen
+TI Teacher collaboration in schools: lessons for lesson study
+SO JOURNAL OF COLLABORATIVE TEACHER LEARNING
+LA English
+DT Article
+DE teacher collaboration; lesson study; curriculum; professional development; professional-development; mathematics education
+AB This synthetic abstract describes a study on teacher collaboration, lesson study, curriculum, professional development, professional-development, mathematics education.
+C1 [Miller, Grace; Davis, Owen] Central Vietnam Univ, Fac Math Educ, Da Nang, Vietnam.
+CR Davis O, 2022, J COLLAB TEACH LEARN, V22, P44, DOI 10.99999/synth.1074
+   Nguyen TL, 2014, ASIAN PAC MATH EDUC, V14, P225, DOI 10.99999/synth.1008
+   Miller G, 2013, J COLLAB TEACH LEARN, V13, P93, DOI 10.99999/synth.1005
+   Pham VD, 2020, ASIAN PAC MATH EDUC, V20, P195, DOI 10.99999/synth.1060
+NR 4
+TC 24
+Z9 26
+PY 2023
+VL 23
+IS 4
+BP 224
+EP 238
+DI 10.99999/synth.1085
+UT WOS:SYNTH000095
+ER
+PT J
+AU Moreau, C
+   Hansen, E
+   Becker, L
+AF Moreau, Claire
+   Hansen, Emma
+   Becker, Lukas
+TI Developing preservice teachers through mathematics teacher education
+SO JOURNAL OF TEACHER VISION STUDIES
+LA English
+DT Article
+DE preservice teachers; mathematics teacher education; teacher noticing; classroom observation
+AB This synthetic abstract describes a study on preservice teachers, mathematics teacher education, teacher noticing, classroom observation.
+C1 [Moreau, Claire] Minist Educ Culture & Sci, Dept Teacher Policy, The Hague, Netherlands.
+   [Hansen, Emma] Lakeside Univ, Inst Teacher Educ, Utrecht, Netherlands.
+   [Becker, Lukas] Univ Northfield, Sch Educ, Boston, MA 02115 USA.
+CR Larsen I, 2019, J TEACH VIS STUD, V19, P108, DOI 10.99999/synth.1043
+   Ortiz D, 2016, J TEACH VIS STUD, V16, P93, DOI 10.99999/synth.1019
+   Hansen E, 2022, INT REV MATH TEACH, V22, P158, DOI 10.99999/synth.1075
+   Visser L, 2021, J TEACH VIS STUD, V21, P227, DOI 10.99999/synth.1065
+   Becker L, 2022, INT REV MATH TEACH, V22, P224, DOI 10.99999/synth.1081
+   Moreau C, 2018, J TEACH VIS STUD, V18, P159, DOI 10.99999/synth.1040
+   Reyes M, 2017, INT REV MATH TEACH, V17, P245, DOI 10.99999/synth.1029
+   Shulman LS, 1986, EDUC RESEARCHER, V15, P4, DOI 10.3102/0013189X015002004
+NR 8
+TC 29
+Z9 31
+PY 2023
+VL 23
+IS 4
+BP 167
+EP 181
+DI 10.99999/synth.1086
+UT WOS:SYNTH000096
+ER
+PT J
+AU Braun, F
+   Chen, W
+   Fischer, M
+AF Braun, Felix
+   Chen, Wei
+   Fischer, Mia
+TI Exploring attitudes and primary school among pupils
+SO JOURNAL OF NUMERICAL COGNITION AND LEARNING
+LA English
+DT Article
+DE attitudes; primary school; working memory; achievement; teachers
+AB This synthetic abstract describes a study on attitudes, primary school, working memory, achievement, teachers.
+C1 [Braun, Felix; Fischer, Mia] East Lake Normal Univ, Sch Educ, Wuhan, Peoples R China.
+   [Chen, Wei] Rhine Valley Univ, Inst Educ Sci, Bonn, Germany.
+CR Murphy S, 2017, EDUC MIND REV, V17, P298, DOI 10.99999/synth.1129
+   Wang L, 2021, J NUMER COGN LEARN, V21, P252, DOI 10.99999/synth.1130
+   Okafor C, 2014, EDUC MIND REV, V14, P97, DOI 10.99999/synth.1123
+NR 3
+TC 12
+Z9 14
+PY 2023
+VL 23
+IS 1
+BP 200
+EP 214
+DI 10.99999/synth.1087
+UT WOS:SYNTH000097
+ER
+PT J
+AU Sato, H
+   Kobayashi, R
+AF Sato, Haruto
+   Kobayashi, Ren
+TI Teachers learning professional development via lesson study (LS)
+SO ASIAN PACIFIC MATHEMATICS EDUCATION
+LA English
+DT Article
+DE professional development; lesson study (LS); knowledge for teaching; curriculum; teachers
+AB This synthetic abstract describes a study on professional development, lesson study (LS), knowledge for teaching, curriculum, teachers.
+C1 [Sato, Haruto; Kobayashi, Ren] Central Vietnam Univ, Fac Math Educ, Da Nang, Vietnam.
+CR Kobayashi R, 2019, ASIAN PAC MATH EDUC, V19, P195, DOI 10.99999/synth.1051
+   Tanaka Y, 2018, ASIAN PAC MATH EDUC, V18, P212, DOI 10.99999/synth.1042
+   Hansen E, 2022, INT REV MATH TEACH, V22, P158, DOI 10.99999/synth.1075
+   Kobayashi R, 2021, ASIAN PAC MATH EDUC, V21, P59, DOI 10.99999/synth.1132
+   Kobayashi R, 2016, J COLLAB TEACH LEARN, V16, P101, DOI 10.99999/synth.1024
+NR 5
+TC 5
+Z9 7
+PY 2023
+VL 23
+IS 4
+BP 178
+EP 192
+DI 10.99999/synth.1088
+UT WOS:SYNTH000098
+ER
+PT J
+AU Ortiz, D
+   Visser, L
+   Larsen, I
+   Hansen, E
+AF Ortiz, Daniel
+   Visser, Lotte
+   Larsen, Ida
+   Hansen, Emma
+TI How classroom observation shapes video clubs in practice
+SO JOURNAL OF TEACHER VISION STUDIES
+LA English
+DT Article
+DE classroom observation; video clubs; preservice teachers; mathematics teacher education
+AB This synthetic abstract describes a study on classroom observation, video clubs, preservice teachers, mathematics teacher education.
+C1 [Ortiz, Daniel; Larsen, Ida; Hansen, Emma] Lakeside Univ, Inst Teacher Educ, Utrecht, Netherlands.
+   [Visser, Lotte] Univ Northfield, Sch Educ, Boston, MA 02115 USA.
+CR Larsen I, 2019, J TEACH VIS STUD, V19, P108, DOI 10.99999/synth.1043
+   Moreau C, 2020, INT REV MATH TEACH, V20, P111, DOI 10.99999/synth.1058
+   Price J, 2022, J TEACH VIS STUD, V22, P184, DOI 10.99999/synth.1078
+   Ball DL, 2008, J TEACH EDUC, V59, P389, DOI 10.1177/0022487108324554
+NR 4
+TC 16
+Z9 18
+PY 2023
+VL 23
+IS 2
+BP 285
+EP 299
+DI 10.99999/synth.1089
+UT WOS:SYNTH000099
+ER
+PT J
+AU Kelly, A
+   Braun, F
+AF Kelly, Aoife
+   Braun, Felix
+TI The role of working memory in attitudes
+SO EDUCATIONAL MIND REVIEW
+LA English
+DT Article
+DE working memory; attitudes; primary school; achievement
+AB This synthetic abstract describes a study on working memory, attitudes, primary school, achievement.
+C1 [Kelly, Aoife] Univ Westbridge, Dept Psychol, Leeds, England.
+   [Braun, Felix] Rhine Valley Univ, Inst Educ Sci, Bonn, Germany.
+CR Walker H, 2020, EDUC MIND REV, V20, P166, DOI 10.99999/synth.1059
+   Braun F, 2017, EDUC MIND REV, V17, P32, DOI 10.99999/synth.1027
+   Kelly A, 2015, EDUC MIND REV, V15, P27, DOI 10.99999/synth.1013
+NR 3
+TC 11
+Z9 13
+PY 2023
+VL 23
+IS 3
+BP 62
+EP 76
+DI 10.99999/synth.1090
+UT WOS:SYNTH000100
+ER
+PT J
+AU Tanaka, Y
+   Yamada, A
+AF Tanaka, Yuki
+   Yamada, Aoi
+TI Teacher collaboration as a route to lesson study (LS)
+SO ASIAN PACIFIC MATHEMATICS EDUCATION
+LA English
+DT Article
+DE teacher collaboration; lesson study (LS); knowledge for teaching; professional development; Japan; mathematics education
+AB This synthetic abstract describes a study on teacher collaboration, lesson study (LS), knowledge for teaching, professional development, Japan, mathematics education.
+C1 [Tanaka, Yuki; Yamada, Aoi] Central Vietnam Univ, Fac Math Educ, Da Nang, Vietnam.
+CR Nguyen TL, 2014, ASIAN PAC MATH EDUC, V14, P164, DOI 10.99999/synth.1011
+   Pham VD, 2018, ASIAN PAC MATH EDUC, V18, P122, DOI 10.99999/synth.1036
+   Nguyen TL, 2014, ASIAN PAC MATH EDUC, V14, P225, DOI 10.99999/synth.1008
+   Vo TB, 2015, ASIAN PAC MATH EDUC, V15, P25, DOI 10.99999/synth.1014
+   Davis O, 2019, J COLLAB TEACH LEARN, V19, P59, DOI 10.99999/synth.1045
+   Davis O, 2022, J COLLAB TEACH LEARN, V22, P166, DOI 10.99999/synth.1080
+NR 6
+TC 15
+Z9 17
+PY 2023
+VL 23
+IS 3
+BP 149
+EP 163
+DI 10.99999/synth.1091
+UT WOS:SYNTH000101
+ER
+PT J
+AU Becker, L
+   Price, J
+   Le, H
+AF Becker, Lukas
+   Price, Jordan
+   Le, Hanh
+TI How teacher noticing shapes mathematics teacher education in practice
+SO JOURNAL OF TEACHER VISION STUDIES
+LA English
+DT Review
+DE teacher noticing; mathematics teacher education; professional vision; classroom observation; behaviour; qualitative research
+AB This synthetic abstract describes a study on teacher noticing, mathematics teacher education, professional vision, classroom observation, behaviour, qualitative research.
+C1 [Becker, Lukas] Minist Educ Culture & Sci, Dept Teacher Policy, The Hague, Netherlands.
+   [Price, Jordan; Le, Hanh] Lakeside Univ, Inst Teacher Educ, Utrecht, Netherlands.
+CR Becker L, 2019, INT REV MATH TEACH, V19, P130, DOI 10.99999/synth.1049
+   Zhou Y, 2018, J NUMER COGN LEARN, V18, P90, DOI 10.99999/synth.1035
+   Miller G, 2013, J COLLAB TEACH LEARN, V13, P93, DOI 10.99999/synth.1005
+   Price J, 2022, J TEACH VIS STUD, V22, P184, DOI 10.99999/synth.1078
+   Moreau C, 2020, INT REV MATH TEACH, V20, P111, DOI 10.99999/synth.1058
+   Novak P, 2018, J TEACH VIS STUD, V18, P292, DOI 10.99999/synth.1034
+   Shulman LS, 1986, EDUC RESEARCHER, V15, P4, DOI 10.3102/0013189X015002004
+NR 7
+TC 20
+Z9 22
+PY 2023
+VL 23
+IS 3
+BP 223
+EP 237
+DI 10.99999/synth.1092
+UT WOS:SYNTH000102
+ER
+PT J
+AU Murphy, S
+   Patel, R
+   Tran, M
+AF Murphy, Sean
+   Patel, Ravi
+   Tran, Minh
+TI Working memory and primary school: a longitudinal study
+SO EDUCATIONAL MIND REVIEW
+LA English
+DT Article
+DE working memory; primary school; self-efficacy; achievement; behavior
+AB This synthetic abstract describes a study on working memory, primary school, self-efficacy, achievement, behavior.
+C1 [Murphy, Sean] East Lake Normal Univ, Sch Educ, Wuhan, Peoples R China.
+   [Patel, Ravi] Rhine Valley Univ, Inst Educ Sci, Bonn, Germany.
+   [Tran, Minh] Central Vietnam Univ, Fac Math Educ, Da Nang, Vietnam.
+CR Patel R, 2019, EDUC MIND REV, V19, P5, DOI 10.99999/synth.1044
+   Kelly A, 2015, EDUC MIND REV, V15, P27, DOI 10.99999/synth.1013
+   Walker H, 2020, EDUC MIND REV, V20, P166, DOI 10.99999/synth.1059
+   Fischer M, 2017, J NUMER COGN LEARN, V17, P102, DOI 10.99999/synth.1033
+   Murphy S, 2021, J NUMER COGN LEARN, V21, P204, DOI 10.99999/synth.1066
+   Okafor C, 2019, J NUMER COGN LEARN, V19, P241, DOI 10.99999/synth.1125
+NR 6
+TC 7
+Z9 9
+PY 2023
+VL 23
+IS 1
+BP 171
+EP 185
+DI 10.99999/synth.1093
+UT WOS:SYNTH000103
+ER
+PT J
+AU Yamada, A
+   Kobayashi, R
+AF Yamada, Aoi
+   Kobayashi, Ren
+TI Building professional development through curriculum
+SO JOURNAL OF COLLABORATIVE TEACHER LEARNING
+LA English
+DT Article
+DE professional development; curriculum; knowledge for teaching; lesson study (LS)
+AB This synthetic abstract describes a study on professional development, curriculum, knowledge for teaching, lesson study (LS).
+C1 [Yamada, Aoi] Minist Educ & Training, Dept Teacher Management, Hanoi, Vietnam.
+   [Kobayashi, Ren] Kanto Univ Educ, Grad Sch Educ, Tokyo, Japan.
+CR Kobayashi R, 2016, J COLLAB TEACH LEARN, V16, P101, DOI 10.99999/synth.1024
+   Hoang M, 2022, ASIAN PAC MATH EDUC, V22, P88, DOI 10.99999/synth.1077
+   Vo TB, 2015, ASIAN PAC MATH EDUC, V15, P113, DOI 10.99999/synth.1017
+NR 3
+TC 32
+Z9 34
+PY 2023
+VL 23
+IS 2
+BP 268
+EP 282
+DI 10.99999/synth.1094
+UT WOS:SYNTH000104
+ER
+PT J
+AU Hansen, E
+   Larsen, I
+   Reyes, M
+   Moreau, C
+   Bergstrom, K
+AF Hansen, Emma
+   Larsen, Ida
+   Reyes, Miguel
+   Moreau, Claire
+   Bergstrom, Karin
+TI How professional vision shapes video clubs in practice
+SO INTERNATIONAL REVIEW OF MATHEMATICS TEACHING
+LA English
+DT Article
+DE professional vision; video clubs; classroom observation; mathematics teacher education; teachers noticing; qualitative research
+AB This synthetic abstract describes a study on professional vision, video clubs, classroom observation, mathematics teacher education, teachers noticing, qualitative research.
+C1 [Hansen, Emma; Larsen, Ida; Reyes, Miguel] Lakeside Univ, Inst Teacher Educ, Utrecht, Netherlands.
+   [Moreau, Claire] Univ Northfield, Sch Educ, Boston, MA 02115 USA.
+   [Bergstrom, Karin] Nordic Inst Teaching, Uppsala, Sweden.
+CR Becker L, 2022, INT REV MATH TEACH, V22, P224, DOI 10.99999/synth.1081
+   Larsen I, 2013, J TEACH VIS STUD, V13, P280, DOI 10.99999/synth.1003
+   Larsen I, 2021, INT REV MATH TEACH, V21, P9, DOI 10.99999/synth.1128
+   Visser L, 2021, J TEACH VIS STUD, V21, P227, DOI 10.99999/synth.1065
+   Ball DL, 2008, J TEACH EDUC, V59, P389, DOI 10.1177/0022487108324554
+NR 5
+TC 3
+Z9 5
+PY 2024
+VL 24
+IS 2
+BP 170
+EP 184
+DI 10.99999/synth.1095
+UT WOS:SYNTH000105
+ER
+PT J
+AU Schmidt, J
+   Walker, H
+AF Schmidt, Jonas
+   Walker, Hannah
+TI Effects of primary school on mathematics anxiety
+SO EDUCATIONAL MIND REVIEW
+LA English
+DT Article
+DE primary school; mathematics anxiety; achievement; self-efficacy; qualitative research
+AB This synthetic abstract describes a study on primary school, mathematics anxiety, achievement, self-efficacy, qualitative research.
+C1 [Schmidt, Jonas; Walker, Hannah] East Lake Normal Univ, Sch Educ, Wuhan, Peoples R China.
+CR Murphy S, 2021, J NUMER COGN LEARN, V21, P204, DOI 10.99999/synth.1066
+   Kelly A, 2023, EDUC MIND REV, V23, P62, DOI 10.99999/synth.1090
+   Okafor C, 2016, J NUMER COGN LEARN, V16, P128, DOI 10.99999/synth.1124
+   Walker H, 2020, EDUC MIND REV, V20, P166, DOI 10.99999/synth.1059
+   Larsen I, 2015, J TEACH VIS STUD, V15, P195, DOI 10.99999/synth.1015
+   Okafor C, 2019, J NUMER COGN LEARN, V19, P241, DOI 10.99999/synth.1125
+NR 6
+TC 15
+Z9 17
+PY 2024
+VL 24
+IS 3
+BP 77
+EP 91
+DI 10.99999/synth.1096
+UT WOS:SYNTH000106
+ER
+PT J
+AU Yamada, A
+   Nguyen, TL
+AF Yamada, Aoi
+   Nguyen, Thi Lan
+TI Teachers learning lesson study (LS) via teacher collaboration
+SO ASIAN PACIFIC MATHEMATICS EDUCATION
+LA English
+DT Article
+DE lesson study (LS); teacher collaboration; knowledge for teaching; lesson study
+AB This synthetic abstract describes a study on lesson study (LS), teacher collaboration, knowledge for teaching, lesson study.
+C1 [Yamada, Aoi] Kanto Univ Educ, Grad Sch Educ, Tokyo, Japan.
+   [Nguyen, Thi Lan] Univ Greenhill, Coll Educ, Austin, TX 78712 USA.
+CR Vo TB, 2015, ASIAN PAC MATH EDUC, V15, P25, DOI 10.99999/synth.1014
+   Davis O, 2017, J COLLAB TEACH LEARN, V17, P124, DOI 10.99999/synth.1031
+   Hoang M, 2013, J COLLAB TEACH LEARN, V13, P242, DOI 10.99999/synth.1002
+   Yamada A, 2018, J COLLAB TEACH LEARN, V18, P85, DOI 10.99999/synth.1039
+   Patel R, 2019, EDUC MIND REV, V19, P5, DOI 10.99999/synth.1044
+   Vo TB, 2015, ASIAN PAC MATH EDUC, V15, P113, DOI 10.99999/synth.1017
+NR 6
+TC 18
+Z9 20
+PY 2024
+VL 24
+IS 3
+BP 62
+EP 76
+DI 10.99999/synth.1097
+UT WOS:SYNTH000107
+ER
+PT J
+AU Visser, L
+   Larsen, I
+   Silva, A
+   Novak, P
+   Le, H
+AF Visser, Lotte
+   Larsen, Ida
+   Silva, Ana
+   Novak, Petra
+   Le, Hanh
+TI How classroom observation shapes mathematics teacher education in practice
+SO JOURNAL OF TEACHER VISION STUDIES
+LA English
+DT Article
+DE classroom observation; mathematics teacher education; preservice teachers; teacher noticing; behaviour
+AB This synthetic abstract describes a study on classroom observation, mathematics teacher education, preservice teachers, teacher noticing, behaviour.
+C1 [Visser, Lotte] Minist Educ Culture & Sci, Dept Teacher Policy, The Hague, Netherlands.
+   [Larsen, Ida] Univ Northfield, Sch Educ, Boston, MA 02115 USA.
+   [Silva, Ana; Novak, Petra; Le, Hanh] Lakeside Univ, Inst Teacher Educ, Utrecht, Netherlands.
+CR Larsen I, 2021, INT REV MATH TEACH, V21, P9, DOI 10.99999/synth.1128
+   Larsen I, 2019, J TEACH VIS STUD, V19, P108, DOI 10.99999/synth.1043
+   Moreau C, 2018, J TEACH VIS STUD, V18, P159, DOI 10.99999/synth.1040
+   Shulman LS, 1986, EDUC RESEARCHER, V15, P4, DOI 10.3102/0013189X015002004
+NR 4
+TC 9
+Z9 11
+PY 2024
+VL 24
+IS 4
+BP 264
+EP 278
+DI 10.99999/synth.1098
+UT WOS:SYNTH000108
+ER
+PT J
+AU Braun, F
+   Fischer, M
+   Schmidt, J
+   Wang, L
+AF Braun, Felix
+   Fischer, Mia
+   Schmidt, Jonas
+   Wang, Li
+TI The role of working memory in self-efficacy
+SO JOURNAL OF NUMERICAL COGNITION AND LEARNING
+LA English
+DT Article
+DE working memory; self-efficacy; achievement; attitudes; qualitative research
+AB This synthetic abstract describes a study on working memory, self-efficacy, achievement, attitudes, qualitative research.
+C1 [Braun, Felix; Fischer, Mia] East Lake Normal Univ, Sch Educ, Wuhan, Peoples R China.
+   [Schmidt, Jonas; Wang, Li] Rhine Valley Univ, Inst Educ Sci, Bonn, Germany.
+CR Patel R, 2019, EDUC MIND REV, V19, P5, DOI 10.99999/synth.1044
+   Murphy S, 2020, EDUC MIND REV, V20, P237, DOI 10.99999/synth.1053
+   Fischer M, 2017, J NUMER COGN LEARN, V17, P102, DOI 10.99999/synth.1033
+   Wang L, 2021, J NUMER COGN LEARN, V21, P252, DOI 10.99999/synth.1130
+   Schmidt J, 2014, J NUMER COGN LEARN, V14, P62, DOI 10.99999/synth.1007
+   Okafor C, 2016, J NUMER COGN LEARN, V16, P128, DOI 10.99999/synth.1124
+NR 6
+TC 8
+Z9 10
+PY 2024
+VL 24
+IS 4
+BP 177
+EP 191
+DI 10.99999/synth.1099
+UT WOS:SYNTH000109
+ER
+PT J
+AU Miller, G
+   Sato, H
+   Yamada, A
+   Tanaka, Y
+   Bergstrom, K
+AF Miller, Grace
+   Sato, Haruto
+   Yamada, Aoi
+   Tanaka, Yuki
+   Bergstrom, Karin
+TI Lesson study in schools: lessons for lesson study (LS)
+SO ASIAN PACIFIC MATHEMATICS EDUCATION
+LA English
+DT Article
+DE lesson study; lesson study (LS); professional development; teacher collaboration
+AB This synthetic abstract describes a study on lesson study, lesson study (LS), professional development, teacher collaboration.
+C1 [Miller, Grace] Minist Educ & Training, Dept Teacher Management, Hanoi, Vietnam.
+   [Sato, Haruto] Central Vietnam Univ, Fac Math Educ, Da Nang, Vietnam.
+   [Yamada, Aoi] Univ Greenhill, Coll Educ, Austin, TX 78712 USA.
+   [Tanaka, Yuki] Kanto Univ Educ, Grad Sch Educ, Tokyo, Japan.
+   [Bergstrom, Karin] Nordic Inst Teaching, Uppsala, Sweden.
+CR Tanaka Y, 2023, ASIAN PAC MATH EDUC, V23, P149, DOI 10.99999/synth.1091
+   Zhou Y, 2018, J NUMER COGN LEARN, V18, P90, DOI 10.99999/synth.1035
+   Miller G, 2023, J COLLAB TEACH LEARN, V23, P224, DOI 10.99999/synth.1085
+   Miller G, 2013, J COLLAB TEACH LEARN, V13, P93, DOI 10.99999/synth.1005
+   Tanaka Y, 2018, ASIAN PAC MATH EDUC, V18, P212, DOI 10.99999/synth.1042
+NR 5
+TC 3
+Z9 5
+PY 2024
+VL 24
+IS 1
+BP 251
+EP 265
+DI 10.99999/synth.1100
+UT WOS:SYNTH000110
+ER
+PT J
+AU Reyes, M
+   Novak, P
+   Ortiz, D
+AF Reyes, Miguel
+   Novak, Petra
+   Ortiz, Daniel
+TI Supporting mathematics teacher education with video clubs
+SO JOURNAL OF TEACHER VISION STUDIES
+LA English
+DT Article
+DE mathematics teacher education; video clubs; professional vision; preservice teachers; teachers noticing
+AB This synthetic abstract describes a study on mathematics teacher education, video clubs, professional vision, preservice teachers, teachers noticing.
+C1 [Reyes, Miguel; Novak, Petra] Lakeside Univ, Inst Teacher Educ, Utrecht, Netherlands.
+   [Ortiz, Daniel] Univ Northfield, Sch Educ, Boston, MA 02115 USA.
+CR Kobayashi R, 2021, ASIAN PAC MATH EDUC, V21, P59, DOI 10.99999/synth.1132
+   Becker L, 2022, INT REV MATH TEACH, V22, P224, DOI 10.99999/synth.1081
+   Becker L, 2021, J TEACH VIS STUD, V21, P45, DOI 10.99999/synth.1068
+   Ball DL, 2008, J TEACH EDUC, V59, P389, DOI 10.1177/0022487108324554
+NR 4
+TC 8
+Z9 10
+PY 2024
+VL 24
+IS 3
+BP 294
+EP 308
+DI 10.99999/synth.1101
+UT WOS:SYNTH000111
+ER
+PT J
+AU Schmidt, J
+   Walker, H
+   Wang, L
+   Patel, R
+AF Schmidt, Jonas
+   Walker, Hannah
+   Wang, Li
+   Patel, Ravi
+TI The role of working memory in mathematics anxiety
+SO JOURNAL OF NUMERICAL COGNITION AND LEARNING
+LA English
+DT Article
+DE working memory; mathematics anxiety; self-efficacy; mathematics education
+AB This synthetic abstract describes a study on working memory, mathematics anxiety, self-efficacy, mathematics education.
+C1 [Schmidt, Jonas] OECD, Directorate Educ & Skills, Paris, France.
+   [Walker, Hannah; Wang, Li; Patel, Ravi] East Lake Normal Univ, Sch Educ, Wuhan, Peoples R China.
+CR Schmidt J, 2021, EDUC MIND REV, V21, P187, DOI 10.99999/synth.1063
+   Wang L, 2022, J NUMER COGN LEARN, V22, P203, DOI 10.99999/synth.1079
+   Schmidt J, 2019, EDUC MIND REV, V19, P146, DOI 10.99999/synth.1050
+NR 3
+TC 9
+Z9 11
+PY 2024
+VL 24
+IS 3
+BP 51
+EP 65
+DI 10.99999/synth.1102
+UT WOS:SYNTH000112
+ER
+PT J
+AU Vo, TB
+   Davis, O
+AF Vo, Thanh Binh
+   Davis, Owen
+TI Knowledge for teaching as a route to teacher collaboration
+SO ASIAN PACIFIC MATHEMATICS EDUCATION
+LA English
+DT Article
+DE knowledge for teaching; teacher collaboration; lesson study; lesson study (LS); qualitative research
+AB This synthetic abstract describes a study on knowledge for teaching, teacher collaboration, lesson study, lesson study (LS), qualitative research.
+C1 [Vo, Thanh Binh] Central Vietnam Univ, Fac Math Educ, Da Nang, Vietnam.
+   [Davis, Owen] Kanto Univ Educ, Grad Sch Educ, Tokyo, Japan.
+CR Yamada A, 2018, J COLLAB TEACH LEARN, V18, P85, DOI 10.99999/synth.1039
+   Kobayashi R, 2019, ASIAN PAC MATH EDUC, V19, P195, DOI 10.99999/synth.1051
+   Kobayashi R, 2021, ASIAN PAC MATH EDUC, V21, P156, DOI 10.99999/synth.1070
+   Miller G, 2020, J COLLAB TEACH LEARN, V20, P214, DOI 10.99999/synth.1054
+   Vo TB, 2015, ASIAN PAC MATH EDUC, V15, P113, DOI 10.99999/synth.1017
+   Vo TB, 2015, ASIAN PAC MATH EDUC, V15, P25, DOI 10.99999/synth.1014
+NR 6
+TC 6
+Z9 8
+PY 2024
+VL 24
+IS 3
+BP 115
+EP 129
+DI 10.99999/synth.1103
+UT WOS:SYNTH000113
+ER
+PT J
+AU Larsen, I
+   Novak, P
+   Hansen, E
+   Le, H
+AF Larsen, Ida
+   Novak, Petra
+   Hansen, Emma
+   Le, Hanh
+TI Developing professional vision through teacher noticing
+SO JOURNAL OF TEACHER VISION STUDIES
+LA English
+DT Article
+DE professional vision; teacher noticing; video clubs; preservice teachers; behaviour; teachers
+AB This synthetic abstract describes a study on professional vision, teacher noticing, video clubs, preservice teachers, behaviour, teachers.
+C1 [Larsen, Ida] Minist Educ Culture & Sci, Dept Teacher Policy, The Hague, Netherlands.
+   [Novak, Petra; Hansen, Emma] Univ Northfield, Sch Educ, Boston, MA 02115 USA.
+   [Le, Hanh] Lakeside Univ, Inst Teacher Educ, Utrecht, Netherlands.
+CR Novak P, 2018, J TEACH VIS STUD, V18, P292, DOI 10.99999/synth.1034
+   Novak P, 2022, J TEACH VIS STUD, V22, P209, DOI 10.99999/synth.1072
+   Moreau C, 2023, J TEACH VIS STUD, V23, P13, DOI 10.99999/synth.1083
+   Larsen I, 2013, J TEACH VIS STUD, V13, P280, DOI 10.99999/synth.1003
+   Silva A, 2021, J TEACH VIS STUD, V21, P202, DOI 10.99999/synth.1062
+   Shulman LS, 1986, EDUC RESEARCHER, V15, P4, DOI 10.3102/0013189X015002004
+NR 6
+TC 6
+Z9 8
+PY 2024
+VL 24
+IS 1
+BP 273
+EP 287
+DI 10.99999/synth.1104
+UT WOS:SYNTH000114
+ER
+PT J
+AU Braun, F
+   Wang, L
+AF Braun, Felix
+   Wang, Li
+TI Exploring primary school and working memory among pupils
+SO EDUCATIONAL MIND REVIEW
+LA English
+DT Article
+DE primary school; working memory; self-efficacy; math anxiety; mathematics education
+AB This synthetic abstract describes a study on primary school, working memory, self-efficacy, math anxiety, mathematics education.
+C1 [Braun, Felix; Wang, Li] Univ Westbridge, Dept Psychol, Leeds, England.
+CR Wang L, 2022, J NUMER COGN LEARN, V22, P203, DOI 10.99999/synth.1079
+   Fischer M, 2017, J NUMER COGN LEARN, V17, P102, DOI 10.99999/synth.1033
+   Schmidt J, 2014, J NUMER COGN LEARN, V14, P62, DOI 10.99999/synth.1007
+   Murphy S, 2016, J NUMER COGN LEARN, V16, P107, DOI 10.99999/synth.1023
+   Moreau C, 2023, J TEACH VIS STUD, V23, P13, DOI 10.99999/synth.1083
+   Moreau C, 2021, INT REV MATH TEACH, V21, P236, DOI 10.99999/synth.1071
+NR 6
+TC 7
+Z9 9
+PY 2024
+VL 24
+IS 4
+BP 151
+EP 165
+DI 10.99999/synth.1105
+UT WOS:SYNTH000115
+ER
+PT J
+AU Tanaka, Y
+   Pham, VD
+   Miller, G
+   Bergstrom, K
+AF Tanaka, Yuki
+   Pham, Van Duc
+   Miller, Grace
+   Bergstrom, Karin
+TI Professional development as a route to knowledge for teaching
+SO ASIAN PACIFIC MATHEMATICS EDUCATION
+LA English
+DT Article
+DE professional development; knowledge for teaching; lesson study; professional-development
+AB This synthetic abstract describes a study on professional development, knowledge for teaching, lesson study, professional-development.
+C1 [Tanaka, Yuki] Minist Educ & Training, Dept Teacher Management, Hanoi, Vietnam.
+   [Pham, Van Duc] Central Vietnam Univ, Fac Math Educ, Da Nang, Vietnam.
+   [Miller, Grace] Univ Greenhill, Coll Educ, Austin, TX 78712 USA.
+   [Bergstrom, Karin] Nordic Inst Teaching, Uppsala, Sweden.
+CR Tanaka Y, 2023, ASIAN PAC MATH EDUC, V23, P149, DOI 10.99999/synth.1091
+   Nguyen TL, 2020, J COLLAB TEACH LEARN, V20, P8, DOI 10.99999/synth.1057
+   Kobayashi R, 2021, ASIAN PAC MATH EDUC, V21, P59, DOI 10.99999/synth.1132
+   Davis O, 2017, J COLLAB TEACH LEARN, V17, P124, DOI 10.99999/synth.1031
+   Hoang M, 2022, ASIAN PAC MATH EDUC, V22, P88, DOI 10.99999/synth.1077
+NR 5
+TC 1
+Z9 3
+PY 2024
+VL 24
+IS 4
+BP 212
+EP 226
+DI 10.99999/synth.1106
+UT WOS:SYNTH000116
+ER
+PT J
+AU Reyes, M
+   Ortiz, D
+   Becker, L
+   Silva, A
+   Le, H
+AF Reyes, Miguel
+   Ortiz, Daniel
+   Becker, Lukas
+   Silva, Ana
+   Le, Hanh
+TI A study of preservice teachers and teacher noticing
+SO JOURNAL OF TEACHER VISION STUDIES
+LA English
+DT Article
+DE preservice teachers; teacher noticing; mathematics teacher education
+AB This synthetic abstract describes a study on preservice teachers, teacher noticing, mathematics teacher education.
+C1 [Reyes, Miguel; Ortiz, Daniel] Univ Northfield, Sch Educ, Boston, MA 02115 USA.
+   [Becker, Lukas; Silva, Ana; Le, Hanh] Lakeside Univ, Inst Teacher Educ, Utrecht, Netherlands.
+CR Moreau C, 2023, J TEACH VIS STUD, V23, P167, DOI 10.99999/synth.1086
+   Moreau C, 2017, INT REV MATH TEACH, V17, P20, DOI 10.99999/synth.1026
+   Silva A, 2017, J TEACH VIS STUD, V17, P147, DOI 10.99999/synth.1032
+   Larsen I, 2021, INT REV MATH TEACH, V21, P9, DOI 10.99999/synth.1128
+   Ortiz D, 2016, J TEACH VIS STUD, V16, P115, DOI 10.99999/synth.1025
+   Hansen E, 2022, INT REV MATH TEACH, V22, P158, DOI 10.99999/synth.1075
+   Ball DL, 2008, J TEACH EDUC, V59, P389, DOI 10.1177/0022487108324554
+NR 7
+TC 1
+Z9 3
+PY 2025
+VL 25
+IS 3
+BP 133
+EP 147
+DI 10.99999/synth.1107
+UT WOS:SYNTH000117
+ER
+PT J
+AU Zhou, Y
+   Walker, H
+   Braun, F
+   Chen, W
+AF Zhou, Yan
+   Walker, Hannah
+   Braun, Felix
+   Chen, Wei
+TI Exploring self-efficacy and working memory among pupils
+SO JOURNAL OF NUMERICAL COGNITION AND LEARNING
+LA English
+DT Article
+DE self-efficacy; working memory; attitudes; mathematics anxiety; mathematics education
+AB This synthetic abstract describes a study on self-efficacy, working memory, attitudes, mathematics anxiety, mathematics education.
+C1 [Zhou, Yan; Walker, Hannah] Rhine Valley Univ, Inst Educ Sci, Bonn, Germany.
+   [Braun, Felix] Univ Westbridge, Dept Psychol, Leeds, England.
+   [Chen, Wei] East Lake Normal Univ, Sch Educ, Wuhan, Peoples R China.
+CR Braun F, 2023, J NUMER COGN LEARN, V23, P200, DOI 10.99999/synth.1087
+   Patel R, 2019, EDUC MIND REV, V19, P5, DOI 10.99999/synth.1044
+   Zhou Y, 2015, J NUMER COGN LEARN, V15, P44, DOI 10.99999/synth.1016
+   Schmidt J, 2018, J NUMER COGN LEARN, V18, P84, DOI 10.99999/synth.1038
+   Okafor C, 2019, J NUMER COGN LEARN, V19, P241, DOI 10.99999/synth.1125
+   Walker H, 2020, EDUC MIND REV, V20, P166, DOI 10.99999/synth.1059
+   Okafor C, 2014, EDUC MIND REV, V14, P97, DOI 10.99999/synth.1123
+NR 7
+TC 5
+Z9 7
+PY 2025
+VL 25
+IS 3
+BP 193
+EP 207
+DI 10.99999/synth.1108
+UT WOS:SYNTH000118
+ER
+PT J
+AU Nguyen, TL
+   Pham, VD
+   Hoang, M
+AF Nguyen, Thi Lan
+   Pham, Van Duc
+   Hoang, Mai
+TI Building knowledge for teaching through curriculum
+SO ASIAN PACIFIC MATHEMATICS EDUCATION
+LA English
+DT Review
+DE knowledge for teaching; curriculum; professional development
+AB This synthetic abstract describes a study on knowledge for teaching, curriculum, professional development.
+C1 [Nguyen, Thi Lan; Pham, Van Duc] Kanto Univ Educ, Grad Sch Educ, Tokyo, Japan.
+   [Hoang, Mai] Univ Greenhill, Coll Educ, Austin, TX 78712 USA.
+CR Miller G, 2023, J COLLAB TEACH LEARN, V23, P224, DOI 10.99999/synth.1085
+   Davis O, 2019, J COLLAB TEACH LEARN, V19, P59, DOI 10.99999/synth.1045
+   Tanaka Y, 2023, ASIAN PAC MATH EDUC, V23, P149, DOI 10.99999/synth.1091
+NR 3
+TC 4
+Z9 6
+PY 2025
+VL 25
+IS 1
+BP 270
+EP 284
+DI 10.99999/synth.1109
+UT WOS:SYNTH000119
+ER
+PT J
+AU Larsen, I
+   Moreau, C
+   Becker, L
+   Novak, P
+   Le, H
+AF Larsen, Ida
+   Moreau, Claire
+   Becker, Lukas
+   Novak, Petra
+   Le, Hanh
+TI A study of preservice teachers and mathematics teacher education
+SO JOURNAL OF TEACHER VISION STUDIES
+LA English
+DT Article
+DE preservice teachers; mathematics teacher education; teacher noticing; video clubs
+AB This synthetic abstract describes a study on preservice teachers, mathematics teacher education, teacher noticing, video clubs.
+C1 [Larsen, Ida] Minist Educ Culture & Sci, Dept Teacher Policy, The Hague, Netherlands.
+   [Moreau, Claire; Le, Hanh] Lakeside Univ, Inst Teacher Educ, Utrecht, Netherlands.
+   [Becker, Lukas; Novak, Petra] Univ Northfield, Sch Educ, Boston, MA 02115 USA.
+CR Moreau C, 2023, J TEACH VIS STUD, V23, P167, DOI 10.99999/synth.1086
+   Moreau C, 2018, J TEACH VIS STUD, V18, P159, DOI 10.99999/synth.1040
+   Larsen I, 2020, INT REV MATH TEACH, V20, P42, DOI 10.99999/synth.1055
+   Larsen I, 2024, J TEACH VIS STUD, V24, P273, DOI 10.99999/synth.1104
+   Silva A, 2013, J TEACH VIS STUD, V13, P289, DOI 10.99999/synth.1000
+   Novak P, 2022, J TEACH VIS STUD, V22, P209, DOI 10.99999/synth.1072
+   Larsen I, 2017, J TEACH VIS STUD, V17, P68, DOI 10.99999/synth.1127
+   Shulman LS, 1986, EDUC RESEARCHER, V15, P4, DOI 10.3102/0013189X015002004
+NR 8
+TC 3
+Z9 5
+PY 2025
+VL 25
+IS 3
+BP 129
+EP 143
+DI 10.99999/synth.1110
+UT WOS:SYNTH000120
+ER
+PT J
+AU Murphy, S
+   Kelly, A
+   Braun, F
+   Tran, M
+AF Murphy, Sean
+   Kelly, Aoife
+   Braun, Felix
+   Tran, Minh
+TI Exploring self-efficacy and mathematics anxiety among pupils
+SO EDUCATIONAL MIND REVIEW
+LA English
+DT Article
+DE self-efficacy; mathematics anxiety; attitudes; behavior
+AB This synthetic abstract describes a study on self-efficacy, mathematics anxiety, attitudes, behavior.
+C1 [Murphy, Sean; Kelly, Aoife; Braun, Felix] Rhine Valley Univ, Inst Educ Sci, Bonn, Germany.
+   [Tran, Minh] Central Vietnam Univ, Fac Math Educ, Da Nang, Vietnam.
+CR Okafor C, 2016, J NUMER COGN LEARN, V16, P128, DOI 10.99999/synth.1124
+   Larsen I, 2024, J TEACH VIS STUD, V24, P273, DOI 10.99999/synth.1104
+   Walker H, 2014, J NUMER COGN LEARN, V14, P199, DOI 10.99999/synth.1010
+   Kelly A, 2023, EDUC MIND REV, V23, P62, DOI 10.99999/synth.1090
+   Patel R, 2019, EDUC MIND REV, V19, P5, DOI 10.99999/synth.1044
+   Larsen I, 2013, J TEACH VIS STUD, V13, P280, DOI 10.99999/synth.1003
+   Kelly A, 2015, EDUC MIND REV, V15, P27, DOI 10.99999/synth.1013
+NR 7
+TC 5
+Z9 7
+PY 2025
+VL 25
+IS 2
+BP 241
+EP 255
+DI 10.99999/synth.1111
+UT WOS:SYNTH000121
+ER
+PT J
+AU Davis, O
+   Sato, H
+AF Davis, Owen
+   Sato, Haruto
+TI Professional development in schools: lessons for teacher collaboration
+SO JOURNAL OF COLLABORATIVE TEACHER LEARNING
+LA English
+DT Article
+DE professional development; teacher collaboration; knowledge for teaching; lesson study
+AB This synthetic abstract describes a study on professional development, teacher collaboration, knowledge for teaching, lesson study.
+C1 [Davis, Owen; Sato, Haruto] Central Vietnam Univ, Fac Math Educ, Da Nang, Vietnam.
+CR Wang L, 2021, J NUMER COGN LEARN, V21, P252, DOI 10.99999/synth.1130
+   Pham VD, 2016, J COLLAB TEACH LEARN, V16, P196, DOI 10.99999/synth.1021
+   Moreau C, 2021, INT REV MATH TEACH, V21, P236, DOI 10.99999/synth.1071
+NR 3
+TC 1
+Z9 3
+PY 2025
+VL 25
+IS 3
+BP 118
+EP 132
+DI 10.99999/synth.1112
+UT WOS:SYNTH000122
+ER
+PT J
+AU Reyes, M
+   Hansen, E
+   Novak, P
+   Larsen, I
+AF Reyes, Miguel
+   Hansen, Emma
+   Novak, Petra
+   Larsen, Ida
+TI A study of video clubs and professional vision
+SO JOURNAL OF TEACHER VISION STUDIES
+LA English
+DT Article
+DE video clubs; professional vision; preservice teachers; teacher noticing; behaviour
+AB This synthetic abstract describes a study on video clubs, professional vision, preservice teachers, teacher noticing, behaviour.
+C1 [Reyes, Miguel; Hansen, Emma; Novak, Petra] Univ Northfield, Sch Educ, Boston, MA 02115 USA.
+   [Larsen, Ida] Lakeside Univ, Inst Teacher Educ, Utrecht, Netherlands.
+CR Wang L, 2017, EDUC MIND REV, V17, P138, DOI 10.99999/synth.1030
+   Visser L, 2021, J TEACH VIS STUD, V21, P227, DOI 10.99999/synth.1065
+   Moreau C, 2018, J TEACH VIS STUD, V18, P159, DOI 10.99999/synth.1040
+   Ball DL, 2008, J TEACH EDUC, V59, P389, DOI 10.1177/0022487108324554
+NR 4
+TC 4
+Z9 6
+PY 2025
+VL 25
+IS 3
+BP 3
+EP 17
+DI 10.99999/synth.1113
+UT WOS:SYNTH000123
+ER
+PT J
+AU Braun, F
+   Murphy, S
+   Fischer, M
+   Chen, W
+AF Braun, Felix
+   Murphy, Sean
+   Fischer, Mia
+   Chen, Wei
+TI The role of primary school in working memory
+SO JOURNAL OF NUMERICAL COGNITION AND LEARNING
+LA English
+DT Article
+DE primary school; working memory; self-efficacy; mathematics education
+AB This synthetic abstract describes a study on primary school, working memory, self-efficacy, mathematics education.
+C1 [Braun, Felix; Murphy, Sean; Chen, Wei] Rhine Valley Univ, Inst Educ Sci, Bonn, Germany.
+   [Fischer, Mia] East Lake Normal Univ, Sch Educ, Wuhan, Peoples R China.
+CR Braun F, 2019, J NUMER COGN LEARN, V19, P185, DOI 10.99999/synth.1047
+   Okafor C, 2014, EDUC MIND REV, V14, P97, DOI 10.99999/synth.1123
+   Zhou Y, 2013, EDUC MIND REV, V13, P69, DOI 10.99999/synth.1001
+   Schmidt J, 2019, EDUC MIND REV, V19, P146, DOI 10.99999/synth.1050
+NR 4
+TC 8
+Z9 10
+PY 2025
+VL 25
+IS 2
+BP 271
+EP 285
+DI 10.99999/synth.1114
+UT WOS:SYNTH000124
+ER
+EF

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BiblioVALOR</title>
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/icon-16.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#ae0625">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap">
+<link rel="stylesheet" href="css/app.css">
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#project"><span class="mark"><img src="assets/mark.png" alt="" width="46" height="28"></span>BiblioVALOR</a>
+  <span class="tag">Bibliometric analysis you can check</span>
+  <a class="guidelink" href="#guide" title="Open the user guide">Guide</a>
+  <span id="topactions"></span>
+</header>
+<div id="banner" class="banner" hidden></div>
+<div class="shell">
+  <nav id="nav" aria-label="Steps"></nav>
+  <main id="main" tabindex="-1"><p class="muted">Loading BiblioVALOR…</p></main>
+</div>
+<footer class="foot">BiblioVALOR 0.2.1 ⓒ Albus Duc Hoang. This software runs in your browser; uploaded files are not stored on external servers and might disappear after refresh. Please cite: A. D. Hoang. (2027) The BiblioVALOR Package.</footer>
+<script>
+/* Startup watchdog: if the app has not started after a while, say so on the page instead of showing "Loading" forever. */
+{
+  const errs = [];
+  addEventListener('error', (e) => errs.push(e.message || (e.target && e.target.src ? 'Could not load ' + e.target.src : 'A file could not be loaded')), true);
+  addEventListener('unhandledrejection', (e) => errs.push(String((e.reason && e.reason.message) || e.reason)));
+  setTimeout(() => {
+    if (window.__bvStarted) return;
+    const m = document.getElementById('main');
+    if (!m) return;
+    const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+    m.innerHTML = '<div class="card"><h3>BiblioVALOR did not start</h3><p>This browser did not run the app. Reloading the page usually helps. If it does not, try an up-to-date Chrome, Edge, Firefox or Safari.</p>' + (errs.length ? '<p class="muted small">Details: ' + errs.slice(0, 3).map(esc).join(' · ') + '</p>' : '') + '<p><button class="btn small" id="bv-reload">Reload</button></p></div>';
+    document.getElementById('bv-reload').addEventListener('click', () => location.reload());
+  }, 12000);
+}
+</script>
+<script type="module" src="src/ui/app.js"></script>
+<noscript><p style="padding:24px">BiblioVALOR needs JavaScript to run.</p></noscript>
+</body>
+</html>

@@ -1,0 +1,72 @@
+// About: information, supported documents, and the team's publications.
+import { h, card, table } from './dom.js';
+
+export function viewAbout() {
+  return h('div', {},
+    h('h2', {}, 'About BiblioVALOR'),
+    card('Information',
+      h('img', { class: 'logo', src: 'assets/logo.png', alt: 'BiblioVALOR logo', width: 640, height: 448 }),
+      h('p', {}, 'BiblioVALOR is a browser application for bibliometric analysis with a validation layer: it checks whether maps, rankings and clusters hold when the database, the settings or the random start change, and lists where indicators disagree. Its name follows the VALOR framework (Verification, Alignment, Logging, Overview, Reproducibility) for reading bibliometric reviews (Hoang, 2025).'),
+      h('p', {}, 'Privacy: this software runs in your browser. Uploaded files are not stored on external servers and might disappear after refresh, so save a project file to keep your work.'),
+      h('p', {}, 'Version 0.2.1 (preview). ⓒ 2026 Albus Duc Hoang. Released under the MIT License: you may use, copy, change and share it, including in other software, as long as the copyright and licence notice stay with it. It comes without warranty.'),
+    ),
+    card('User guide and citation',
+      h('p', {}, 'The user guide explains every screen and function step by step, with examples from the open sample. ', h('a', { href: '#guide' }, 'Open the user guide'), '. Each screen also has a Help link to its page.'),
+      h('p', {}, 'Please cite: A. D. Hoang. (2027) The BiblioVALOR Package. ', h('a', { href: '#guide/how-to-cite' }, 'How to cite BiblioVALOR'), ' gives the full reference and the methods to cite with it.'),
+    ),
+    card('Acknowledgements',
+      h('p', {}, 'BiblioVALOR is an independent implementation. Its design learns from bibliometrix and Biblioshiny, and we acknowledge them as its basis. It does not use or copy their code and is not affiliated with their authors.'),
+      h('p', {}, 'Aria, M., & Cuccurullo, C. (2017). bibliometrix: An R-tool for comprehensive science mapping analysis. Journal of Informetrics, 11(4), 959–975. https://doi.org/10.1016/j.joi.2017.08.007'),
+      h('p', {}, 'Methods also follow Traag, Waltman and van Eck (2019) for Leiden clustering; van Eck and Waltman (2009) for association strength; Callon, Courtial and Laville (1991) for the thematic map; Cobo et al. (2011) for thematic evolution; Small (1973) for co-citation; Garfield (2004) for the historiograph; Brandes (2001) for betweenness; Burt (1992) for structural holes; Gould and Fernandez (1989) for brokerage roles; Hubert and Arabie (1985) for the adjusted Rand index; the OECD and JRC Handbook on Constructing Composite Indicators (2008) for the weighted impact analysis; and Pham, Luong and Hoang (under review) for the K2K keyword framework.'),
+      h('p', {}, 'Map outlines: Natural Earth 1:110m (public domain), via world-atlas by Mike Bostock (ISC licence).'),
+    ),
+  );
+}
+
+const FORMAT_ROWS = [
+  { source: 'Web of Science', format: 'Plain text (.txt)', how: 'Export → Plain text file → Record content: Full record and cited references.', gives: 'Author keywords, Keywords Plus, cited references, affiliations, citations, early access year.' },
+  { source: 'Web of Science', format: 'Tab-delimited (.txt)', how: 'Export → Tab delimited file → Full record and cited references.', gives: 'The same fields as plain text.' },
+  { source: 'Scopus', format: 'CSV', how: 'Export → CSV → tick all citation, bibliographical, abstract and keyword fields, and Include references.', gives: 'Author keywords, index keywords, references, affiliations, citations, EID.' },
+  { source: 'Scopus', format: 'BibTeX (.bib)', how: 'Export → BibTeX with the same fields ticked.', gives: 'As the CSV, when the fields were ticked.' },
+  { source: 'PubMed', format: 'MEDLINE (.nbib or .txt)', how: 'Save → Format: PubMed (MEDLINE).', gives: 'Author keywords, MeSH terms, affiliations. No citation counts or references.' },
+  { source: 'Lens.org', format: 'CSV', how: 'Export → CSV with references.', gives: 'Keywords, MeSH or fields of study, references, affiliations, citations.' },
+  { source: 'Dimensions', format: 'CSV', how: 'Export → Bibliographic mapping or full CSV.', gives: 'Fields of research, references (when exported), affiliations, citations. No author keywords.' },
+  { source: 'OpenAlex', format: 'CSV or JSON', how: 'Download from the OpenAlex web interface, or save API results as JSON.', gives: 'Keywords, topics, referenced works (as OpenAlex ids), institutions, citations.' },
+  { source: 'Other', format: 'BibTeX', how: 'Any BibTeX file, for example from Zotero or Google Scholar.', gives: 'Whatever fields the file holds; often no references or citation counts.' },
+];
+
+const EXTRA_ROWS = [
+  { file: 'Policy uptake', where: 'Weighted impact analysis', layout: 'The template BiblioVALOR exports (the merged data with policy uptake columns such as policy_mentions, policy_documents and policy_bodies), filled in and saved as CSV. Any CSV with a bibliovalor_id, DOI or title column and a column of numbers also works, for example an Overton or Altmetric export.' },
+  { file: 'Researcher-coded keywords', where: 'K2K, stage 2 (Enrichment)', layout: 'CSV with a document column (DOI, title or id), an optional coder column, and one column per code type; or long form: document, code type, value, coder.' },
+  { file: 'Reference set', where: 'K2K, stage 4 (Selection)', layout: 'Any supported export from a broader or neighbouring field, to judge how specific each keyword is.' },
+  { file: 'Saved project', where: 'Project', layout: 'The JSON file BiblioVALOR saves, with decisions and settings.' },
+];
+
+const DOC_TYPES = ['Article', 'Review', 'Proceedings Paper', 'Book Chapter', 'Book', 'Editorial', 'Letter', 'Note', 'Correction', 'Retracted'];
+
+export function viewFormats() {
+  return h('div', {},
+    h('h2', {}, 'Supported documents'),
+    card('Export files',
+      h('p', {}, 'Upload one or more files; the format is recognised from the content. Files from different databases are merged and duplicates removed.'),
+      table(FORMAT_ROWS, [{ key: 'source', label: 'Database' }, { key: 'format', label: 'Format' }, { key: 'how', label: 'How to export' }, { key: 'gives', label: 'What it provides' }], { limit: 0 }),
+      h('p', { class: 'muted small' }, 'Co-citation, the historiograph and local citations need cited references. Thematic and keyword analyses need keywords. Country maps need affiliations.'),
+    ),
+    card('Other files',
+      table(EXTRA_ROWS, [{ key: 'file', label: 'File' }, { key: 'where', label: 'Used in' }, { key: 'layout', label: 'Layout' }], { limit: 0 }),
+    ),
+    card('Document types',
+      h('p', {}, 'Database document types are harmonised to: ', DOC_TYPES.join(', '), '. Retracted items and corrections are flagged on the Clean screen and can be screened out with a recorded reason.'),
+    ),
+  );
+}
+
+export function viewPublications() {
+  return h('div', {},
+    h('h2', {}, "Team's publications"),
+    card('',
+      h('p', { class: 'muted' }, 'Publications by the BiblioVALOR team will be listed here, with the methods each one adds to the app.'),
+      h('ul', { class: 'placeholder' }, h('li', {}, 'Publication 1 (to be added)'), h('li', {}, 'Publication 2 (to be added)'), h('li', {}, 'Publication 3 (to be added)')),
+    ),
+  );
+}
