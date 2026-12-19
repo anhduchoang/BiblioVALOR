@@ -61,7 +61,7 @@ The tests check the parsers and merge against the sample's answer key, Leiden ag
 
 ## Sample data
 
-`samples/learning-styles/` holds the open sample: 1,834 real OpenAlex records (CC0) of articles and reviews citing Pashler et al. (2008) on learning styles. Its README explains how it was made and how to rebuild it with `scripts/build-learning-styles-sample.py`.
+`samples/learning-styles/` holds the open sample: 1,834 real OpenAlex records (CC0) of articles and reviews citing Pashler et al. (2008) on learning styles. Its README explains how it was made and how to rebuild it with `scripts/build-learning-styles-sample.py`. Please cite the data it comes from: Hoang, A.-D., & Hoang, G. Q.-A. (2026). Data for the project “A typology for the bibliometric tracing of epistemic change, illustrated with two episodes from educational research” (https://doi.org/10.5281/zenodo.25093069).
 
 `samples/` also holds made-up data written for this project by `scripts/make-samples.mjs` (run `npm run samples` to make it again). Every author, journal, title and DOI is invented; DOIs use the unassigned prefix 10.99999. It has 125 Web of Science and 93 Scopus records (133 unique papers) with known answers, listed in `samples/synthetic-answer-key.json`:
 

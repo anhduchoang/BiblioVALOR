@@ -42,7 +42,7 @@ export function viewProject(go) {
         open,
       ),
       store.state.files.length ? h('p', { class: 'row' }, h('button', { class: 'btn small', onclick: saveProject }, 'Save this project'), h('span', { class: 'muted small' }, 'One file with your data, settings, notes, weights and the edits you made to maps and labels. Open it later with "Open project" at the top. Connection keys are never saved in it.')) : null,
-      h('p', { class: 'muted small' }, 'The open sample is real data: 1,834 articles and reviews citing Pashler et al. (2008) on learning styles, from OpenAlex (CC0). The synthetic sample is made-up data (125 Web of Science and 93 Scopus records) with known answers, so you can see what each check finds.'),
+      h('p', { class: 'muted small' }, 'The open sample is real data: 1,834 articles and reviews citing Pashler et al. (2008) on learning styles, from OpenAlex (CC0); please cite Hoang & Hoang (2026), https://doi.org/10.5281/zenodo.25093069. The synthetic sample is made-up data (125 Web of Science and 93 Scopus records) with known answers, so you can see what each check finds.'),
       msg,
       s.files.length ? h('p', {}, h('button', { class: 'btn small ghost', onclick: () => { store.reset(); go('project'); } }, 'Clear all data and start again')) : null,
     ),

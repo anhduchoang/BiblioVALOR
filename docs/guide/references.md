@@ -24,6 +24,12 @@ Hoang, A. D. (2027). *The BiblioVALOR package* [Computer software]. https://gith
 
 Hoang, A.-D. (2025). Evaluating bibliometrics reviews: A practical guide for peer review and critical reading. *Evaluation Review, 49*(6), 1074–1102. https://doi.org/10.1177/0193841X251336839
 
+Hoang, A.-D., & Hoang, G. Q.-A. (2026). *Data for the project “A typology for the bibliometric tracing of epistemic change, illustrated with two episodes from educational research”* [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25093069
+
+Hoang, A-D., & Hoang, G. Q-A. (Under review). *What kind of change do we measure? A typology for the bibliometric tracing of epistemic change, illustrated with two episodes from educational research* [Manuscript under review].
+
+Hoang, Q. A., & Hoang, A. D. (2026). *Scoping Literature for Review: The Good, the Bad, and the Ugly Boolean Search Strategies*. arXiv preprint arXiv:2612.12576.
+
 Hubert, L., & Arabie, P. (1985). Comparing partitions. *Journal of Classification, 2*(1), 193–218. https://doi.org/10.1007/BF01908075
 
 Kessler, M. M. (1963). Bibliographic coupling between scientific papers. *American Documentation, 14*(1), 10–25. https://doi.org/10.1002/asi.5090140103

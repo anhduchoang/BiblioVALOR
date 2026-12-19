@@ -32,4 +32,6 @@ Keywords are OpenAlex's own keywords, which BiblioVALOR treats as author keyword
 
 OpenAlex data is released under CC0 1.0. Abstracts in OpenAlex come from publishers and other sources, and rights in them may remain with those sources.
 
-Please cite OpenAlex when you use this sample: Priem, J., Piwowar, H., & Orr, R. (2022). OpenAlex: A fully-open index of scholarly works, authors, venues, institutions, and concepts. arXiv:2205.01833.
+Please cite the data the work list comes from when you use this sample: Hoang, A.-D., & Hoang, G. Q.-A. (2026). Data for the project “A typology for the bibliometric tracing of epistemic change, illustrated with two episodes from educational research” (https://doi.org/10.5281/zenodo.25093069).
+
+Please cite OpenAlex too: Priem, J., Piwowar, H., & Orr, R. (2022). OpenAlex: A fully-open index of scholarly works, authors, venues, institutions, and concepts. arXiv:2205.01833.
