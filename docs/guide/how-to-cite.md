@@ -4,13 +4,13 @@ If you use BiblioVALOR in your research, please cite the software. The app's foo
 
 > Please cite: A. D. Hoang. (2027) The BiblioVALOR Package.
 
-> **Placeholders.** The items marked `[TO BE ADDED: …]` on this page are not available yet. They will be filled in when the public repository, the live site, the archived release and the method paper exist. Until then, cite the software as shown in the short form above.
+> **Placeholders.** The items marked `[TO BE ADDED: …]` on this page are not available yet. They will be filled in when the archived release and the method paper exist.
 
 ## The software
 
 APA 7:
 
-Hoang, A. D. (2027). *The BiblioVALOR package* (Version 0.2.1) [Computer software]. [TO BE ADDED: Zenodo DOI]. [TO BE ADDED: GitHub repository URL]
+Hoang, A. D. (2027). *The BiblioVALOR package* (Version 0.2.1) [Computer software]. [TO BE ADDED: Zenodo DOI]. https://github.com/anhduchoang/BiblioVALOR
 
 BibTeX:
 
@@ -21,7 +21,7 @@ BibTeX:
   year    = {2027},
   version = {0.2.1},
   doi     = {[TO BE ADDED: Zenodo DOI]},
-  url     = {[TO BE ADDED: GitHub repository URL]},
+  url     = {https://github.com/anhduchoang/BiblioVALOR},
   license = {MIT}
 }
 ```
@@ -32,10 +32,10 @@ Please give the version you used. The version is shown in the footer and on Abou
 
 | Item | Address |
 | --- | --- |
-| Source code (GitHub repository) | [TO BE ADDED: GitHub repository URL] |
-| Live site (GitHub Pages) | [TO BE ADDED: live site URL] |
+| Source code (GitHub repository) | https://github.com/anhduchoang/BiblioVALOR |
+| Live site (GitHub Pages) | https://anhduchoang.github.io/BiblioVALOR/ |
 | Archived releases (Zenodo) | [TO BE ADDED: Zenodo DOI] |
-| This user guide | `docs/guide/` in the repository, and the Guide link in the app; [TO BE ADDED: live site URL]/#guide |
+| This user guide | `docs/guide/` in the repository, and the Guide link in the app; https://anhduchoang.github.io/BiblioVALOR/#guide |
 
 ## The method paper
 

@@ -6,7 +6,7 @@ This page explains how to open BiblioVALOR, what you see on the screen, how your
 
 BiblioVALOR is a set of files that runs in a web browser. There is nothing to install and no account.
 
-- **On the web.** Open the BiblioVALOR site in an up-to-date Chrome, Edge, Firefox or Safari. (The address of the live site is listed on [How to cite](how-to-cite.md) once it exists.)
+- **On the web.** Open the BiblioVALOR site at https://anhduchoang.github.io/BiblioVALOR/ in an up-to-date Chrome, Edge, Firefox or Safari.
 - **On your own computer.** Download the code, then serve the `bibliovalor` folder with any static file server, for example:
 
 ```bash
