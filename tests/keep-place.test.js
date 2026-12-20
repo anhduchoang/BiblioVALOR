@@ -57,3 +57,9 @@ test('clean: author name variants have Select all and Clear all', async () => {
   find(vd.viewClean(() => {}), 'Clear all').click();
   assert.equal(Object.keys(store.state.decisions.thesaurus.authors).length, 0);
 });
+
+test('start: a bare address opens the Project screen, whatever was saved', () => {
+  const src = readFileSync(join(root, 'src/ui/app.js'), 'utf8');
+  assert.match(src, /const want = location\.hash\.slice\(1\) \|\| data\?\.route \|\| 'project';/);
+  assert.doesNotMatch(src, /restored \? 'performance'/);
+});

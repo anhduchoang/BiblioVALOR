@@ -181,7 +181,9 @@ async function start(data = {}) {
     store.reset();
     restored = false;
   }
-  const want = location.hash.slice(1) || data?.route || (restored ? 'performance' : 'validation');
+  // A bare address (no #screen) always opens the Project screen. An explicit hash opens that screen;
+  // data.route only comes back from the demo viewer's own reload.
+  const want = location.hash.slice(1) || data?.route || 'project';
   if (!restored) {
     main.innerHTML = '';
     main.append(h('p', { class: 'muted' }, 'Loading the synthetic sample…'));

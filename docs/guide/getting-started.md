@@ -20,7 +20,7 @@ The app works offline once it has loaded. Only the optional OpenAlex search and 
 
 ## The first visit
 
-On your first visit the app loads the **synthetic sample** (made-up data with known answers), runs every validation check, and opens the [Validation](validation.md) screen, so you can see what the app does before you upload anything. A banner at the top says that you are looking at sample data. Press **Clear it and upload your own** to empty the app and go to [Upload](upload.md).
+On your first visit the app loads the **synthetic sample** (made-up data with known answers), runs every validation check, and opens the [Project](project.md) screen, so you can look around before you upload anything; the results of the checks are on the [Validation](validation.md) screen. The site's address without a screen name (no `#` part) always opens the Project screen; an address such as `#performance` opens that screen. A banner at the top says that you are looking at sample data. Press **Clear it and upload your own** to empty the app and go to [Upload](upload.md).
 
 To try the app on real data instead, open the [Project](project.md) screen and press **Try the open sample**.
 
