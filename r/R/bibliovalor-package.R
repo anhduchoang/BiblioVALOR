@@ -1,4 +1,4 @@
-#' bibliovalor: Bibliometric Cleaning, Analysis and Validation in the Browser
+#' bibliovalor: Bibliometric Cleaning, Analysis, Interpreting, and Validation in the Browser
 #'
 #' The package bundles the 'BiblioVALOR' application and serves it on the
 #' user's own computer. Start it with [run_app()]; the application opens in

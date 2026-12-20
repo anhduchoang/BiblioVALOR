@@ -4,7 +4,7 @@
 \name{bibliovalor-package}
 \alias{bibliovalor}
 \alias{bibliovalor-package}
-\title{bibliovalor: Bibliometric Cleaning, Analysis and Validation in the Browser}
+\title{bibliovalor: Bibliometric Cleaning, Analysis, Interpreting, and Validation in the Browser}
 \description{
 The package bundles the 'BiblioVALOR' application and serves it on the
 user's own computer. Start it with \code{\link[=run_app]{run_app()}}; the application opens in

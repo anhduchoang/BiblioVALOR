@@ -1,5 +1,7 @@
 # BiblioVALOR analysis core: function reference
 
+Bibliometric Cleaning, Analysis, Interpreting, and Validation in the Browser.
+
 These pages list the functions of the BiblioVALOR analysis core (`src/core`), generated from the comments in the code with JSDoc (`npm run docs`). The core has no dependencies and runs unchanged in Node.js 20 or later and in the browser.
 
 Install from npm and import the modules as namespaces:

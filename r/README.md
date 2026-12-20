@@ -1,5 +1,7 @@
 # bibliovalor (R package)
 
+Bibliometric Cleaning, Analysis, Interpreting, and Validation in the Browser.
+
 Runs the BiblioVALOR app on your own computer from R.
 
 ```r
