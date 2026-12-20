@@ -4,13 +4,15 @@ If you use BiblioVALOR in your research, please cite the software. The app's foo
 
 > Please cite: A.-D. Hoang. (2026) The BiblioVALOR Package.
 
+In this guide and in the method paper, the software is cited as Hoang (2026a) and the validation dataset as Hoang (2026b), so that the two works by the same author in the same year can be told apart.
+
 > **Placeholders.** The items marked `[TO BE ADDED: …]` on this page are not available yet. They will be filled in when the archived release and the method paper exist.
 
 ## The software
 
 APA 7:
 
-Hoang, A.-D. (2026). *The BiblioVALOR package* (Version 0.2.1) [Computer software]. [TO BE ADDED: Zenodo DOI]. https://github.com/anhduchoang/BiblioVALOR
+Hoang, A.-D. (2026a). *The BiblioVALOR package* (Version 0.2.1) [Computer software]. [TO BE ADDED: Zenodo DOI]. https://github.com/anhduchoang/BiblioVALOR
 
 BibTeX:
 
@@ -75,7 +77,7 @@ If you use the open sample (for example in teaching or in a software paper), cit
 
 BiblioVALOR was compared with bibliometrix 5.6 and VOSviewer 1.6.22 on 781 Scopus and 417 Web of Science records on AI and mathematical problem solving. If you rerun or report that comparison, cite the data:
 
-- Hoang, A.-D. (2026). Research on Study of artificial intelligence (AI) and mathematical problem solving. [Dataset]. Zenodo. https://doi.org/10.5281/zenodo.25433280
+- Hoang, A.-D. (2026b). Research on Study of artificial intelligence (AI) and mathematical problem solving. [Dataset]. Zenodo. https://doi.org/10.5281/zenodo.25433280
 
 ## Licence
 
