@@ -25,7 +25,7 @@ export function viewProject(go) {
   } });
   const msg = h('p', { class: 'warn' });
   return h('div', {},
-    h('img', { class: 'logo', src: 'assets/logo.png', alt: 'BiblioVALOR logo', width: 640, height: 448 }),
+    h('img', { class: 'logo', src: 'assets/logo.png', alt: 'BiblioVALOR logo', width: 640, height: 450 }),
     h('h2', {}, 'Project'),
     h('p', { class: 'lede' }, 'BiblioVALOR helps you run a bibliometric analysis and check whether its findings hold. Everything runs in your browser: uploaded files are not stored on external servers.'),
     card('About this review',

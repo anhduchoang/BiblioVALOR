@@ -5,7 +5,7 @@ export function viewAbout() {
   return h('div', {},
     h('h2', {}, 'About BiblioVALOR'),
     card('Information',
-      h('img', { class: 'logo', src: 'assets/logo.png', alt: 'BiblioVALOR logo', width: 640, height: 448 }),
+      h('img', { class: 'logo', src: 'assets/logo.png', alt: 'BiblioVALOR logo', width: 640, height: 450 }),
       h('p', {}, 'BiblioVALOR is a browser application for bibliometric analysis with a validation layer: it checks whether maps, rankings and clusters hold when the database, the settings or the random start change, and lists where indicators disagree. Its name follows the VALOR framework (Verification, Alignment, Logging, Overview, Reproducibility) for reading bibliometric reviews (Hoang, 2025).'),
       h('p', {}, 'Privacy: this software runs in your browser. Uploaded files are not stored on external servers and might disappear after refresh, so save a project file to keep your work.'),
       h('p', {}, 'Version 0.2.1 (preview). ⓒ 2026 Anh-Duc Hoang. Released under the MIT License: you may use, copy, change and share it, including in other software, as long as the copyright and licence notice stay with it. It comes without warranty.'),
