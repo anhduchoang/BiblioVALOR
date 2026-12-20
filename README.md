@@ -95,7 +95,7 @@ src/core/             analysis, no browser code; tested in Node
 src/ui/               screens, charts, network view
 tests/                node --test
 samples/ scripts/
-assets/               logo and app icons (logo by Anh-Duc Hoang)
+assets/               logo and app icons (logo by Anh-Duc Hoang; vb-icon.svg is the vector mark)
 vendor/world-atlas/   map source data and its licence
 docs/                 method notes and the user guide (docs/guide/)
 ```
