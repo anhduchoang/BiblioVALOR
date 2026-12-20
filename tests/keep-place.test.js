@@ -69,3 +69,18 @@ test('project: the Project screen says how to cite BiblioVALOR', async () => {
   const text = vd.viewProject(() => {}).textContent;
   assert.ok(text.includes('Please cite: A.-D. Hoang. (2026) The BiblioVALOR Package. How to cite BiblioVALOR gives the full reference and the methods to cite with it.'));
 });
+
+test('samples: trying the open sample replaces the synthetic one instead of adding to it', async () => {
+  const vd = await import('../src/ui/views-data.js');
+  const { store } = await import('../src/ui/state.js');
+  store.reset();
+  await vd.loadSample();
+  await vd.loadOpenSample();
+  assert.deepEqual(store.state.files.map((f) => f.name), [vd.OPEN_SAMPLE]);
+  assert.equal(store.state.policy.name, '');
+  assert.match(store.state.project.title, /^Open sample/);
+  assert.deepEqual(store.state.decisions.k2k.searchTerms, ['learning styles']);
+  await vd.loadSample();
+  assert.deepEqual(store.state.files.map((f) => f.name), ['synthetic-wos.txt', 'synthetic-scopus.csv']);
+  assert.match(store.state.project.title, /^Synthetic sample/);
+});

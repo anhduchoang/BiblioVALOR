@@ -68,27 +68,45 @@ export const OPEN_SAMPLE = 'learning-styles-openalex.json';
 /** The open sample: real OpenAlex records (CC0), built by scripts/build-learning-styles-sample.py. */
 export async function loadOpenSample() {
   const text = await getText(`samples/learning-styles/${OPEN_SAMPLE}`, 120000);
-  addFile(OPEN_SAMPLE, text);
+  // The two samples are not mixed: trying the open sample takes the synthetic one out (and its policy
+  // and coded-keyword files), and the other way round. Files the user uploaded stay.
+  dropSampleFiles(SYNTHETIC_FILES);
+  if (!store.state.files.some((f) => f.name === OPEN_SAMPLE)) addFile(OPEN_SAMPLE, text);
   const p = store.state.project;
-  p.title ||= 'Open sample: works citing Pashler et al. (2008) on learning styles';
+  if (!p.title || p.title.startsWith('Synthetic sample')) p.title = 'Open sample: works citing Pashler et al. (2008) on learning styles';
   p.exportDate = '2026-12-19';
   const k = store.state.decisions.k2k;
-  if (!k.searchTerms.length) k.searchTerms = ['learning styles'];
+  if (!k.searchTerms.length || k.searchTerms.join('|') === 'mathematics education|teachers') k.searchTerms = ['learning styles'];
   store.changed('screen');
 }
 
-export async function loadSample() {
-  for (const name of ['synthetic-wos.txt', 'synthetic-scopus.csv']) {
-    addFile(name, await getText(`samples/${name}`));
+const SYNTHETIC_FILES = ['synthetic-wos.txt', 'synthetic-scopus.csv'];
+
+function dropSampleFiles(names) {
+  const had = store.state.files.some((f) => names.includes(f.name));
+  if (!had) return;
+  store.state.files = store.state.files.filter((f) => !names.includes(f.name));
+  if (names === SYNTHETIC_FILES) {
+    if (store.state.policy?.name === 'synthetic-policy-mentions.csv') store.state.policy = { name: '', map: {}, table: null, measure: '' };
+    if (store.state.coded?.name === 'synthetic-coded-keywords.csv') store.state.coded = { name: '', text: '' };
   }
-  store.state.project.title ||= 'Synthetic sample: mathematics teacher education';
+  store.changed('files');
+}
+
+export async function loadSample() {
+  dropSampleFiles([OPEN_SAMPLE]);
+  for (const name of SYNTHETIC_FILES) {
+    if (!store.state.files.some((f) => f.name === name)) addFile(name, await getText(`samples/${name}`));
+  }
+  const pt = store.state.project;
+  if (!pt.title || pt.title.startsWith('Open sample')) pt.title = 'Synthetic sample: mathematics teacher education';
   store.state.project.exportDate = '2026-06-30';
   try {
     const pol = await getText('samples/synthetic-policy-mentions.csv');
     store.state.policy = { name: 'synthetic-policy-mentions.csv', map: {}, table: parsePolicyTable(pol), measure: 'policy_mentions' };
     store.state.coded = { name: 'synthetic-coded-keywords.csv', text: await getText('samples/synthetic-coded-keywords.csv') };
     const k = store.state.decisions.k2k;
-    if (!k.searchTerms.length) k.searchTerms = ['mathematics education', 'teachers'];
+    if (!k.searchTerms.length || k.searchTerms.join('|') === 'learning styles') k.searchTerms = ['mathematics education', 'teachers'];
   } catch {}
   store.changed('screen');
 }
