@@ -28,6 +28,7 @@ export function viewProject(go) {
     h('img', { class: 'logo', src: 'assets/logo.png', alt: 'BiblioVALOR logo', width: 640, height: 450 }),
     h('h2', {}, 'Project'),
     h('p', { class: 'lede' }, 'BiblioVALOR helps you run a bibliometric analysis and check whether its findings hold. Everything runs in your browser: uploaded files are not stored on external servers.'),
+    h('p', {}, 'Please cite: A.-D. Hoang. (2026) The BiblioVALOR Package. ', h('a', { href: '#guide/how-to-cite' }, 'How to cite BiblioVALOR'), ' gives the full reference and the methods to cite with it.'),
     card('About this review',
       field('Title', textInput(p.title, (v) => { p.title = v; store.save(); }, { placeholder: 'For example: Teacher noticing research, 2000–2025' })),
       field('Research questions', h('textarea', { rows: 3, onchange: (e) => { p.questions = e.target.value; store.save(); } }, p.questions || ''), 'The report repeats them so each result can be read against a question.'),

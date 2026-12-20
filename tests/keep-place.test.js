@@ -63,3 +63,9 @@ test('start: a bare address opens the Project screen, whatever was saved', () =>
   assert.match(src, /const want = location\.hash\.slice\(1\) \|\| data\?\.route \|\| 'project';/);
   assert.doesNotMatch(src, /restored \? 'performance'/);
 });
+
+test('project: the Project screen says how to cite BiblioVALOR', async () => {
+  const vd = await import('../src/ui/views-data.js');
+  const text = vd.viewProject(() => {}).textContent;
+  assert.ok(text.includes('Please cite: A.-D. Hoang. (2026) The BiblioVALOR Package. How to cite BiblioVALOR gives the full reference and the methods to cite with it.'));
+});
