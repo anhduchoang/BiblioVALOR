@@ -9,6 +9,7 @@ export function viewAbout() {
       h('p', {}, 'BiblioVALOR is a browser application for bibliometric analysis with a validation layer: it checks whether maps, rankings and clusters hold when the database, the settings or the random start change, and lists where indicators disagree. Its name follows the VALOR framework (Verification, Alignment, Logging, Overview, Reproducibility) for reading bibliometric reviews (Hoang, 2025).'),
       h('p', {}, 'Privacy: this software runs in your browser. Uploaded files are not stored on external servers and might disappear after refresh, so save a project file to keep your work.'),
       h('p', {}, 'Version 0.2.1 (preview). ⓒ 2026 Anh-Duc Hoang. Released under the MIT License: you may use, copy, change and share it, including in other software, as long as the copyright and licence notice stay with it. It comes without warranty.'),
+      h('p', { class: 'author' }, 'Author: Anh-Duc Hoang, Director, Center for Teaching and Learning Innovation, Vietnam Institute for Advanced Study in Mathematics. E-mail: duchoang [at] viasm.edu.vn. ORCID: ', h('a', { href: 'http://orcid.org/0000-0002-0862-6724', target: '_blank', rel: 'noopener' }, 'http://orcid.org/0000-0002-0862-6724'), '.'),
     ),
     card('User guide and citation',
       h('p', {}, 'The user guide explains every screen and function step by step, with examples from the open sample. ', h('a', { href: '#guide' }, 'Open the user guide'), '. Each screen also has a Help link to its page.'),
