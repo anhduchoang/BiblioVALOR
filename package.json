@@ -1,7 +1,7 @@
 {
   "name": "bibliovalor",
   "version": "0.2.1",
-  "description": "BiblioVALOR: Bibliometric Cleaning, Analysis, Interpreting, and Validation in the Browser. Runs in the browser and in Node.js.",
+  "description": "BiblioVALOR: Bibliometric Cleaning, Analysis, Interpretation, and Validation in the Browser. Runs in the browser and in Node.js.",
   "type": "module",
   "license": "MIT",
   "author": {

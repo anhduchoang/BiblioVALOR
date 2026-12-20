@@ -12,3 +12,6 @@ Content-Encoding header so that the installed size stays small.
 0 errors | 0 warnings | 1 note
 
 * This is a new submission.
+* The Title field starts with the package name. The title begins with
+  'BiblioVALOR', the name of the bundled application (the package name is
+  the lower-case 'bibliovalor').
