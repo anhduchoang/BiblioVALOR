@@ -2,7 +2,7 @@
 
 <img src="assets/logo.png" alt="BiblioVALOR logo" width="260">
 
-Bibliometric analysis you can check. BiblioVALOR reads exports from Web of Science, Scopus and other databases, merges and cleans them, maps the field, and then tests whether the findings hold: across databases, settings and random starts.
+An open comprehensive bibliometrics cleaning, analysis, and interpretation platform. BiblioVALOR reads exports from Web of Science, Scopus and other databases, merges and cleans them, maps the field, and then tests whether the findings hold: across databases, settings and random starts.
 
 It runs entirely in the browser and works offline. Uploaded files are not stored on external servers and might disappear after refresh, so save a project file to keep your work. Outside services (OpenAlex search, AI wording) are optional, off by default, and use settings and keys you enter, which stay on your computer and are never written into project files. There is nothing to install and no build step, so it can be served from GitHub Pages or any static host.
 
