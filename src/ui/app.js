@@ -1,5 +1,5 @@
 // App shell: navigation by #hash, screen rendering, first-visit sample.
-import { h } from './dom.js';
+import { h, rememberPlace, restorePlace } from './dom.js';
 import { store, records } from './state.js';
 import { viewProject, viewUpload, viewMerge, viewClean, viewScreen, loadSample } from './views-data.js';
 import { viewPerformance, viewCoword, viewCoauthor } from './views-analysis.js';
@@ -60,6 +60,8 @@ const main = document.getElementById('main');
 const nav = document.getElementById('nav');
 const banner = document.getElementById('banner');
 let current = 'project';
+let lastRendered = null;
+
 
 function go(name) {
   name = ALIAS[name] || name;
@@ -89,9 +91,15 @@ function render(name) {
   } catch (err) {
     console.error(err);
   }
-  main.innerHTML = '';
-  const loading = h('p', { class: 'muted' }, 'Working…');
-  main.append(loading);
+  // Redrawing the screen that is already open (after ticking a box, changing a
+  // setting...) keeps the reader where they were: same scroll position, same focus.
+  const same = name === lastRendered;
+  lastRendered = name;
+  const keep = same ? rememberPlace(main) : null;
+  if (!same) {
+    main.innerHTML = '';
+    main.append(h('p', { class: 'muted' }, 'Working…'));
+  }
   // let the browser paint before heavy screens compute
   setTimeout(() => {
     try {
@@ -107,8 +115,11 @@ function render(name) {
       main.innerHTML = '';
       main.append(errorCard('Something went wrong on this screen', err));
     }
-    main.focus({ preventScroll: true });
-    window.scrollTo({ top: 0 });
+    if (keep) restorePlace(main, keep);
+    else {
+      main.focus({ preventScroll: true });
+      window.scrollTo({ top: 0 });
+    }
     try {
       window.claude?.hot?.snapshot?.(() => ({ route: current }));
     } catch {}

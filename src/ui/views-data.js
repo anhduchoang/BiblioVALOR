@@ -236,6 +236,11 @@ export function viewClean(go) {
     ),
     card(`Author name variants (${authorSugg.length})`,
       h('p', { class: 'muted' }, 'Same surname where one set of initials extends the other. These may be one person or two; check before merging.'),
+      authorSugg.length ? h('div', { class: 'row' },
+        h('button', { class: 'btn small', onclick: () => { authorSugg.forEach((a) => { th.authors[a.variant] = a.target; }); store.changed('clean'); go('clean'); } }, `Select all (${authorSugg.length})`),
+        h('button', { class: 'btn small ghost', onclick: () => { authorSugg.forEach((a) => { delete th.authors[a.variant]; }); store.changed('clean'); go('clean'); } }, 'Clear all'),
+        h('span', { class: 'muted small' }, `${authorSugg.filter((a) => th.authors[a.variant] === a.target).length} of ${authorSugg.length} selected. Check each pair, and untick any that are two different people.`),
+      ) : null,
       authorSugg.length ? table(authorSugg.map((a) => ({ ...a, ok: store.state.decisions.thesaurus.authors[a.variant] === a.target })), [
         { key: 'ok', label: 'Merge', render: (a) => h('input', { type: 'checkbox', checked: a.ok, onchange: (e) => { if (e.target.checked) th.authors[a.variant] = a.target; else delete th.authors[a.variant]; store.changed('clean'); go('clean'); } }), noExport: true },
         { key: 'variant', label: 'Variant' }, { key: 'target', label: 'Becomes' }, { key: 'counts', label: 'Documents', fmt: (v) => v.join(' / ') },

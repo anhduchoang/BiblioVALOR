@@ -149,3 +149,26 @@ export function numberInput(value, onchange, attrs = {}) {
 export function textInput(value, onchange, attrs = {}) {
   return h('input', { type: 'text', value: value ?? '', ...attrs, onchange: (e) => onchange(e.target.value) });
 }
+
+/** Where the reader is on the screen: scroll offsets and which control has focus. */
+export function rememberPlace(root) {
+  const controls = [...root.querySelectorAll('input, select, textarea, button, a[href], [tabindex]')];
+  const active = document.activeElement;
+  return {
+    x: window.scrollX || 0,
+    y: window.scrollY || 0,
+    focus: active && root.contains(active) ? controls.indexOf(active) : -1,
+    inner: [...root.querySelectorAll('.tablewrap, .scroll, [data-keep-scroll]')].map((el) => [el.scrollLeft, el.scrollTop]),
+  };
+}
+
+/** Put the reader back after the screen was drawn again. */
+export function restorePlace(root, place) {
+  const inner = [...root.querySelectorAll('.tablewrap, .scroll, [data-keep-scroll]')];
+  place.inner.forEach(([l, t], i) => { if (inner[i]) { inner[i].scrollLeft = l; inner[i].scrollTop = t; } });
+  if (place.focus >= 0) {
+    const controls = [...root.querySelectorAll('input, select, textarea, button, a[href], [tabindex]')];
+    controls[place.focus]?.focus?.({ preventScroll: true });
+  }
+  window.scrollTo(place.x, place.y);
+}
