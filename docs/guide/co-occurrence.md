@@ -42,7 +42,7 @@ Association strength divides a pair's co-occurrences by what would be expected f
 
 - **Leiden** (Traag et al., 2019) finds groups that maximise modularity and guarantees that each group is connected. It is the default.
 - **Louvain** is the older method that Leiden improves on; it is offered for comparison with tools that use it.
-- **VOSviewer** uses VOSviewer's clustering technique (Waltman et al., 2010): links are normalised by VOSviewer's association strength (based on total link strength) and clustered with its quality function, whatever normalization is chosen above. At the same resolution it gives the same clusters as VOSviewer. In a test on 18 real keyword networks it matched VOSviewer 1.6.22 in 17; in the last, VOSviewer found a slightly better grouping, which more random starts reach.
+- **VOSviewer** uses VOSviewer's clustering technique (Waltman et al., 2010): links are normalised by VOSviewer's association strength (based on total link strength) and clustered with its quality function, whatever normalization is chosen above. At the same resolution it gives the same clusters as VOSviewer. In a test on 18 real keyword networks, built from 781 Scopus and 417 Web of Science records on AI and mathematical problem solving (Hoang, 2026; https://doi.org/10.5281/zenodo.25433280), it matched VOSviewer 1.6.22 in 17; in the last, VOSviewer found a slightly better grouping, which more random starts reach.
 
 The summary reports **modularity** for Leiden and Louvain, and **VOS quality** for VOSviewer clustering. The two numbers are on different scales and cannot be compared with each other.
 

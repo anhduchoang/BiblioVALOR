@@ -71,6 +71,12 @@ If you use the open sample (for example in teaching or in a software paper), cit
 - Priem, J., Piwowar, H., & Orr, R. (2022). OpenAlex: A fully-open index of scholarly works, authors, venues, institutions, and concepts. arXiv:2205.01833.
 - Pashler, H., McDaniel, M., Rohrer, D., & Bjork, R. (2008). Learning styles: Concepts and evidence. *Psychological Science in the Public Interest, 9*(3), 105–119. https://doi.org/10.1111/j.1539-6053.2009.01038.x
 
+## The validation data
+
+BiblioVALOR was compared with bibliometrix 5.6 and VOSviewer 1.6.22 on 781 Scopus and 417 Web of Science records on AI and mathematical problem solving. If you rerun or report that comparison, cite the data:
+
+- Hoang, A.-D. (2026). Research on Study of artificial intelligence (AI) and mathematical problem solving. [Dataset]. Zenodo. https://doi.org/10.5281/zenodo.25433280
+
 ## Licence
 
 BiblioVALOR is released under the MIT License. ⓒ 2026 Albus Duc Hoang. You may use, copy, change and share it, including in other software, as long as the copyright and licence notice stay with it. The full text is in the `LICENSE` file.
