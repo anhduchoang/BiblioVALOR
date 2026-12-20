@@ -30,7 +30,7 @@ Hoang, A.-D., & Hoang, G. Q.-A. (2026). *Data for the project “A typology for 
 
 Hoang, A-D., & Hoang, G. Q-A. (Under review). *What kind of change do we measure? A typology for the bibliometric tracing of epistemic change, illustrated with two episodes from educational research* [Manuscript under review].
 
-Hoang, Q. A., & Hoang, A. D. (2026). *Scoping Literature for Review: The Good, the Bad, and the Ugly Boolean Search Strategies*. arXiv preprint arXiv:2612.12576.
+Hoang, Q. A., & Hoang, A. D. (2026). *Scoping Literature for Review: The Good, the Bad, and the Ugly Boolean Search Strategies*. arXiv preprint arXiv:2612.12576. https://doi.org/10.48550/arXiv.2612.12576
 
 Hubert, L., & Arabie, P. (1985). Comparing partitions. *Journal of Classification, 2*(1), 193–218. https://doi.org/10.1007/BF01908075
 
