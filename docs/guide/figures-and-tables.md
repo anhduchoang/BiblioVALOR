@@ -44,7 +44,7 @@ Most tables have buttons under them, beside the count of rows shown:
 - **Excel**: an Excel workbook (.xlsx) with the raw numbers.
 - **Word**: a Word table formatted for a manuscript, as on screen, with a title.
 
-The Excel and Word files end with the note "Made with BiblioVALOR (A. D. Hoang, 2027)."
+The Excel and Word files end with the note "Made with BiblioVALOR (A.-D. Hoang, 2027)."
 
 Click a column heading to sort; click it again to reverse the order. Long tables show their first rows; **Show all** and **Show fewer** change that.
 

@@ -2,7 +2,7 @@
 
 *Menu: Analyse › 5. Weighted impact analysis*
 
-> **New method, first version for discussion.** The weighted impact analysis is a new method developed for BiblioVALOR by A. D. Hoang. Its design is still being settled, and the open questions are listed at the end of this page and in `docs/weighted-impact-method.md`. Describe it as a first version when you report results, and expect its defaults to change in later releases.
+> **New method, first version for discussion.** The weighted impact analysis is a new method developed for BiblioVALOR by A.-D. Hoang. Its design is still being settled, and the open questions are listed at the end of this page and in `docs/weighted-impact-method.md`. Describe it as a first version when you report results, and expect its defaults to change in later releases.
 
 ## What it does
 

@@ -11,7 +11,7 @@ const NORM_NAMES = { association: 'association strength', cosine: 'cosine simila
 const UNIT_NAMES = { documents: 'documents', authors: 'authors', sources: 'sources' };
 
 export const REFERENCES = {
-  hoang2027: 'Hoang, A. D. (2027). The BiblioVALOR package [Computer software].',
+  hoang2027: 'Hoang, A.-D. (2027). The BiblioVALOR package [Computer software].',
   hoang2025: 'Hoang, A.-D. (2025). Evaluating bibliometrics reviews: A practical guide for peer review and critical reading. Evaluation Review, 49(6), 1074–1102. https://doi.org/10.1177/0193841X251336839',
   aria2017: 'Aria, M., & Cuccurullo, C. (2017). bibliometrix: An R-tool for comprehensive science mapping analysis. Journal of Informetrics, 11(4), 959–975. https://doi.org/10.1016/j.joi.2017.08.007',
   page2021: 'Page, M. J., McKenzie, J. E., Bossuyt, P. M., et al. (2021). The PRISMA 2020 statement: An updated guideline for reporting systematic reviews. BMJ, 372, n71. https://doi.org/10.1136/bmj.n71',

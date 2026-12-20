@@ -6,7 +6,7 @@ Bibliometric analysis you can check. BiblioVALOR reads exports from Web of Scien
 
 It runs entirely in the browser and works offline. Uploaded files are not stored on external servers and might disappear after refresh, so save a project file to keep your work. Outside services (OpenAlex search, AI wording) are optional, off by default, and use settings and keys you enter, which stay on your computer and are never written into project files. There is nothing to install and no build step, so it can be served from GitHub Pages or any static host.
 
-> Version 0.2.1, preview. ⓒ 2026 Albus Duc Hoang. MIT License.
+> Version 0.2.1, preview. ⓒ 2026 Anh-Duc Hoang. MIT License.
 
 ## User guide
 
@@ -95,7 +95,7 @@ src/core/             analysis, no browser code; tested in Node
 src/ui/               screens, charts, network view
 tests/                node --test
 samples/ scripts/
-assets/               logo and app icons (logo by Albus Duc Hoang)
+assets/               logo and app icons (logo by Anh-Duc Hoang)
 vendor/world-atlas/   map source data and its licence
 docs/                 method notes and the user guide (docs/guide/)
 ```
@@ -120,4 +120,4 @@ Map outlines come from Natural Earth 1:110m (public domain) through world-atlas 
 
 ## Credit and licence
 
-ⓒ 2026 Albus Duc Hoang. Released under the MIT License; see `LICENSE`.
+ⓒ 2026 Anh-Duc Hoang. Released under the MIT License; see `LICENSE`.

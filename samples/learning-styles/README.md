@@ -10,7 +10,7 @@ BiblioVALOR's open sample is real bibliographic data from [OpenAlex](https://ope
 
 ## How the sample was made
 
-1. **The work list.** The 1,840 IDs come from the corpus archived on 9 December 2026 for A. D. Hoang's manuscript "What kind of change do we measure? A typology for the bibliometric tracing of epistemic change, illustrated with two episodes from educational research" (submitted to *Scientometrics*). The filter was `cites:W2112955368, publication_year:1985-2025, type:article|review`. The records span 2010 to 2025.
+1. **The work list.** The 1,840 IDs come from the corpus archived on 9 December 2026 for A.-D. Hoang's manuscript "What kind of change do we measure? A typology for the bibliometric tracing of epistemic change, illustrated with two episodes from educational research" (submitted to *Scientometrics*). The filter was `cites:W2112955368, publication_year:1985-2025, type:article|review`. The records span 2010 to 2025.
 2. **The records.** `scripts/build-learning-styles-sample.py` fetched those same works from the OpenAlex API on 19 December 2026, with authors, institutions, countries, keywords, topics, references and abstracts. Six IDs no longer resolve in OpenAlex, so the file has 1,834 records.
 
 To rebuild it, run `python3 scripts/build-learning-styles-sample.py` from the `bibliovalor` folder (Python 3 standard library; set `OPENALEX_API_KEY` for a higher daily limit). OpenAlex changes over time, so a new build will differ slightly in citation counts, keywords and affiliations.

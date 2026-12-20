@@ -20,7 +20,7 @@ Garfield, E. (2004). Historiographic mapping of knowledge domains literature. *J
 
 Gould, R. V., & Fernandez, R. M. (1989). Structures of mediation: A formal approach to brokerage in transaction networks. *Sociological Methodology, 19*, 89–126. https://doi.org/10.2307/270949
 
-Hoang, A. D. (2027). *The BiblioVALOR package* [Computer software]. https://github.com/anhduchoang/BiblioVALOR
+Hoang, A.-D. (2027). *The BiblioVALOR package* [Computer software]. https://github.com/anhduchoang/BiblioVALOR
 
 Hoang, A.-D. (2025). Evaluating bibliometrics reviews: A practical guide for peer review and critical reading. *Evaluation Review, 49*(6), 1074–1102. https://doi.org/10.1177/0193841X251336839
 

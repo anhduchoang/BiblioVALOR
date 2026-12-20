@@ -73,7 +73,7 @@ export function download(name, text, type = 'text/plain') {
 export function officeButtons(name, data, columns, opts = {}) {
   const cols = columns.filter((c) => !c.noExport);
   const title = opts.caption || name.replace(/[-_]/g, ' ');
-  const note = 'Made with BiblioVALOR (A. D. Hoang, 2027).';
+  const note = 'Made with BiblioVALOR (A.-D. Hoang, 2027).';
   const xl = h('button', { class: 'btn small ghost', title: 'Excel workbook (.xlsx)', onclick: () => download(`${name}.xlsx`, xlsxTable(data, cols.map((c) => ({ key: c.key, label: c.label, get: c.csv })), { sheet: title, note }), 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet') }, 'Excel');
   const wd = h('button', { class: 'btn small ghost', title: 'Word table (.docx), formatted for a manuscript', onclick: () => download(`${name}.docx`, docxTable(data, cols.map((c) => ({ key: c.key, label: c.label, get: (r) => {
     const v = c.fmt ? c.fmt(r[c.key], r) : r[c.key];

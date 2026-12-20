@@ -2,7 +2,7 @@
 
 If you use BiblioVALOR in your research, please cite the software. The app's footer gives the short form:
 
-> Please cite: A. D. Hoang. (2027) The BiblioVALOR Package.
+> Please cite: A.-D. Hoang. (2027) The BiblioVALOR Package.
 
 > **Placeholders.** The items marked `[TO BE ADDED: …]` on this page are not available yet. They will be filled in when the archived release and the method paper exist.
 
@@ -10,13 +10,13 @@ If you use BiblioVALOR in your research, please cite the software. The app's foo
 
 APA 7:
 
-Hoang, A. D. (2027). *The BiblioVALOR package* (Version 0.2.1) [Computer software]. [TO BE ADDED: Zenodo DOI]. https://github.com/anhduchoang/BiblioVALOR
+Hoang, A.-D. (2027). *The BiblioVALOR package* (Version 0.2.1) [Computer software]. [TO BE ADDED: Zenodo DOI]. https://github.com/anhduchoang/BiblioVALOR
 
 BibTeX:
 
 ```bibtex
 @software{hoang_bibliovalor_2027,
-  author  = {Hoang, Albus Duc},
+  author  = {Hoang, Anh-Duc},
   title   = {The {BiblioVALOR} Package},
   year    = {2027},
   version = {0.2.1},
@@ -79,4 +79,4 @@ BiblioVALOR was compared with bibliometrix 5.6 and VOSviewer 1.6.22 on 781 Scopu
 
 ## Licence
 
-BiblioVALOR is released under the MIT License. ⓒ 2026 Albus Duc Hoang. You may use, copy, change and share it, including in other software, as long as the copyright and licence notice stay with it. The full text is in the `LICENSE` file.
+BiblioVALOR is released under the MIT License. ⓒ 2026 Anh-Duc Hoang. You may use, copy, change and share it, including in other software, as long as the copyright and licence notice stay with it. The full text is in the `LICENSE` file.
