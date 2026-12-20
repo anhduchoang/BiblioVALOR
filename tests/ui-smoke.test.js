@@ -119,3 +119,11 @@ test('open sample loads and every main screen renders with it', async () => {
     impact: vi.viewImpact, validation: vv.viewValidation, report: vv.viewReport, k2k: vk.viewK2K };
   for (const [name, view] of Object.entries(main)) assert.ok(size(view(() => {})) > 10, name);
 });
+
+test("about: Team's publications lists the six items in order", async () => {
+  const { TEAM_PUBLICATIONS } = await import('../src/ui/views-about.js');
+  assert.equal(TEAM_PUBLICATIONS.length, 6);
+  assert.ok(TEAM_PUBLICATIONS[0].startsWith('Hoang, A. D. (2025). Evaluating bibliometrics reviews'));
+  assert.ok(TEAM_PUBLICATIONS[3].includes('https://doi.org/10.5281/zenodo.25437071'));
+  assert.ok(TEAM_PUBLICATIONS[5].includes('https://doi.org/10.5281/zenodo.25433280'));
+});

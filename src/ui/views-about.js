@@ -61,12 +61,26 @@ export function viewFormats() {
   );
 }
 
+export const TEAM_PUBLICATIONS = [
+  'Hoang, A. D. (2025). Evaluating bibliometrics reviews: A practical guide for peer review and critical reading. Evaluation Review, 49(6), 1074-1102.',
+  'Hoang, Q. A., & Hoang, A. D. (2026). Scoping Literature for Review: The Good, the Bad, and the Ugly Boolean Search Strategies. arXiv preprint arXiv:2612.12576.',
+  'Pham, H. H., Luong, D-H., & Hoang, A. D. (2027). From keywords to knowledge: Developing a framework for strengthening and extending keyword analysis in bibliometric reviews.',
+  'Anh-Duc Hoang. (2026). anhduchoang/BiblioVALOR: BiblioVALOR Software for Bibliometrics data cleaning, analysis, and interpretations (Version Bibliometrics) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25437071',
+  'Hoang, A.-D., & Hoang, G. Q.-A. (2026). Data for the project "A typology for the bibliometric tracing of epistemic change, illustrated with two episodes from educational research" [Dataset]. Zenodo. https://doi.org/10.5281/zenodo.25093070',
+  'Hoang, A.-D. (2026). Research on Study of artificial intelligence (AI) and mathematical problem solving. [Dataset]. Zenodo. https://doi.org/10.5281/zenodo.25433280',
+];
+
+function withLinks(text) {
+  const parts = text.split(/(https:\/\/doi\.org\/\S+)/);
+  return parts.map((t, i) => (i % 2 ? h('a', { href: t, target: '_blank', rel: 'noopener' }, t) : t));
+}
+
 export function viewPublications() {
   return h('div', {},
     h('h2', {}, "Team's publications"),
     card('',
-      h('p', { class: 'muted' }, 'Publications by the BiblioVALOR team will be listed here, with the methods each one adds to the app.'),
-      h('ul', { class: 'placeholder' }, h('li', {}, 'Publication 1 (to be added)'), h('li', {}, 'Publication 2 (to be added)'), h('li', {}, 'Publication 3 (to be added)')),
+      h('p', { class: 'muted' }, 'Publications and data by the BiblioVALOR team.'),
+      h('ol', { class: 'publications' }, ...TEAM_PUBLICATIONS.map((t) => h('li', {}, ...withLinks(t)))),
     ),
   );
 }

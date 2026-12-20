@@ -30,4 +30,4 @@ A reference card for the files BiblioVALOR reads:
 
 ## Team's publications
 
-A placeholder for publications by the BiblioVALOR team, with the methods each one adds to the app. It will be filled in as the papers appear.
+Publications and data by the BiblioVALOR team: the guide to evaluating bibliometric reviews behind the VALOR framework, the FILTER framework for search strategies, the K2K keyword framework, the software itself, and the two datasets used for the open sample and the validation.
