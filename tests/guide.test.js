@@ -47,7 +47,9 @@ test('guide: the weighted impact page says it is a new method under discussion',
 test('guide: how to cite keeps the footer line and marks the missing items', () => {
   const t = read('how-to-cite');
   assert.ok(t.includes('A.-D. Hoang. (2026) The BiblioVALOR Package.'));
-  for (const item of ['Zenodo DOI', 'method paper citation']) assert.ok(t.includes(`[TO BE ADDED: ${item}`), item);
+  assert.ok(t.includes('[TO BE ADDED: method paper citation'), 'method paper placeholder');
+  assert.ok(!t.includes('[TO BE ADDED: Zenodo DOI'), 'Zenodo DOI filled in');
+  assert.ok(t.includes('https://doi.org/10.5281/zenodo.25437071'), 'software DOI');
   assert.ok(t.includes('https://github.com/anhduchoang/BiblioVALOR'), 'repository URL');
   assert.ok(t.includes('https://anhduchoang.github.io/BiblioVALOR/'), 'live site URL');
 });

@@ -22,7 +22,7 @@ Gould, R. V., & Fernandez, R. M. (1989). Structures of mediation: A formal appro
 
 Hoang, A.-D. (2025). Evaluating bibliometrics reviews: A practical guide for peer review and critical reading. *Evaluation Review, 49*(6), 1074–1102. https://doi.org/10.1177/0193841X251336839
 
-Hoang, A.-D. (2026a). *The BiblioVALOR package* [Computer software]. https://github.com/anhduchoang/BiblioVALOR
+Anh-Duc Hoang. (2026a). anhduchoang/BiblioVALOR: BiblioVALOR Software for Bibliometrics data cleaning, analysis, and interpretations (Version Bibliometrics) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25437071
 
 Hoang, A.-D. (2026b). Research on Study of artificial intelligence (AI) and mathematical problem solving. [Dataset]. Zenodo. https://doi.org/10.5281/zenodo.25433280
 

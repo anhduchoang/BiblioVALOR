@@ -121,3 +121,5 @@ Map outlines come from Natural Earth 1:110m (public domain) through world-atlas 
 ## Credit and licence
 
 ⓒ 2026 Anh-Duc Hoang. Released under the MIT License; see `LICENSE`.
+
+Archived release on Zenodo: https://doi.org/10.5281/zenodo.25437071. Please cite: Anh-Duc Hoang. (2026). anhduchoang/BiblioVALOR: BiblioVALOR Software for Bibliometrics data cleaning, analysis, and interpretations (Version Bibliometrics) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25437071

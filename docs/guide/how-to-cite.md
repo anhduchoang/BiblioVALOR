@@ -6,29 +6,30 @@ If you use BiblioVALOR in your research, please cite the software. The app's foo
 
 In this guide and in the method paper, the software is cited as Hoang (2026a) and the validation dataset as Hoang (2026b), so that the two works by the same author in the same year can be told apart.
 
-> **Placeholders.** The items marked `[TO BE ADDED: …]` on this page are not available yet. They will be filled in when the archived release and the method paper exist.
+> **Placeholder.** The item marked `[TO BE ADDED: …]` on this page is not available yet. It will be filled in when the method paper has been published.
 
 ## The software
 
 APA 7:
 
-Hoang, A.-D. (2026a). *The BiblioVALOR package* (Version 0.2.1) [Computer software]. [TO BE ADDED: Zenodo DOI]. https://github.com/anhduchoang/BiblioVALOR
+Anh-Duc Hoang. (2026a). anhduchoang/BiblioVALOR: BiblioVALOR Software for Bibliometrics data cleaning, analysis, and interpretations (Version Bibliometrics) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25437071
 
 BibTeX:
 
 ```bibtex
 @software{hoang_bibliovalor_2026,
   author  = {Hoang, Anh-Duc},
-  title   = {The {BiblioVALOR} Package},
+  title   = {anhduchoang/{BiblioVALOR}: {BiblioVALOR} Software for Bibliometrics data cleaning, analysis, and interpretations},
   year    = {2026},
-  version = {0.2.1},
-  doi     = {[TO BE ADDED: Zenodo DOI]},
+  version = {Bibliometrics},
+  publisher = {Zenodo},
+  doi     = {10.5281/zenodo.25437071},
   url     = {https://github.com/anhduchoang/BiblioVALOR},
   license = {MIT}
 }
 ```
 
-Please give the version you used. The version is shown in the footer and on About › Information.
+The Zenodo record archives the release; its DOI is https://doi.org/10.5281/zenodo.25437071. When you report results, also give the app version you used (for example 0.2.1). The version is shown in the footer and on About › Information.
 
 ## Where BiblioVALOR lives
 
@@ -36,14 +37,14 @@ Please give the version you used. The version is shown in the footer and on Abou
 | --- | --- |
 | Source code (GitHub repository) | https://github.com/anhduchoang/BiblioVALOR |
 | Live site (GitHub Pages) | https://anhduchoang.github.io/BiblioVALOR/ |
-| Archived releases (Zenodo) | [TO BE ADDED: Zenodo DOI] |
+| Archived release (Zenodo) | https://doi.org/10.5281/zenodo.25437071 |
 | This user guide | `docs/guide/` in the repository, and the Guide link in the app; https://anhduchoang.github.io/BiblioVALOR/#guide |
 
 ## The method paper
 
 The design and the validation layer of BiblioVALOR, and the weighted impact analysis, are described in:
 
-[TO BE ADDED: method paper citation (planned for MethodsX or arXiv)]
+[TO BE ADDED: method paper citation (planned for the Journal of Statistical Software)]
 
 Cite the method paper when you use or discuss the methods (for example the validation checks or the weighted impact analysis), and the software when you report results made with it. Citing both is best.
 

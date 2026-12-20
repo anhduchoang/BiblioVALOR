@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use BiblioVALOR, please cite it as below."
+title: "anhduchoang/BiblioVALOR: BiblioVALOR Software for Bibliometrics data cleaning, analysis, and interpretations"
+type: software
+authors:
+  - family-names: Hoang
+    given-names: Anh-Duc
+    orcid: "https://orcid.org/0000-0002-0862-6724"
+version: Bibliometrics
+doi: 10.5281/zenodo.25437071
+license: MIT
+repository-code: "https://github.com/anhduchoang/BiblioVALOR"
+url: "https://anhduchoang.github.io/BiblioVALOR/"
