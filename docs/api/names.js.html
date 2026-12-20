@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>JSDoc: Source: names.js</title>
+
+    <script src="scripts/prettify/prettify.js"> </script>
+    <script src="scripts/prettify/lang-css.js"> </script>
+    <!--[if lt IE 9]>
+      <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+    <link type="text/css" rel="stylesheet" href="styles/prettify-tomorrow.css">
+    <link type="text/css" rel="stylesheet" href="styles/jsdoc-default.css">
+</head>
+
+<body>
+
+<div id="main">
+
+    <h1 class="page-title">Source: names.js</h1>
+
+    
+
+
+
+    
+    <section>
+        <article>
+            <pre class="prettyprint source linenums"><code>// Author names, affiliations, countries and institutions.
+import { stripAccents } from './util.js';
+
+const PARTICLES = new Set(['van', 'von', 'de', 'der', 'den', 'da', 'di', 'del', 'della', 'dos', 'du', 'la', 'le', 'ter', 'ten', 'al', 'el', 'bin', 'ibn']);
+
+function initialsOf(given) {
+  const g = stripAccents(given).replace(/\(.*?\)/g, ' ').trim();
+  if (!g) return '';
+  // "AD" or "A.D." or "A D" already initials
+  const compact = g.replace(/[\s.\-]/g, '');
+  if (/^[A-Z]{1,4}$/.test(compact) &amp;&amp; (g === g.toUpperCase())) return compact;
+  return g
+    .split(/[\s.\-]+/)
+    .filter(Boolean)
+    .map((t) => t[0].toUpperCase())
+    .join('');
+}
+
+/**
+ * Normalize an author name to the "SURNAME INITIALS" key used for counting and networks,
+ * e.g. "Hoang, Anh Duc" -> "HOANG AD", "Anh Duc Hoang" -> "HOANG AD", "Hoang A.D." -> "HOANG AD".
+ */
+export function normalizeAuthor(raw) {
+  let s = String(raw ?? '')
+    .replace(/\(\d+\)/g, '') // Scopus author ids
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (!s || /^\[?anonymous\]?$/i.test(s)) return '';
+  let surname;
+  let given;
+  if (s.includes(',')) {
+    [surname, given] = s.split(/,(.*)/s).map((x) => (x || '').trim());
+  } else {
+    const toks = s.split(' ');
+    const last = toks[toks.length - 1];
+    if (toks.length > 1 &amp;&amp; /^([A-Z]\.?){1,4}$/.test(last.replace(/-/g, ''))) {
+      // "Hoang AD" or "Hoang A.D."
+      given = last;
+      surname = toks.slice(0, -1).join(' ');
+    } else if (toks.length > 1) {
+      // "Anh Duc Hoang": surname is last token plus any particles before it
+      let i = toks.length - 1;
+      while (i > 1 &amp;&amp; PARTICLES.has(toks[i - 1].toLowerCase())) i--;
+      surname = toks.slice(i).join(' ');
+      given = toks.slice(0, i).join(' ');
+    } else {
+      surname = s;
+      given = '';
+    }
+  }
+  const sur = stripAccents(surname).toUpperCase().replace(/[^A-Z' \-]/g, '').replace(/\s+/g, ' ').trim();
+  const ini = initialsOf(given);
+  return ini ? `${sur} ${ini}` : sur;
+}
+
+// Country names and common variants found in WoS, Scopus, PubMed and OpenAlex affiliations.
+const COUNTRY_VARIANTS = {
+  USA: ['usa', 'united states', 'united states of america', 'u.s.a.', 'u.s.'],
+  'United Kingdom': ['united kingdom', 'uk', 'england', 'scotland', 'wales', 'north ireland', 'northern ireland', 'great britain'],
+  China: ['china', 'peoples r china', "people's republic of china", 'pr china', 'p.r. china'],
+  'Hong Kong': ['hong kong'],
+  Taiwan: ['taiwan'],
+  'South Korea': ['south korea', 'korea', 'republic of korea', 'korea, republic of'],
+  Vietnam: ['vietnam', 'viet nam'],
+  Russia: ['russia', 'russian federation'],
+  Iran: ['iran', 'islamic republic of iran'],
+  Turkey: ['turkey', 'turkiye', 'türkiye'],
+  Netherlands: ['netherlands', 'the netherlands'],
+  'Czech Republic': ['czech republic', 'czechia'],
+  'United Arab Emirates': ['united arab emirates', 'u arab emirates', 'uae'],
+  'Saudi Arabia': ['saudi arabia'],
+  'South Africa': ['south africa'],
+  'New Zealand': ['new zealand'],
+};
+const SIMPLE = [
+  'Afghanistan', 'Albania', 'Algeria', 'Argentina', 'Armenia', 'Australia', 'Austria', 'Azerbaijan', 'Bahrain', 'Bangladesh', 'Belarus', 'Belgium', 'Benin', 'Bhutan', 'Bolivia', 'Bosnia and Herzegovina', 'Botswana', 'Brazil', 'Brunei', 'Bulgaria', 'Burkina Faso', 'Cambodia', 'Cameroon', 'Canada', 'Chile', 'Colombia', 'Costa Rica', 'Croatia', 'Cuba', 'Cyprus', 'Denmark', 'Ecuador', 'Egypt', 'Estonia', 'Ethiopia', 'Fiji', 'Finland', 'France', 'Georgia', 'Germany', 'Ghana', 'Greece', 'Guatemala', 'Hungary', 'Iceland', 'India', 'Indonesia', 'Iraq', 'Ireland', 'Israel', 'Italy', 'Jamaica', 'Japan', 'Jordan', 'Kazakhstan', 'Kenya', 'Kuwait', 'Kyrgyzstan', 'Laos', 'Latvia', 'Lebanon', 'Libya', 'Lithuania', 'Luxembourg', 'Macao', 'Madagascar', 'Malawi', 'Malaysia', 'Mali', 'Malta', 'Mexico', 'Moldova', 'Mongolia', 'Montenegro', 'Morocco', 'Mozambique', 'Myanmar', 'Namibia', 'Nepal', 'Nicaragua', 'Niger', 'Nigeria', 'North Macedonia', 'Norway', 'Oman', 'Pakistan', 'Palestine', 'Panama', 'Paraguay', 'Peru', 'Philippines', 'Poland', 'Portugal', 'Qatar', 'Romania', 'Rwanda', 'Senegal', 'Serbia', 'Singapore', 'Slovakia', 'Slovenia', 'Spain', 'Sri Lanka', 'Sudan', 'Sweden', 'Switzerland', 'Syria', 'Tanzania', 'Thailand', 'Tunisia', 'Uganda', 'Ukraine', 'Uruguay', 'Uzbekistan', 'Venezuela', 'Yemen', 'Zambia', 'Zimbabwe',
+];
+const COUNTRY_LOOKUP = new Map();
+for (const [canon, vars] of Object.entries(COUNTRY_VARIANTS)) for (const v of vars) COUNTRY_LOOKUP.set(v, canon);
+for (const c of SIMPLE) COUNTRY_LOOKUP.set(c.toLowerCase(), c);
+const US_STATES = /\b(AL|AK|AZ|AR|CA|CO|CT|DE|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY|DC)( \d{5})?$/;
+
+/** Find the country of one affiliation string, or '' when none is recognised. */
+export function countryOf(aff) {
+  const parts = String(aff ?? '')
+    .replace(/\.$/, '')
+    .split(',')
+    .map((x) => stripAccents(x).trim());
+  for (let i = parts.length - 1; i >= 0; i--) {
+    const p = parts[i].toLowerCase().replace(/\.$/, '').trim();
+    if (COUNTRY_LOOKUP.has(p)) return COUNTRY_LOOKUP.get(p);
+    if (US_STATES.test(parts[i].trim()) &amp;&amp; i === parts.length - 1) return 'USA';
+    // "Peoples R China" style tails or "Hanoi 100000 Vietnam"
+    for (const [k, v] of COUNTRY_LOOKUP) {
+      if (k.length >= 3 &amp;&amp; p.endsWith(' ' + k)) return v;
+    }
+  }
+  return '';
+}
+
+const INST_WORDS = /\b(univ|university|universit|institut|institute|college|school|academy|acad|hospital|hosp|center|centre|ctr|polytechnic|ministry|council|foundation|laboratory|lab)\b/i;
+
+/** Pick the institution part of one affiliation string. */
+export function institutionOf(aff) {
+  const parts = String(aff ?? '')
+    .replace(/^\[[^\]]*\]\s*/, '')
+    .split(',')
+    .map((x) => x.trim())
+    .filter(Boolean);
+  if (!parts.length) return '';
+  const hit = parts.find((p) => /\b(univ|university|universit)/i.test(p)) || parts.find((p) => INST_WORDS.test(p)) || parts[0];
+  return stripAccents(hit).toUpperCase().replace(/\s+/g, ' ').replace(/\.$/, '').trim();
+}
+</code></pre>
+        </article>
+    </section>
+
+
+
+
+</div>
+
+<nav>
+    <h2><a href="index.html">Home</a></h2><h3>Modules</h3><ul><li><a href="module-bibliovalor.html">bibliovalor</a></li></ul><h3>Global</h3><ul><li><a href="global.html#DEFAULT_STARTS">DEFAULT_STARTS</a></li><li><a href="global.html#FIELD_GUIDE">FIELD_GUIDE</a></li><li><a href="global.html#GUIDE_PAGES">GUIDE_PAGES</a></li><li><a href="global.html#HELP_FOR_ROUTE">HELP_FOR_ROUTE</a></li><li><a href="global.html#POLICY_COLUMNS">POLICY_COLUMNS</a></li><li><a href="global.html#actorNetwork">actorNetwork</a></li><li><a href="global.html#addRankGap">addRankGap</a></li><li><a href="global.html#adjustedRand">adjustedRand</a></li><li><a href="global.html#affiliationLinks">affiliationLinks</a></li><li><a href="global.html#aiRequest">aiRequest</a></li><li><a href="global.html#aiText">aiText</a></li><li><a href="global.html#allCentralities">allCentralities</a></li><li><a href="global.html#analyseNetwork">analyseNetwork</a></li><li><a href="global.html#annualProduction">annualProduction</a></li><li><a href="global.html#applyCleaning">applyCleaning</a></li><li><a href="global.html#applyFilters">applyFilters</a></li><li><a href="global.html#articleNetwork">articleNetwork</a></li><li><a href="global.html#auditTrail">auditTrail</a></li><li><a href="global.html#authorTable">authorTable</a></li><li><a href="global.html#betweenness">betweenness</a></li><li><a href="global.html#bibliographicCoupling">bibliographicCoupling</a></li><li><a href="global.html#bounds">bounds</a></li><li><a href="global.html#bradford">bradford</a></li><li><a href="global.html#bridgeActors">bridgeActors</a></li><li><a href="global.html#brokerageRoles">brokerageRoles</a></li><li><a href="global.html#buildFilter">buildFilter</a></li><li><a href="global.html#buildMethods">buildMethods</a></li><li><a href="global.html#buildNetwork">buildNetwork</a></li><li><a href="global.html#callAI">callAI</a></li><li><a href="global.html#canonicalReferences">canonicalReferences</a></li><li><a href="global.html#clusterLayout">clusterLayout</a></li><li><a href="global.html#clusterNetwork">clusterNetwork</a></li><li><a href="global.html#clusterSummary">clusterSummary</a></li><li><a href="global.html#clusteringStability">clusteringStability</a></li><li><a href="global.html#clustersConnected">clustersConnected</a></li><li><a href="global.html#coCitation">coCitation</a></li><li><a href="global.html#codeByCode">codeByCode</a></li><li><a href="global.html#coderAgreement">coderAgreement</a></li><li><a href="global.html#combine">combine</a></li><li><a href="global.html#components">components</a></li><li><a href="global.html#computeLocalCitations">computeLocalCitations</a></li><li><a href="global.html#contradictionList">contradictionList</a></li><li><a href="global.html#countBy">countBy</a></li><li><a href="global.html#countWorks">countWorks</a></li><li><a href="global.html#countryCollaboration">countryCollaboration</a></li><li><a href="global.html#countryOf">countryOf</a></li><li><a href="global.html#countryTable">countryTable</a></li><li><a href="global.html#crc32">crc32</a></li><li><a href="global.html#crossClusterTies">crossClusterTies</a></li><li><a href="global.html#degree">degree</a></li><li><a href="global.html#describeSearch">describeSearch</a></li><li><a href="global.html#descriptives">descriptives</a></li><li><a href="global.html#detectDelimiter">detectDelimiter</a></li><li><a href="global.html#detectFormat">detectFormat</a></li><li><a href="global.html#diceSimilarity">diceSimilarity</a></li><li><a href="global.html#documentTable">documentTable</a></li><li><a href="global.html#docxSections">docxSections</a></li><li><a href="global.html#docxTable">docxTable</a></li><li><a href="global.html#edgeList">edgeList</a></li><li><a href="global.html#eigenvector">eigenvector</a></li><li><a href="global.html#encodeTiff">encodeTiff</a></li><li><a href="global.html#factorialAnalysis">factorialAnalysis</a></li><li><a href="global.html#fairTopN">fairTopN</a></li><li><a href="global.html#fetchWorks">fetchWorks</a></li><li><a href="global.html#fieldCompleteness">fieldCompleteness</a></li><li><a href="global.html#fieldCoverage">fieldCoverage</a></li><li><a href="global.html#finalCodes">finalCodes</a></li><li><a href="global.html#flagFrom">flagFrom</a></li><li><a href="global.html#forceLayout">forceLayout</a></li><li><a href="global.html#fromProject">fromProject</a></li><li><a href="global.html#fromTags">fromTags</a></li><li><a href="global.html#gIndex">gIndex</a></li><li><a href="global.html#groupBy">groupBy</a></li><li><a href="global.html#guideChecklist">guideChecklist</a></li><li><a href="global.html#guideRoute">guideRoute</a></li><li><a href="global.html#hIndex">hIndex</a></li><li><a href="global.html#harmonicCloseness">harmonicCloseness</a></li><li><a href="global.html#harmonizeDocType">harmonizeDocType</a></li><li><a href="global.html#historiograph">historiograph</a></li><li><a href="global.html#impactFactors">impactFactors</a></li><li><a href="global.html#institutionOf">institutionOf</a></li><li><a href="global.html#isGuidePage">isGuidePage</a></li><li><a href="global.html#isRetracted">isRetracted</a></li><li><a href="global.html#itemsPerDoc">itemsPerDoc</a></li><li><a href="global.html#k2kChecklist">k2kChecklist</a></li><li><a href="global.html#k2kMethodsText">k2kMethodsText</a></li><li><a href="global.html#kappaWords">kappaWords</a></li><li><a href="global.html#kendallTauB">kendallTauB</a></li><li><a href="global.html#keywordByCode">keywordByCode</a></li><li><a href="global.html#keywordTable">keywordTable</a></li><li><a href="global.html#leiden">leiden</a></li><li><a href="global.html#linearFit">linearFit</a></li><li><a href="global.html#lotka">lotka</a></li><li><a href="global.html#makeRecord">makeRecord</a></li><li><a href="global.html#makeSlices">makeSlices</a></li><li><a href="global.html#mapName">mapName</a></li><li><a href="global.html#matchCoded">matchCoded</a></li><li><a href="global.html#mean">mean</a></li><li><a href="global.html#median">median</a></li><li><a href="global.html#mergeRecords">mergeRecords</a></li><li><a href="global.html#mergedExport">mergedExport</a></li><li><a href="global.html#methodsParagraphs">methodsParagraphs</a></li><li><a href="global.html#methodsPrompt">methodsPrompt</a></li><li><a href="global.html#methodsText">methodsText</a></li><li><a href="global.html#nmi">nmi</a></li><li><a href="global.html#normaliseValues">normaliseValues</a></li><li><a href="global.html#normalize">normalize</a></li><li><a href="global.html#normalizeAuthor">normalizeAuthor</a></li><li><a href="global.html#normalizeDoi">normalizeDoi</a></li><li><a href="global.html#normalizeText">normalizeText</a></li><li><a href="global.html#pageLinks">pageLinks</a></li><li><a href="global.html#pagerank">pagerank</a></li><li><a href="global.html#parseBibtex">parseBibtex</a></li><li><a href="global.html#parseBibtexEntries">parseBibtexEntries</a></li><li><a href="global.html#parseCoded">parseCoded</a></li><li><a href="global.html#parseCsv">parseCsv</a></li><li><a href="global.html#parseCsvRows">parseCsvRows</a></li><li><a href="global.html#parseDimensionsCsv">parseDimensionsCsv</a></li><li><a href="global.html#parseFile">parseFile</a></li><li><a href="global.html#parseInline">parseInline</a></li><li><a href="global.html#parseLensCsv">parseLensCsv</a></li><li><a href="global.html#parseMarkdown">parseMarkdown</a></li><li><a href="global.html#parseOpenAlexCsv">parseOpenAlexCsv</a></li><li><a href="global.html#parseOpenAlexJson">parseOpenAlexJson</a></li><li><a href="global.html#parsePolicyFile">parsePolicyFile</a></li><li><a href="global.html#parsePolicyTable">parsePolicyTable</a></li><li><a href="global.html#parsePubmed">parsePubmed</a></li><li><a href="global.html#parseReference">parseReference</a></li><li><a href="global.html#parseScopusCsv">parseScopusCsv</a></li><li><a href="global.html#parseWosPlain">parseWosPlain</a></li><li><a href="global.html#parseWosTab">parseWosTab</a></li><li><a href="global.html#pearson">pearson</a></li><li><a href="global.html#pendingVariants">pendingVariants</a></li><li><a href="global.html#periods">periods</a></li><li><a href="global.html#pngWithDpi">pngWithDpi</a></li><li><a href="global.html#policyScope">policyScope</a></li><li><a href="global.html#positionVsCitations">positionVsCitations</a></li><li><a href="global.html#prismaCounts">prismaCounts</a></li><li><a href="global.html#prismaSvg">prismaSvg</a></li><li><a href="global.html#qualityOf">qualityOf</a></li><li><a href="global.html#quantile">quantile</a></li><li><a href="global.html#ranks">ranks</a></li><li><a href="global.html#referenceKeys">referenceKeys</a></li><li><a href="global.html#referenceString">referenceString</a></li><li><a href="global.html#reportHtml">reportHtml</a></li><li><a href="global.html#resetUids">resetUids</a></li><li><a href="global.html#resolveLink">resolveLink</a></li><li><a href="global.html#resolvePolicy">resolvePolicy</a></li><li><a href="global.html#resolveReferences">resolveReferences</a></li><li><a href="global.html#risingAuthors">risingAuthors</a></li><li><a href="global.html#rng">rng</a></li><li><a href="global.html#round">round</a></li><li><a href="global.html#scoreActors">scoreActors</a></li><li><a href="global.html#searchTermCheck">searchTermCheck</a></li><li><a href="global.html#sectorOf">sectorOf</a></li><li><a href="global.html#selectionMeasures">selectionMeasures</a></li><li><a href="global.html#shapePoints">shapePoints</a></li><li><a href="global.html#shortLabel">shortLabel</a></li><li><a href="global.html#shuffle">shuffle</a></li><li><a href="global.html#slug">slug</a></li><li><a href="global.html#sourceSensitivity">sourceSensitivity</a></li><li><a href="global.html#sourceTable">sourceTable</a></li><li><a href="global.html#spearman">spearman</a></li><li><a href="global.html#splitList">splitList</a></li><li><a href="global.html#splitScopusAuthors">splitScopusAuthors</a></li><li><a href="global.html#splitScopusReferences">splitScopusReferences</a></li><li><a href="global.html#strength">strength</a></li><li><a href="global.html#stripAccents">stripAccents</a></li><li><a href="global.html#structuralHoles">structuralHoles</a></li><li><a href="global.html#subgraph">subgraph</a></li><li><a href="global.html#suggestAuthorMerges">suggestAuthorMerges</a></li><li><a href="global.html#suggestCuts">suggestCuts</a></li><li><a href="global.html#suggestMerges">suggestMerges</a></li><li><a href="global.html#sum">sum</a></li><li><a href="global.html#symmetricEigen">symmetricEigen</a></li><li><a href="global.html#tableCsv">tableCsv</a></li><li><a href="global.html#thematicEvolution">thematicEvolution</a></li><li><a href="global.html#thesaurusCoverage">thesaurusCoverage</a></li><li><a href="global.html#thinNodes">thinNodes</a></li><li><a href="global.html#thresholdEffect">thresholdEffect</a></li><li><a href="global.html#thresholdSensitivity">thresholdSensitivity</a></li><li><a href="global.html#thresholdWhereCapStops">thresholdWhereCapStops</a></li><li><a href="global.html#tidyKeyword">tidyKeyword</a></li><li><a href="global.html#toCsv">toCsv</a></li><li><a href="global.html#toGexf">toGexf</a></li><li><a href="global.html#toInt">toInt</a></li><li><a href="global.html#toProject">toProject</a></li><li><a href="global.html#toSettings">toSettings</a></li><li><a href="global.html#toVosviewer">toVosviewer</a></li><li><a href="global.html#trigrams">trigrams</a></li><li><a href="global.html#uniq">uniq</a></li><li><a href="global.html#variantKey">variantKey</a></li><li><a href="global.html#vosSimilarity">vosSimilarity</a></li><li><a href="global.html#wardClusters">wardClusters</a></li><li><a href="global.html#weightedImpact">weightedImpact</a></li><li><a href="global.html#weightedImpactBoth">weightedImpactBoth</a></li><li><a href="global.html#worksToText">worksToText</a></li><li><a href="global.html#worksUrl">worksUrl</a></li><li><a href="global.html#xlsxTable">xlsxTable</a></li><li><a href="global.html#yearMismatches">yearMismatches</a></li><li><a href="global.html#zip">zip</a></li></ul>
+</nav>
+
+<br class="clear">
+
+<footer>
+    Documentation generated by <a href="https://github.com/jsdoc/jsdoc">JSDoc 4.0.5</a>
+</footer>
+
+<script> prettyPrint(); </script>
+<script src="scripts/linenumber.js"> </script>
+</body>
+</html>

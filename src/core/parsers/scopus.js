@@ -43,6 +43,11 @@ export function splitScopusReferences(s) {
   return out;
 }
 
+/**
+ * Reads a Scopus CSV export into records of the common data model, including references, affiliations and the EID.
+ * @param {*} text
+ * @param {*} [file='']
+ */
 export function parseScopusCsv(text, file = '') {
   const { records } = parseCsv(text, { delimiter: ',' });
   return records.map((r) => {

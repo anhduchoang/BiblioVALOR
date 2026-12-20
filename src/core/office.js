@@ -11,6 +11,12 @@ const CRC_TABLE = (() => {
   return t;
 })();
 
+/**
+ * CRC-32 checksum of a byte range, as needed for the ZIP container of Word and Excel files.
+ * @param {*} bytes
+ * @param {*} [start=0]
+ * @param {*} [end=bytes.length]
+ */
 export function crc32(bytes, start = 0, end = bytes.length) {
   let c = 0xffffffff;
   for (let i = start; i < end; i++) c = CRC_TABLE[(c ^ bytes[i]) & 0xff] ^ (c >>> 8);
@@ -19,7 +25,11 @@ export function crc32(bytes, start = 0, end = bytes.length) {
 
 const enc = new TextEncoder();
 
-// ---------- PNG: write the resolution (pHYs chunk) so journals see 300 or 600 dpi ----------
+/**
+ * ---------- PNG: write the resolution (pHYs chunk) so journals see 300 or 600 dpi ----------
+ * @param {*} png
+ * @param {*} dpi
+ */
 export function pngWithDpi(png, dpi) {
   const bytes = png instanceof Uint8Array ? png : new Uint8Array(png);
   const ppm = Math.round(dpi / 0.0254);

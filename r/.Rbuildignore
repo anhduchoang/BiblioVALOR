@@ -1,0 +1,6 @@
+^cran-comments\.md$
+^build-r-package\.sh$
+^\.Rhistory$
+^README\.md$
+^.*\.tar\.gz$
+^bibliovalor\.Rcheck$

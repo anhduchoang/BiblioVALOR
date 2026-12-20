@@ -10,6 +10,10 @@ function refSurnameYear(ref) {
   return { year: year ? +year : null, surname: sur ? sur.split(' ')[0] : '' };
 }
 
+/**
+ * Counts, for every record, how often it is cited by the other records in the data set (local citations, LC), and stores the count in `record.lc`. References are matched by DOI, by database id, or by first author and year with a title, volume or page check.
+ * @param {*} records
+ */
 export function computeLocalCitations(records) {
   const byDoi = new Map();
   const byId = new Map();

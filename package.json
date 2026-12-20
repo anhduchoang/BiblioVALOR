@@ -1,14 +1,73 @@
 {
   "name": "bibliovalor",
   "version": "0.2.1",
-  "description": "BiblioVALOR: a browser app for bibliometric analysis with built-in validation checks.",
+  "description": "BiblioVALOR: an open bibliometrics cleaning, analysis, and interpretation platform with built-in validation checks. Runs in the browser and in Node.js.",
   "type": "module",
-  "private": true,
   "license": "MIT",
-  "author": "Anh-Duc Hoang",
+  "author": {
+    "name": "Anh-Duc Hoang",
+    "url": "https://orcid.org/0000-0002-0862-6724"
+  },
+  "homepage": "https://anhduchoang.github.io/BiblioVALOR/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/anhduchoang/BiblioVALOR.git"
+  },
+  "bugs": {
+    "url": "https://github.com/anhduchoang/BiblioVALOR/issues"
+  },
+  "keywords": [
+    "bibliometrics",
+    "science mapping",
+    "scientometrics",
+    "co-occurrence",
+    "co-citation",
+    "leiden",
+    "clustering stability",
+    "web of science",
+    "scopus",
+    "openalex"
+  ],
+  "exports": {
+    ".": "./src/core/index.js",
+    "./core/*": "./src/core/*",
+    "./package.json": "./package.json"
+  },
+  "main": "./src/core/index.js",
+  "bin": {
+    "bibliovalor": "bin/bibliovalor.js"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "css/",
+    "assets/vb-icon.svg",
+    "assets/logo.png",
+    "assets/mark.png",
+    "assets/icon-16.png",
+    "assets/icon-32.png",
+    "assets/icon-192.png",
+    "assets/icon-512.png",
+    "assets/apple-touch-icon.png",
+    "assets/icon-180.png",
+    "docs/guide/",
+    "docs/api/",
+    "samples/",
+    "vendor/",
+    "index.html",
+    "manifest.webmanifest",
+    "CITATION.cff",
+    "LICENSE",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
+    "start": "node bin/bibliovalor.js --open",
     "test": "node --test tests/*.test.js",
+    "docs": "jsdoc -c jsdoc.json",
     "samples": "node scripts/make-samples.mjs",
-    "serve": "python3 -m http.server 8080"
+    "serve": "node bin/bibliovalor.js"
   }
 }

@@ -4,6 +4,11 @@ import { edgeList } from './network/graph.js';
 
 export const PROJECT_VERSION = 2;
 
+/**
+ * Writes table rows as CSV text, with the given columns as the header row; values are quoted where needed.
+ * @param {*} rows
+ * @param {*} columns
+ */
 export function tableCsv(rows, columns) {
   return toCsv(rows, columns);
 }
@@ -65,6 +70,10 @@ export function toProject(state) {
   });
 }
 
+/**
+ * Reads a saved BiblioVALOR project file (JSON) and checks that it was written by BiblioVALOR and by this or an older version.
+ * @param {*} text
+ */
 export function fromProject(text) {
   const data = JSON.parse(text);
   if (data.app !== 'BiblioVALOR') throw new Error('This is not a BiblioVALOR project file.');

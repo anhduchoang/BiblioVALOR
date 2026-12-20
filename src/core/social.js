@@ -16,6 +16,10 @@ const MAP_NAME = {
   Swaziland: 'eSwatini',
   'South Sudan': 'S. Sudan',
 };
+/**
+ * Country name as used by the world map, for names that differ between databases and the map data.
+ * @param {*} country
+ */
 export const mapName = (country) => MAP_NAME[country] || country;
 
 /**
@@ -58,6 +62,10 @@ const SECTOR_RULES = [
   ['academic', /\b(school|sch|academy|acad)\b/i],
 ];
 
+/**
+ * Classifies an affiliation into a sector (academic, research institute, government, international organisation, non-governmental organisation, industry or other) by keyword rules.
+ * @param {*} aff
+ */
 export function sectorOf(aff) {
   const s = String(aff || '');
   for (const [sector, re] of SECTOR_RULES) if (re.test(s)) return sector;

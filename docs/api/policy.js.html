@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>JSDoc: Source: policy.js</title>
+
+    <script src="scripts/prettify/prettify.js"> </script>
+    <script src="scripts/prettify/lang-css.js"> </script>
+    <!--[if lt IE 9]>
+      <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+    <link type="text/css" rel="stylesheet" href="styles/prettify-tomorrow.css">
+    <link type="text/css" rel="stylesheet" href="styles/jsdoc-default.css">
+</head>
+
+<body>
+
+<div id="main">
+
+    <h1 class="page-title">Source: policy.js</h1>
+
+    
+
+
+
+    
+    <section>
+        <article>
+            <pre class="prettyprint source linenums"><code>// Policy uptake data that users fill in themselves: export the merged records with empty
+// policy uptake columns, let the user fill them, and read the file back.
+import { toCsv, parseCsv } from './csv.js';
+import { normalizeDoi, normalizeText } from './util.js';
+
+/** Columns users can add for policy uptake. All are counts except level and source, which are text. */
+export const POLICY_COLUMNS = [
+  { key: 'policy_mentions', label: 'Policy mentions', help: 'Times the document is cited or mentioned in policy documents.', numeric: true, default: true },
+  { key: 'policy_documents', label: 'Distinct policy documents', help: 'Number of different policy documents that cite it.', numeric: true, default: true },
+  { key: 'policy_bodies', label: 'Distinct policy bodies', help: 'Number of different governments, agencies or organisations that cite it.', numeric: true, default: true },
+  { key: 'policy_level', label: 'Highest policy level', help: 'Text: local, national or international.', numeric: false, default: false },
+  { key: 'policy_source', label: 'Where the counts come from', help: 'Text: for example Overton, Altmetric, or your own search.', numeric: false, default: false },
+];
+
+const META = [
+  { key: 'bibliovalor_id', label: 'bibliovalor_id', get: (r) => r.uid },
+  { key: 'doi', label: 'doi', get: (r) => r.doi || '' },
+  { key: 'title', label: 'title', get: (r) => r.title },
+  { key: 'year', label: 'year', get: (r) => r.year ?? '' },
+  { key: 'authors', label: 'authors', get: (r) => r.authors.join('; ') },
+  { key: 'source', label: 'source', get: (r) => r.source },
+  { key: 'databases', label: 'databases', get: (r) => (r.sources || [r.db]).join('; ') },
+  { key: 'document_type', label: 'document_type', get: (r) => r.docType || '' },
+  { key: 'citations', label: 'citations', get: (r) => r.tc ?? 0 },
+  { key: 'author_keywords', label: 'author_keywords', get: (r) => r.authorKeywords.join('; ') },
+  { key: 'affiliations', label: 'affiliations', get: (r) => r.affiliations.join('; ') },
+];
+
+/**
+ * The merged records as one CSV. With policyColumns, empty columns are added for the user to fill;
+ * values already loaded (prefill: Map uid -> {column: value}) are written in so nothing is lost.
+ */
+export function mergedExport(records, { policyColumns = [], prefill = null } = {}) {
+  const cols = [...META];
+  for (const key of policyColumns) {
+    const c = POLICY_COLUMNS.find((x) => x.key === key) || { key, label: key };
+    cols.push({ key: c.key, label: c.key, get: (r) => prefill?.get(r.uid)?.[c.key] ?? '' });
+  }
+  return toCsv(records, cols);
+}
+
+const ID_COL = /^(bibliovalor[_ ]?id|uid|id|record[_ ]?id)$/i;
+const SKIP = /^(doi|title|year|authors?|source|databases?|document[_ ]?type|citations|author[_ ]?keywords|affiliations|abstract)$/i;
+
+/**
+ * Read a filled file back. Works with the exported file and with any CSV that has a DOI or title
+ * column. Returns the rows, the policy columns found, and which of them hold numbers.
+ */
+export function parsePolicyTable(text) {
+  const { header, records: raw } = parseCsv(text);
+  const warnings = [];
+  const idCol = header.find((h) => ID_COL.test(h.trim()));
+  const doiCol = header.find((h) => /doi/i.test(h));
+  const titleCol = header.find((h) => /^title$/i.test(h.trim()));
+  const yearCol = header.find((h) => /^year$/i.test(h.trim()));
+  if (!idCol &amp;&amp; !doiCol &amp;&amp; !titleCol) warnings.push('The file needs a bibliovalor_id, DOI or title column so its rows can be matched to documents.');
+  const valueCols = header.filter((h) => h &amp;&amp; h !== idCol &amp;&amp; h !== doiCol &amp;&amp; h !== titleCol &amp;&amp; h !== yearCol &amp;&amp; !SKIP.test(h.trim()));
+  const num = (v) => {
+    const t = String(v ?? '').trim();
+    if (!t) return null;
+    const n = Number(t.replace(/,/g, ''));
+    return Number.isFinite(n) ? n : NaN;
+  };
+  const numeric = valueCols.filter((c) => {
+    const vals = raw.map((r) => num(r[c])).filter((v) => v !== null);
+    return vals.length > 0 &amp;&amp; vals.every((v) => !Number.isNaN(v));
+  });
+  const rows = raw.map((r) => ({
+    id: idCol ? String(r[idCol] || '').trim() : '',
+    doi: doiCol ? normalizeDoi(r[doiCol]) : '',
+    title: titleCol ? r[titleCol] : '',
+    year: yearCol ? Number(r[yearCol]) || null : null,
+    values: Object.fromEntries(valueCols.map((c) => [c, numeric.includes(c) ? num(r[c]) : String(r[c] ?? '').trim()])),
+  }));
+  const filled = rows.filter((r) => numeric.some((c) => r.values[c] != null)).length;
+  if (!numeric.length) warnings.push('No column with numbers was found besides the document details. Fill in at least one count column, such as policy_mentions.');
+  return { rows, columns: valueCols, numeric, filled, warnings };
+}
+
+/**
+ * Match rows to records (by BiblioVALOR id, then DOI, then title and year) and build the
+ * policy uptake value per record for one measure column. Empty cells count as not filled.
+ */
+export function resolvePolicy(records, table, measure) {
+  const byUid = new Map(records.map((r) => [r.uid, r]));
+  const byDoi = new Map(records.filter((r) => r.doi).map((r) => [r.doi, r]));
+  const byTitle = new Map(records.map((r) => [normalizeText(r.title), r]));
+  const map = {};
+  const values = new Map();
+  let matched = 0;
+  let unmatched = 0;
+  let filled = 0;
+  for (const row of table.rows || []) {
+    const r = (row.id &amp;&amp; byUid.get(row.id)) || (row.doi &amp;&amp; byDoi.get(row.doi)) || (row.title &amp;&amp; byTitle.get(normalizeText(row.title)));
+    if (!r || (row.year &amp;&amp; r.year &amp;&amp; row.year !== r.year &amp;&amp; !(row.id || row.doi))) {
+      unmatched++;
+      continue;
+    }
+    matched++;
+    values.set(r.uid, row.values);
+    const v = row.values[measure];
+    if (typeof v === 'number' &amp;&amp; Number.isFinite(v)) {
+      map[r.uid] = v;
+      filled++;
+    }
+  }
+  return { map, values, matched, unmatched, filled };
+}
+</code></pre>
+        </article>
+    </section>
+
+
+
+
+</div>
+
+<nav>
+    <h2><a href="index.html">Home</a></h2><h3>Modules</h3><ul><li><a href="module-bibliovalor.html">bibliovalor</a></li></ul><h3>Global</h3><ul><li><a href="global.html#DEFAULT_STARTS">DEFAULT_STARTS</a></li><li><a href="global.html#FIELD_GUIDE">FIELD_GUIDE</a></li><li><a href="global.html#GUIDE_PAGES">GUIDE_PAGES</a></li><li><a href="global.html#HELP_FOR_ROUTE">HELP_FOR_ROUTE</a></li><li><a href="global.html#POLICY_COLUMNS">POLICY_COLUMNS</a></li><li><a href="global.html#actorNetwork">actorNetwork</a></li><li><a href="global.html#addRankGap">addRankGap</a></li><li><a href="global.html#adjustedRand">adjustedRand</a></li><li><a href="global.html#affiliationLinks">affiliationLinks</a></li><li><a href="global.html#aiRequest">aiRequest</a></li><li><a href="global.html#aiText">aiText</a></li><li><a href="global.html#allCentralities">allCentralities</a></li><li><a href="global.html#analyseNetwork">analyseNetwork</a></li><li><a href="global.html#annualProduction">annualProduction</a></li><li><a href="global.html#applyCleaning">applyCleaning</a></li><li><a href="global.html#applyFilters">applyFilters</a></li><li><a href="global.html#articleNetwork">articleNetwork</a></li><li><a href="global.html#auditTrail">auditTrail</a></li><li><a href="global.html#authorTable">authorTable</a></li><li><a href="global.html#betweenness">betweenness</a></li><li><a href="global.html#bibliographicCoupling">bibliographicCoupling</a></li><li><a href="global.html#bounds">bounds</a></li><li><a href="global.html#bradford">bradford</a></li><li><a href="global.html#bridgeActors">bridgeActors</a></li><li><a href="global.html#brokerageRoles">brokerageRoles</a></li><li><a href="global.html#buildFilter">buildFilter</a></li><li><a href="global.html#buildMethods">buildMethods</a></li><li><a href="global.html#buildNetwork">buildNetwork</a></li><li><a href="global.html#callAI">callAI</a></li><li><a href="global.html#canonicalReferences">canonicalReferences</a></li><li><a href="global.html#clusterLayout">clusterLayout</a></li><li><a href="global.html#clusterNetwork">clusterNetwork</a></li><li><a href="global.html#clusterSummary">clusterSummary</a></li><li><a href="global.html#clusteringStability">clusteringStability</a></li><li><a href="global.html#clustersConnected">clustersConnected</a></li><li><a href="global.html#coCitation">coCitation</a></li><li><a href="global.html#codeByCode">codeByCode</a></li><li><a href="global.html#coderAgreement">coderAgreement</a></li><li><a href="global.html#combine">combine</a></li><li><a href="global.html#components">components</a></li><li><a href="global.html#computeLocalCitations">computeLocalCitations</a></li><li><a href="global.html#contradictionList">contradictionList</a></li><li><a href="global.html#countBy">countBy</a></li><li><a href="global.html#countWorks">countWorks</a></li><li><a href="global.html#countryCollaboration">countryCollaboration</a></li><li><a href="global.html#countryOf">countryOf</a></li><li><a href="global.html#countryTable">countryTable</a></li><li><a href="global.html#crc32">crc32</a></li><li><a href="global.html#crossClusterTies">crossClusterTies</a></li><li><a href="global.html#degree">degree</a></li><li><a href="global.html#describeSearch">describeSearch</a></li><li><a href="global.html#descriptives">descriptives</a></li><li><a href="global.html#detectDelimiter">detectDelimiter</a></li><li><a href="global.html#detectFormat">detectFormat</a></li><li><a href="global.html#diceSimilarity">diceSimilarity</a></li><li><a href="global.html#documentTable">documentTable</a></li><li><a href="global.html#docxSections">docxSections</a></li><li><a href="global.html#docxTable">docxTable</a></li><li><a href="global.html#edgeList">edgeList</a></li><li><a href="global.html#eigenvector">eigenvector</a></li><li><a href="global.html#encodeTiff">encodeTiff</a></li><li><a href="global.html#factorialAnalysis">factorialAnalysis</a></li><li><a href="global.html#fairTopN">fairTopN</a></li><li><a href="global.html#fetchWorks">fetchWorks</a></li><li><a href="global.html#fieldCompleteness">fieldCompleteness</a></li><li><a href="global.html#fieldCoverage">fieldCoverage</a></li><li><a href="global.html#finalCodes">finalCodes</a></li><li><a href="global.html#flagFrom">flagFrom</a></li><li><a href="global.html#forceLayout">forceLayout</a></li><li><a href="global.html#fromProject">fromProject</a></li><li><a href="global.html#fromTags">fromTags</a></li><li><a href="global.html#gIndex">gIndex</a></li><li><a href="global.html#groupBy">groupBy</a></li><li><a href="global.html#guideChecklist">guideChecklist</a></li><li><a href="global.html#guideRoute">guideRoute</a></li><li><a href="global.html#hIndex">hIndex</a></li><li><a href="global.html#harmonicCloseness">harmonicCloseness</a></li><li><a href="global.html#harmonizeDocType">harmonizeDocType</a></li><li><a href="global.html#historiograph">historiograph</a></li><li><a href="global.html#impactFactors">impactFactors</a></li><li><a href="global.html#institutionOf">institutionOf</a></li><li><a href="global.html#isGuidePage">isGuidePage</a></li><li><a href="global.html#isRetracted">isRetracted</a></li><li><a href="global.html#itemsPerDoc">itemsPerDoc</a></li><li><a href="global.html#k2kChecklist">k2kChecklist</a></li><li><a href="global.html#k2kMethodsText">k2kMethodsText</a></li><li><a href="global.html#kappaWords">kappaWords</a></li><li><a href="global.html#kendallTauB">kendallTauB</a></li><li><a href="global.html#keywordByCode">keywordByCode</a></li><li><a href="global.html#keywordTable">keywordTable</a></li><li><a href="global.html#leiden">leiden</a></li><li><a href="global.html#linearFit">linearFit</a></li><li><a href="global.html#lotka">lotka</a></li><li><a href="global.html#makeRecord">makeRecord</a></li><li><a href="global.html#makeSlices">makeSlices</a></li><li><a href="global.html#mapName">mapName</a></li><li><a href="global.html#matchCoded">matchCoded</a></li><li><a href="global.html#mean">mean</a></li><li><a href="global.html#median">median</a></li><li><a href="global.html#mergeRecords">mergeRecords</a></li><li><a href="global.html#mergedExport">mergedExport</a></li><li><a href="global.html#methodsParagraphs">methodsParagraphs</a></li><li><a href="global.html#methodsPrompt">methodsPrompt</a></li><li><a href="global.html#methodsText">methodsText</a></li><li><a href="global.html#nmi">nmi</a></li><li><a href="global.html#normaliseValues">normaliseValues</a></li><li><a href="global.html#normalize">normalize</a></li><li><a href="global.html#normalizeAuthor">normalizeAuthor</a></li><li><a href="global.html#normalizeDoi">normalizeDoi</a></li><li><a href="global.html#normalizeText">normalizeText</a></li><li><a href="global.html#pageLinks">pageLinks</a></li><li><a href="global.html#pagerank">pagerank</a></li><li><a href="global.html#parseBibtex">parseBibtex</a></li><li><a href="global.html#parseBibtexEntries">parseBibtexEntries</a></li><li><a href="global.html#parseCoded">parseCoded</a></li><li><a href="global.html#parseCsv">parseCsv</a></li><li><a href="global.html#parseCsvRows">parseCsvRows</a></li><li><a href="global.html#parseDimensionsCsv">parseDimensionsCsv</a></li><li><a href="global.html#parseFile">parseFile</a></li><li><a href="global.html#parseInline">parseInline</a></li><li><a href="global.html#parseLensCsv">parseLensCsv</a></li><li><a href="global.html#parseMarkdown">parseMarkdown</a></li><li><a href="global.html#parseOpenAlexCsv">parseOpenAlexCsv</a></li><li><a href="global.html#parseOpenAlexJson">parseOpenAlexJson</a></li><li><a href="global.html#parsePolicyFile">parsePolicyFile</a></li><li><a href="global.html#parsePolicyTable">parsePolicyTable</a></li><li><a href="global.html#parsePubmed">parsePubmed</a></li><li><a href="global.html#parseReference">parseReference</a></li><li><a href="global.html#parseScopusCsv">parseScopusCsv</a></li><li><a href="global.html#parseWosPlain">parseWosPlain</a></li><li><a href="global.html#parseWosTab">parseWosTab</a></li><li><a href="global.html#pearson">pearson</a></li><li><a href="global.html#pendingVariants">pendingVariants</a></li><li><a href="global.html#periods">periods</a></li><li><a href="global.html#pngWithDpi">pngWithDpi</a></li><li><a href="global.html#policyScope">policyScope</a></li><li><a href="global.html#positionVsCitations">positionVsCitations</a></li><li><a href="global.html#prismaCounts">prismaCounts</a></li><li><a href="global.html#prismaSvg">prismaSvg</a></li><li><a href="global.html#qualityOf">qualityOf</a></li><li><a href="global.html#quantile">quantile</a></li><li><a href="global.html#ranks">ranks</a></li><li><a href="global.html#referenceKeys">referenceKeys</a></li><li><a href="global.html#referenceString">referenceString</a></li><li><a href="global.html#reportHtml">reportHtml</a></li><li><a href="global.html#resetUids">resetUids</a></li><li><a href="global.html#resolveLink">resolveLink</a></li><li><a href="global.html#resolvePolicy">resolvePolicy</a></li><li><a href="global.html#resolveReferences">resolveReferences</a></li><li><a href="global.html#risingAuthors">risingAuthors</a></li><li><a href="global.html#rng">rng</a></li><li><a href="global.html#round">round</a></li><li><a href="global.html#scoreActors">scoreActors</a></li><li><a href="global.html#searchTermCheck">searchTermCheck</a></li><li><a href="global.html#sectorOf">sectorOf</a></li><li><a href="global.html#selectionMeasures">selectionMeasures</a></li><li><a href="global.html#shapePoints">shapePoints</a></li><li><a href="global.html#shortLabel">shortLabel</a></li><li><a href="global.html#shuffle">shuffle</a></li><li><a href="global.html#slug">slug</a></li><li><a href="global.html#sourceSensitivity">sourceSensitivity</a></li><li><a href="global.html#sourceTable">sourceTable</a></li><li><a href="global.html#spearman">spearman</a></li><li><a href="global.html#splitList">splitList</a></li><li><a href="global.html#splitScopusAuthors">splitScopusAuthors</a></li><li><a href="global.html#splitScopusReferences">splitScopusReferences</a></li><li><a href="global.html#strength">strength</a></li><li><a href="global.html#stripAccents">stripAccents</a></li><li><a href="global.html#structuralHoles">structuralHoles</a></li><li><a href="global.html#subgraph">subgraph</a></li><li><a href="global.html#suggestAuthorMerges">suggestAuthorMerges</a></li><li><a href="global.html#suggestCuts">suggestCuts</a></li><li><a href="global.html#suggestMerges">suggestMerges</a></li><li><a href="global.html#sum">sum</a></li><li><a href="global.html#symmetricEigen">symmetricEigen</a></li><li><a href="global.html#tableCsv">tableCsv</a></li><li><a href="global.html#thematicEvolution">thematicEvolution</a></li><li><a href="global.html#thesaurusCoverage">thesaurusCoverage</a></li><li><a href="global.html#thinNodes">thinNodes</a></li><li><a href="global.html#thresholdEffect">thresholdEffect</a></li><li><a href="global.html#thresholdSensitivity">thresholdSensitivity</a></li><li><a href="global.html#thresholdWhereCapStops">thresholdWhereCapStops</a></li><li><a href="global.html#tidyKeyword">tidyKeyword</a></li><li><a href="global.html#toCsv">toCsv</a></li><li><a href="global.html#toGexf">toGexf</a></li><li><a href="global.html#toInt">toInt</a></li><li><a href="global.html#toProject">toProject</a></li><li><a href="global.html#toSettings">toSettings</a></li><li><a href="global.html#toVosviewer">toVosviewer</a></li><li><a href="global.html#trigrams">trigrams</a></li><li><a href="global.html#uniq">uniq</a></li><li><a href="global.html#variantKey">variantKey</a></li><li><a href="global.html#vosSimilarity">vosSimilarity</a></li><li><a href="global.html#wardClusters">wardClusters</a></li><li><a href="global.html#weightedImpact">weightedImpact</a></li><li><a href="global.html#weightedImpactBoth">weightedImpactBoth</a></li><li><a href="global.html#worksToText">worksToText</a></li><li><a href="global.html#worksUrl">worksUrl</a></li><li><a href="global.html#xlsxTable">xlsxTable</a></li><li><a href="global.html#yearMismatches">yearMismatches</a></li><li><a href="global.html#zip">zip</a></li></ul>
+</nav>
+
+<br class="clear">
+
+<footer>
+    Documentation generated by <a href="https://github.com/jsdoc/jsdoc">JSDoc 4.0.5</a>
+</footer>
+
+<script> prettyPrint(); </script>
+<script src="scripts/linenumber.js"> </script>
+</body>
+</html>

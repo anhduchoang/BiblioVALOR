@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>JSDoc: Source: methods.js</title>
+
+    <script src="scripts/prettify/prettify.js"> </script>
+    <script src="scripts/prettify/lang-css.js"> </script>
+    <!--[if lt IE 9]>
+      <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+    <link type="text/css" rel="stylesheet" href="styles/prettify-tomorrow.css">
+    <link type="text/css" rel="stylesheet" href="styles/jsdoc-default.css">
+</head>
+
+<body>
+
+<div id="main">
+
+    <h1 class="page-title">Source: methods.js</h1>
+
+    
+
+
+
+    
+    <section>
+        <article>
+            <pre class="prettyprint source linenums"><code>// The methods section, written from what was actually done in the app, and a check of that text
+// against the reviewer questions in Hoang (2025), "Evaluating bibliometrics reviews: A practical guide
+// for peer review and critical reading", Evaluation Review 49(6): Table 2 (PRISMA flow), Table 3
+// (VALOR framework), Tables 4 to 6 (conceptual, intellectual and social structure).
+// Works offline. An AI model can be asked to polish the wording afterwards, if the user sets one up.
+
+export const APP_VERSION = '0.2.1';
+
+const FIELD_NAMES = { authorKeywords: 'author keywords', indexKeywords: 'index keywords (Keywords Plus or indexed terms)', both: 'author and index keywords', authors: 'authors', institutions: 'institutions', countries: 'countries' };
+const NORM_NAMES = { association: 'association strength', cosine: 'cosine similarity (Salton)', jaccard: 'Jaccard similarity', inclusion: 'the inclusion index', none: 'raw counts', salton: 'cosine similarity (Salton)' };
+const UNIT_NAMES = { documents: 'documents', authors: 'authors', sources: 'sources' };
+
+export const REFERENCES = {
+  hoangSoftware: 'Hoang, A.-D. (2026). The BiblioVALOR package [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25437071',
+  hoang2025: 'Hoang, A.-D. (2025). Evaluating bibliometrics reviews: A practical guide for peer review and critical reading. Evaluation Review, 49(6), 1074–1102. https://doi.org/10.1177/0193841X251336839',
+  aria2017: 'Aria, M., &amp; Cuccurullo, C. (2017). bibliometrix: An R-tool for comprehensive science mapping analysis. Journal of Informetrics, 11(4), 959–975. https://doi.org/10.1016/j.joi.2017.08.007',
+  page2021: 'Page, M. J., McKenzie, J. E., Bossuyt, P. M., et al. (2021). The PRISMA 2020 statement: An updated guideline for reporting systematic reviews. BMJ, 372, n71. https://doi.org/10.1136/bmj.n71',
+  waltman2010: 'Waltman, L., van Eck, N. J., &amp; Noyons, E. C. M. (2010). A unified approach to mapping and clustering of bibliometric networks. Journal of Informetrics, 4(4), 629–635. https://doi.org/10.1016/j.joi.2010.07.002',
+  traag2019: 'Traag, V. A., Waltman, L., &amp; van Eck, N. J. (2019). From Louvain to Leiden: Guaranteeing well-connected communities. Scientific Reports, 9, 5233. https://doi.org/10.1038/s41598-019-41695-z',
+  vaneck2009: 'van Eck, N. J., &amp; Waltman, L. (2009). How to normalize cooccurrence data? An analysis of some well-known similarity measures. Journal of the American Society for Information Science and Technology, 60(8), 1635–1651. https://doi.org/10.1002/asi.21075',
+  callon1991: 'Callon, M., Courtial, J. P., &amp; Laville, F. (1991). Co-word analysis as a tool for describing the network of interactions between basic and technological research. Scientometrics, 22(1), 155–205. https://doi.org/10.1007/BF02019280',
+  cobo2011: 'Cobo, M. J., López-Herrera, A. G., Herrera-Viedma, E., &amp; Herrera, F. (2011). An approach for detecting, quantifying, and visualizing the evolution of a research field. Journal of Informetrics, 5(1), 146–166. https://doi.org/10.1016/j.joi.2010.10.002',
+  small1973: 'Small, H. (1973). Co-citation in the scientific literature: A new measure of the relationship between two documents. Journal of the American Society for Information Science, 24(4), 265–269. https://doi.org/10.1002/asi.4630240406',
+  kessler1963: 'Kessler, M. M. (1963). Bibliographic coupling between scientific papers. American Documentation, 14(1), 10–25. https://doi.org/10.1002/asi.5090140103',
+  garfield2004: 'Garfield, E. (2004). Historiographic mapping of knowledge domains literature. Journal of Information Science, 30(2), 119–145. https://doi.org/10.1177/0165551504042802',
+  oecd2008: 'OECD &amp; JRC. (2008). Handbook on constructing composite indicators: Methodology and user guide. OECD Publishing. https://doi.org/10.1787/9789264043466-en',
+  brandes2001: 'Brandes, U. (2001). A faster algorithm for betweenness centrality. Journal of Mathematical Sociology, 25(2), 163–177. https://doi.org/10.1080/0022250X.2001.9990249',
+  hubert1985: 'Hubert, L., &amp; Arabie, P. (1985). Comparing partitions. Journal of Classification, 2(1), 193–218. https://doi.org/10.1007/BF01908075',
+};
+
+const has = (s) => !!String(s ?? '').trim();
+const end = (s) => {
+  const t = String(s ?? '').trim();
+  return t ? (/[.!?]$/.test(t) ? t : `${t}.`) : '';
+};
+const cap = (s) => (s ? s[0].toUpperCase() + s.slice(1) : s);
+const list = (a) => (a.length &lt; 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}`);
+
+/**
+ * ctx: { files:[{db, count, exportDate, searchString, searchCount}], merge, cleaning, prisma, filters,
+ *        notes (methods notes), visited:[routes], settings, results:{coword, coupling, cocitation, ...},
+ *        validation, k2k }
+ * Returns { sections: [{title, paragraphs}], references: [string] }
+ */
+export function buildMethods(ctx) {
+  const cite = new Set(['hoangSoftware', 'aria2017']);
+  const n = ctx.notes || {};
+  const visited = new Set(ctx.visited || []);
+  const st = ctx.settings || {};
+  const R = ctx.results || {};
+  const sections = [];
+
+  // 1. Data retrieval
+  const p1 = [];
+  const files = ctx.files || [];
+  if (files.length) {
+    const dbs = [...new Set(files.map((f) => f.db))];
+    const parts = files.map((f) => {
+      const bits = [`${f.db}${f.exportDate ? ` on ${f.exportDate}` : ''}`];
+      if (has(f.searchString)) bits.push(`with the search string ${f.searchString.trim()}`);
+      const found = f.searchCount != null &amp;&amp; f.searchCount !== '' ? `${f.searchCount} records were found and ${f.count} exported` : `${f.count} records were exported`;
+      return `${bits.join(' ')} (${found})`;
+    });
+    p1.push(`Records were retrieved from ${dbs.length > 1 ? `${dbs.length} databases` : dbs[0]}: ${parts.join('; ')}.`);
+    if (has(n.searchReason)) p1.push(end(n.searchReason));
+    if (has(n.wildcards)) p1.push(end(n.wildcards));
+    if (has(n.searchDates)) p1.push(end(n.searchDates));
+    if (has(n.earlyAccess)) p1.push(end(n.earlyAccess));
+  }
+  if (p1.length) sections.push({ title: 'Data sources and search', paragraphs: [p1.join(' ')] });
+
+  // 2. Merging, cleaning, screening
+  const p2 = [];
+  const m = ctx.merge;
+  if (m &amp;&amp; files.length > 1)
+    p2.push(
+      `The exports were merged in BiblioVALOR. Duplicates were matched first by DOI and then by title similarity (trigram Dice coefficient of at least 0.95 with the same first author and year; pairs from 0.85 were reviewed by hand). ${m.input} records became ${m.output} unique documents (${m.removed} duplicates removed${m.matchedAcrossByDoi != null ? `; ${m.matchedAcrossByDoi} matched across databases by DOI and ${m.matchedAcrossByTitle} by title` : ''}). When the databases disagreed, fields were taken in the order ${(m.priority || []).join(', ')}.` +
+        (m.tcComparison &amp;&amp; Number.isFinite(m.tcComparison.spearman) ? ` Citation counts of documents found in more than one database agreed with Spearman's rho = ${m.tcComparison.spearman.toFixed(2)}; the merged record keeps the count from the first database in that order.` : ''),
+    );
+  else if (m &amp;&amp; m.removed) p2.push(`${m.removed} duplicate records were removed, leaving ${m.output} documents.`);
+  const c = ctx.cleaning;
+  if (c) {
+    const bits = [];
+    if (c.mergedTerms) bits.push(`a thesaurus of ${c.mergedTerms} keyword variants merged spelling variants, plural forms and synonyms`);
+    if (c.removed) bits.push(`${c.removed} generic terms were removed`);
+    if (c.authorMerges) bits.push(`${c.authorMerges} author name variants were joined`);
+    if (bits.length) p2.push(`${cap(list(bits))}.`);
+    else p2.push('Keywords and author names were used as exported, without a thesaurus.');
+  }
+  if (visited.has('k2k')) p2.push('Keyword preparation followed the Keywords-to-Knowledge (K2K) framework, and its checklist is reported in the supplementary material.');
+  const applied = (ctx.filters || []).filter((f) => f.applied);
+  if (applied.length) p2.push(`Records were screened with these criteria: ${applied.map((f) => `${f.label.toLowerCase()} (${end(f.reason).replace(/\.$/, '')}; ${f.removed} removed)`).join('; ')}.`);
+  else if (files.length) p2.push('No restriction on publication year, document type or language was applied after the export.');
+  const pr = ctx.prisma;
+  if (pr) {
+    cite.add('page2021');
+    const ex = (pr.excluded || []).reduce((t, e) => t + e.n, 0);
+    p2.push(`Following PRISMA 2020 (Page et al., 2021), ${pr.identified} records were identified, ${pr.duplicatesRemoved} duplicates removed, ${pr.screened} records screened${ex ? ` and ${ex} excluded` : ''}, and ${pr.included} documents included in the analysis.`);
+  }
+  if (has(n.limits)) p2.push(end(n.limits));
+  if (p2.length) sections.push({ title: 'Data cleaning and screening', paragraphs: p2 });
+
+  // 3. Analyses
+  const p3 = [];
+  if (visited.has('performance')) p3.push('Performance analysis reported annual production, the most productive and most cited authors, sources, institutions and countries, with citations from the databases and local citations within the dataset. Lotka\'s law was fitted to author productivity, and the incomplete export year was left out of growth rates.');
+  const cw = st.coword;
+  if (cw &amp;&amp; ['coword', 'thematic', 'evolution', 'validation'].some((r) => visited.has(r))) {
+    cite.add('traag2019');
+    cite.add('vaneck2009');
+    if (cw.algorithm === 'vos') cite.add('waltman2010');
+    const res = R.coword;
+    p3.push(`A co-occurrence network of ${FIELD_NAMES[cw.field] || cw.field} was built from terms occurring at least ${cw.minOcc} times (the ${cw.topN} most frequent), with ${cw.counting} counting and links normalised by ${NORM_NAMES[cw.normalization] || cw.normalization} (van Eck &amp; Waltman, 2009). ${cw.algorithm === 'vos' ? `Clusters were found with VOSviewer's clustering technique, the Leiden algorithm optimising the VOS quality function on association-strength similarities (Waltman et al., 2010; Traag et al., 2019; resolution ${cw.resolution}, best of ${cw.starts || 10} random starts from seed ${cw.seed})` : `Clusters were found with the ${cw.algorithm === 'louvain' ? 'Louvain' : 'Leiden'} algorithm (Traag et al., 2019; modularity, resolution ${cw.resolution}, best of ${cw.starts || 10} random starts from seed ${cw.seed})`}${res ? `, giving ${res.clusters.length} clusters with ${res.qualityName || 'modularity'} ${res.modularity.toFixed(3)}` : ''}.${has(n.thresholdReason) ? ` ${end(n.thresholdReason)}` : ''}${has(n.clusterLabelling) ? ` ${end(n.clusterLabelling)}` : ''}`);
+  }
+  if (visited.has('thematic')) {
+    cite.add('callon1991');
+    p3.push('The thematic map placed each cluster by Callon\'s centrality (links to other clusters) and density (links within the cluster), split at the medians into motor, basic, niche, and emerging or declining themes (Callon et al., 1991).');
+  }
+  if (visited.has('evolution') &amp;&amp; st.evolution) {
+    cite.add('cobo2011');
+    const e = st.evolution;
+    p3.push(`Thematic evolution compared clusters across periods${Array.isArray(e.cuts) &amp;&amp; e.cuts.length ? ` starting in ${list(e.cuts.map(String))}` : ''}, linking clusters whose inclusion index was at least ${e.minInclusion} (Cobo et al., 2011).${has(n.timeSlices) ? ` ${end(n.timeSlices)}` : ''}`);
+  }
+  if (visited.has('factorial') &amp;&amp; st.factorial) {
+    const f = st.factorial;
+    p3.push(`A correspondence analysis of the ${f.topN} most frequent ${FIELD_NAMES[f.field] || f.field} (at least ${f.minOcc} occurrences) mapped the conceptual structure in two dimensions, and Ward's hierarchical clustering on the coordinates formed ${f.k} groups.`);
+  }
+  if (visited.has('cocitation') &amp;&amp; st.cocitation) {
+    cite.add('small1973');
+    cite.add('traag2019');
+    const s = st.cocitation;
+    const res = R.cocitation;
+    p3.push(`Co-citation analysis (Small, 1973) linked cited works cited by the same document, keeping the ${s.topN} works cited at least ${s.minCitations} times. Spellings of one work were joined by DOI or by first author, year, volume and first page, and clusters were found with the Leiden algorithm (resolution ${s.resolution}, seed ${s.seed})${res ? `, giving ${res.clusters.length} clusters` : ''}.`);
+  }
+  if (visited.has('coupling') &amp;&amp; st.coupling) {
+    cite.add('kessler1963');
+    cite.add('traag2019');
+    const s = st.coupling;
+    const res = R.coupling;
+    p3.push(`Bibliographic coupling (Kessler, 1963) linked ${UNIT_NAMES[s.unit] || s.unit} that cite the same works, keeping the ${s.topN} most cited ${UNIT_NAMES[s.unit] || s.unit} with at least ${s.minShared} shared cited work${s.minShared > 1 ? 's' : ''}; links were normalised by ${NORM_NAMES[s.normalization] || s.normalization} and clustered with the Leiden algorithm (resolution ${s.resolution}, seed ${s.seed})${res ? `, giving ${res.clusters.length} clusters named by their most distinctive keywords` : ''}.`);
+  }
+  if (visited.has('historiograph') &amp;&amp; st.historiograph) {
+    cite.add('garfield2004');
+    p3.push(`A historiograph (Garfield, 2004) showed the citation links among the ${st.historiograph.topN} most locally cited documents, ordered by year.`);
+  }
+  if (visited.has('coauthorship') &amp;&amp; st.coauthor) {
+    cite.add('brandes2001');
+    const s = st.coauthor;
+    p3.push(`The collaboration network of ${s.level} included those with at least ${s.minDocs} document${s.minDocs > 1 ? 's' : ''} (the ${s.topN} most productive), clustered with the Leiden algorithm (resolution ${s.resolution}); degree, betweenness (Brandes, 2001), closeness and Burt's constraint described each actor's position.`);
+  }
+  if (visited.has('worldmap') &amp;&amp; st.worldmap) p3.push(`Country collaboration was mapped from documents with authors in more than one country, showing pairs with at least ${st.worldmap.minPair} shared document${st.worldmap.minPair > 1 ? 's' : ''}.`);
+  if (visited.has('impact') &amp;&amp; st.impact) {
+    cite.add('oecd2008');
+    const s = st.impact;
+    const w = s.weights || {};
+    const used = Object.entries(w).filter(([, v]) => v > 0);
+    const lvl = { both: 'experts and institutions', institutions: 'institutions', authors: 'experts (authors)', countries: 'countries' }[s.level] || s.level;
+    p3.push(`A weighted impact analysis scored ${lvl} as a composite indicator following the OECD and JRC Handbook (2008): ${used.length ? `factors weighted ${used.map(([k, v]) => `${k.replace(/([A-Z])/g, ' $1').toLowerCase()} ${v}`).join(', ')}` : 'the chosen factors'}, normalised by ${s.normalisation === 'rank' ? 'percentile rank' : s.normalisation} and combined by a weighted ${s.aggregation} mean${s.level === 'both' &amp;&amp; s.link ? `, with ${Math.round((s.linkShare ?? 0.3) * 100)}% of each score taken from linked actors` : ''}. Sensitivity was tested with random weights (±50%, 300 runs), every normalisation and aggregation pair, and leaving out each factor.`);
+  }
+  if (p3.length) sections.push({ title: 'Analysis', paragraphs: p3 });
+
+  // 4. Validation
+  const v = ctx.validation || {};
+  const p4 = [];
+  if (v.stability) {
+    cite.add('hubert1985');
+    p4.push(`Clustering stability was checked by rerunning the clustering with ${v.stability.familySummary.map((f) => `${f.runs} ${f.family} variations`).join(', ')}, comparing each solution with the reference by the adjusted Rand index (Hubert &amp; Arabie, 1985; mean ${v.stability.overallAri.toFixed(2)}).`);
+  }
+  if (v.sensitivity?.rows?.length) p4.push(`Rankings from each database alone were compared with the merged data using Kendall's tau-b (lowest ${v.sensitivity.minTau.toFixed(2)}).`);
+  if (v.position) p4.push('Network position in the collaboration network was compared with citations using Spearman correlations.');
+  if (v.rising) p4.push(`Rising authors were identified by the change in degree share and citations per year between the last two time slices (${v.rising.slices.map((s) => `${s.from}–${s.to}`).join(', ')}).`);
+  if (v.contradictions) p4.push('A contradiction list compared cluster labels with their terms, and rankings across measures, and each flag was explained before reporting.');
+  if (p4.length) sections.push({ title: 'Robustness checks', paragraphs: p4 });
+
+  // 5. Software, reporting and data
+  cite.add('hoang2025');
+  const p5 = [`The analysis was carried out with BiblioVALOR version ${APP_VERSION} (Hoang, 2026), an independent browser application whose design learns from bibliometrix and Biblioshiny (Aria &amp; Cuccurullo, 2017). Reporting followed the VALOR framework for verification, alignment, logging, overview and reproducibility (Hoang, 2025).`];
+  if (has(n.toolsUsed)) p5.push(end(n.toolsUsed));
+  if (has(n.dataAvailability)) p5.push(end(n.dataAvailability));
+  sections.push({ title: 'Software and data availability', paragraphs: [p5.join(' ')] });
+
+  const order = Object.keys(REFERENCES);
+  const references = order.filter((k) => cite.has(k)).map((k) => REFERENCES[k]).sort((a, b) => a.localeCompare(b));
+  return { sections, references };
+}
+
+/** Plain paragraphs, for copying or sending to an AI model. */
+export function methodsParagraphs(m) {
+  return m.sections.flatMap((s) => s.paragraphs);
+}
+
+/**
+ * Checklist against Hoang (2025). Each item: { group, question, status, fix }
+ * status: done (the text covers it), todo (add a note or a step), discuss (belongs in the results or discussion), na.
+ */
+export function guideChecklist(ctx) {
+  const n = ctx.notes || {};
+  const visited = new Set(ctx.visited || []);
+  const files = ctx.files || [];
+  const multi = new Set(files.map((f) => f.db)).size > 1;
+  const v = ctx.validation || {};
+  const applied = (ctx.filters || []).filter((f) => f.applied);
+  const items = [];
+  const add = (group, question, status, fix = '') => items.push({ group, question, status, fix });
+  const T2 = 'Table 2 · PRISMA flow';
+  const allStrings = files.length &amp;&amp; files.every((f) => has(f.searchString));
+  add(T2, 'Which search string was used, and why?', allStrings &amp;&amp; has(n.searchReason) ? 'done' : 'todo', !allStrings ? 'Type the search string for each file on the Upload screen.' : 'Add the reason for the search terms below.');
+  add(T2, 'Were wildcards or truncation used for British and American spellings?', has(n.wildcards) || files.some((f) => /[*?$#]/.test(f.searchString || '')) ? 'done' : 'todo', 'Say how spelling variants were covered (for example behavio* or organi?ation).');
+  add(T2, 'Which filters removed records outside the inclusion criteria?', 'done', applied.length ? '' : 'The text states that no filters were applied; add filters on Screening if you used any.');
+  add(T2, 'Were limits on language and document type justified?', 'done', applied.length ? 'Each filter carries the reason you typed on Screening.' : 'The text states that no language or document type limit was applied.');
+  add(T2, 'How many records were removed, and why?', ctx.prisma ? 'done' : 'todo', 'The PRISMA counts come from the merge and screening steps.');
+  add(T2, 'Are there limits from the dataset\'s scope or breadth?', has(n.limits) ? 'done' : 'todo', 'Describe what the databases or search may miss (languages, regions, book chapters).');
+  const T3 = 'Table 3 · VALOR';
+  add(T3, 'Verification: metadata formats checked across databases', multi ? 'done' : 'na', 'Only one database was used.');
+  add(T3, 'Verification: author names disambiguated across platforms', ctx.cleaning?.authorMerges ? 'done' : 'todo', 'Review author name variants on the Clean screen.');
+  add(T3, 'Verification: affiliations standardised', 'todo', 'Institution names are taken as exported; say whether you checked them.');
+  add(T3, 'Verification: citation counts reconciled across sources', multi ? (ctx.merge?.tcComparison ? 'done' : 'todo') : 'na', 'The merge compares citation counts of shared documents.');
+  add(T3, 'Alignment: publication periods and search dates recorded', files.length &amp;&amp; files.every((f) => has(f.exportDate)) || has(n.searchDates) ? 'done' : 'todo', 'Give the export date of each file on the Upload screen, or the search dates below.');
+  add(T3, 'Alignment: early access articles handled', has(n.earlyAccess) ? 'done' : 'todo', 'Say whether early access papers were counted by their online year or the issue year.');
+  add(T3, 'Logging: database search strategies, cleaning protocols, tool settings and data integration', allStrings ? 'done' : 'todo', 'The text logs cleaning, settings and merging; the search strings are needed too.');
+  add(T3, 'Overview: key metrics cross-checked across platforms', v.sensitivity ? 'done' : multi ? 'todo' : 'na', 'Run the source sensitivity check in Validation.');
+  add(T3, 'Overview: network results validated', v.stability ? 'done' : 'todo', 'Run the clustering stability check in Validation.');
+  add(T3, 'Overview: keyword analyses checked for consistency', v.contradictions || v.threshold ? 'done' : 'todo', 'Run the contradiction list or the threshold check in Validation.');
+  add(T3, 'Reproducibility: raw data shared where possible', has(n.dataAvailability) ? 'done' : 'todo', 'Say where the records and the BiblioVALOR project file can be found.');
+  add(T3, 'Reproducibility: version of every tool', 'done', has(n.toolsUsed) ? '' : 'BiblioVALOR\'s version is stated; add any other tools you used.');
+  if (['coword', 'thematic', 'evolution'].some((r) => visited.has(r))) {
+    const T4 = 'Table 4 · Conceptual structure';
+    add(T4, 'How were keywords standardised and redundancies removed?', ctx.cleaning?.mergedTerms ? 'done' : 'todo', 'Build a thesaurus on the Clean screen, or say why none was needed.');
+    add(T4, 'Why this keyword type (author keywords or Keywords Plus)?', 'done', 'The type is stated; add the reason to the threshold note if it matters.');
+    add(T4, 'How was the minimum occurrence threshold chosen?', has(n.thresholdReason) ? 'done' : 'todo', 'Explain the threshold (the K2K threshold check shows how clusters change).');
+    add(T4, 'How were clusters labelled and interpreted?', has(n.clusterLabelling) ? 'done' : 'todo', 'Say how labels were chosen (for example the most frequent terms, read against the documents).');
+    add(T4, 'How do central and peripheral terms, and links between clusters, shape the reading?', 'discuss', 'Discuss in the results, using the centrality columns.');
+    if (visited.has('thematic')) add(T4, 'How are motor, niche, basic and emerging or declining themes interpreted, and why emerging rather than declining?', 'discuss', 'Discuss with the thematic evolution or yearly trends as evidence.');
+    if (visited.has('evolution')) add(T4, 'Why these time slices, and do they match developments in the field?', has(n.timeSlices) ? 'done' : 'todo', 'Explain the period cuts below.');
+  }
+  if (['cocitation', 'coupling', 'historiograph'].some((r) => visited.has(r))) {
+    const T5 = 'Table 5 · Intellectual structure';
+    add(T5, 'How complete is citation coverage across sources and years?', ctx.coverage != null ? 'done' : 'todo', 'The share of documents with cited references is reported on the co-citation screen.');
+    add(T5, 'How were clusters defined, validated and labelled?', has(n.clusterLabelling) ? 'done' : 'todo', 'Say how cluster labels were chosen; the method and settings are stated.');
+    add(T5, 'Do key authors and papers agree with the performance analysis?', 'discuss', 'Compare in the results; Validation flags mismatches.');
+    if (visited.has('historiograph')) add(T5, 'Turning points, and influential papers missing from the historiograph', 'discuss', 'Discuss in the results.');
+  }
+  if (['coauthorship', 'worldmap'].some((r) => visited.has(r))) {
+    const T6 = 'Table 6 · Social structure';
+    add(T6, 'How are central actors and links between clusters identified?', visited.has('coauthorship') ? 'done' : 'na', 'Centrality measures are stated.');
+    add(T6, 'How diverse are the actors across affiliations and countries, and are isolated groups explained?', 'discuss', 'Discuss in the results.');
+    add(T6, 'Regional, dominant and emerging collaborations, and their policy implications', 'discuss', 'Discuss in the results; the weighted impact analysis can support the policy reading.');
+  }
+  return items;
+}
+</code></pre>
+        </article>
+    </section>
+
+
+
+
+</div>
+
+<nav>
+    <h2><a href="index.html">Home</a></h2><h3>Modules</h3><ul><li><a href="module-bibliovalor.html">bibliovalor</a></li></ul><h3>Global</h3><ul><li><a href="global.html#DEFAULT_STARTS">DEFAULT_STARTS</a></li><li><a href="global.html#FIELD_GUIDE">FIELD_GUIDE</a></li><li><a href="global.html#GUIDE_PAGES">GUIDE_PAGES</a></li><li><a href="global.html#HELP_FOR_ROUTE">HELP_FOR_ROUTE</a></li><li><a href="global.html#POLICY_COLUMNS">POLICY_COLUMNS</a></li><li><a href="global.html#actorNetwork">actorNetwork</a></li><li><a href="global.html#addRankGap">addRankGap</a></li><li><a href="global.html#adjustedRand">adjustedRand</a></li><li><a href="global.html#affiliationLinks">affiliationLinks</a></li><li><a href="global.html#aiRequest">aiRequest</a></li><li><a href="global.html#aiText">aiText</a></li><li><a href="global.html#allCentralities">allCentralities</a></li><li><a href="global.html#analyseNetwork">analyseNetwork</a></li><li><a href="global.html#annualProduction">annualProduction</a></li><li><a href="global.html#applyCleaning">applyCleaning</a></li><li><a href="global.html#applyFilters">applyFilters</a></li><li><a href="global.html#articleNetwork">articleNetwork</a></li><li><a href="global.html#auditTrail">auditTrail</a></li><li><a href="global.html#authorTable">authorTable</a></li><li><a href="global.html#betweenness">betweenness</a></li><li><a href="global.html#bibliographicCoupling">bibliographicCoupling</a></li><li><a href="global.html#bounds">bounds</a></li><li><a href="global.html#bradford">bradford</a></li><li><a href="global.html#bridgeActors">bridgeActors</a></li><li><a href="global.html#brokerageRoles">brokerageRoles</a></li><li><a href="global.html#buildFilter">buildFilter</a></li><li><a href="global.html#buildMethods">buildMethods</a></li><li><a href="global.html#buildNetwork">buildNetwork</a></li><li><a href="global.html#callAI">callAI</a></li><li><a href="global.html#canonicalReferences">canonicalReferences</a></li><li><a href="global.html#clusterLayout">clusterLayout</a></li><li><a href="global.html#clusterNetwork">clusterNetwork</a></li><li><a href="global.html#clusterSummary">clusterSummary</a></li><li><a href="global.html#clusteringStability">clusteringStability</a></li><li><a href="global.html#clustersConnected">clustersConnected</a></li><li><a href="global.html#coCitation">coCitation</a></li><li><a href="global.html#codeByCode">codeByCode</a></li><li><a href="global.html#coderAgreement">coderAgreement</a></li><li><a href="global.html#combine">combine</a></li><li><a href="global.html#components">components</a></li><li><a href="global.html#computeLocalCitations">computeLocalCitations</a></li><li><a href="global.html#contradictionList">contradictionList</a></li><li><a href="global.html#countBy">countBy</a></li><li><a href="global.html#countWorks">countWorks</a></li><li><a href="global.html#countryCollaboration">countryCollaboration</a></li><li><a href="global.html#countryOf">countryOf</a></li><li><a href="global.html#countryTable">countryTable</a></li><li><a href="global.html#crc32">crc32</a></li><li><a href="global.html#crossClusterTies">crossClusterTies</a></li><li><a href="global.html#degree">degree</a></li><li><a href="global.html#describeSearch">describeSearch</a></li><li><a href="global.html#descriptives">descriptives</a></li><li><a href="global.html#detectDelimiter">detectDelimiter</a></li><li><a href="global.html#detectFormat">detectFormat</a></li><li><a href="global.html#diceSimilarity">diceSimilarity</a></li><li><a href="global.html#documentTable">documentTable</a></li><li><a href="global.html#docxSections">docxSections</a></li><li><a href="global.html#docxTable">docxTable</a></li><li><a href="global.html#edgeList">edgeList</a></li><li><a href="global.html#eigenvector">eigenvector</a></li><li><a href="global.html#encodeTiff">encodeTiff</a></li><li><a href="global.html#factorialAnalysis">factorialAnalysis</a></li><li><a href="global.html#fairTopN">fairTopN</a></li><li><a href="global.html#fetchWorks">fetchWorks</a></li><li><a href="global.html#fieldCompleteness">fieldCompleteness</a></li><li><a href="global.html#fieldCoverage">fieldCoverage</a></li><li><a href="global.html#finalCodes">finalCodes</a></li><li><a href="global.html#flagFrom">flagFrom</a></li><li><a href="global.html#forceLayout">forceLayout</a></li><li><a href="global.html#fromProject">fromProject</a></li><li><a href="global.html#fromTags">fromTags</a></li><li><a href="global.html#gIndex">gIndex</a></li><li><a href="global.html#groupBy">groupBy</a></li><li><a href="global.html#guideChecklist">guideChecklist</a></li><li><a href="global.html#guideRoute">guideRoute</a></li><li><a href="global.html#hIndex">hIndex</a></li><li><a href="global.html#harmonicCloseness">harmonicCloseness</a></li><li><a href="global.html#harmonizeDocType">harmonizeDocType</a></li><li><a href="global.html#historiograph">historiograph</a></li><li><a href="global.html#impactFactors">impactFactors</a></li><li><a href="global.html#institutionOf">institutionOf</a></li><li><a href="global.html#isGuidePage">isGuidePage</a></li><li><a href="global.html#isRetracted">isRetracted</a></li><li><a href="global.html#itemsPerDoc">itemsPerDoc</a></li><li><a href="global.html#k2kChecklist">k2kChecklist</a></li><li><a href="global.html#k2kMethodsText">k2kMethodsText</a></li><li><a href="global.html#kappaWords">kappaWords</a></li><li><a href="global.html#kendallTauB">kendallTauB</a></li><li><a href="global.html#keywordByCode">keywordByCode</a></li><li><a href="global.html#keywordTable">keywordTable</a></li><li><a href="global.html#leiden">leiden</a></li><li><a href="global.html#linearFit">linearFit</a></li><li><a href="global.html#lotka">lotka</a></li><li><a href="global.html#makeRecord">makeRecord</a></li><li><a href="global.html#makeSlices">makeSlices</a></li><li><a href="global.html#mapName">mapName</a></li><li><a href="global.html#matchCoded">matchCoded</a></li><li><a href="global.html#mean">mean</a></li><li><a href="global.html#median">median</a></li><li><a href="global.html#mergeRecords">mergeRecords</a></li><li><a href="global.html#mergedExport">mergedExport</a></li><li><a href="global.html#methodsParagraphs">methodsParagraphs</a></li><li><a href="global.html#methodsPrompt">methodsPrompt</a></li><li><a href="global.html#methodsText">methodsText</a></li><li><a href="global.html#nmi">nmi</a></li><li><a href="global.html#normaliseValues">normaliseValues</a></li><li><a href="global.html#normalize">normalize</a></li><li><a href="global.html#normalizeAuthor">normalizeAuthor</a></li><li><a href="global.html#normalizeDoi">normalizeDoi</a></li><li><a href="global.html#normalizeText">normalizeText</a></li><li><a href="global.html#pageLinks">pageLinks</a></li><li><a href="global.html#pagerank">pagerank</a></li><li><a href="global.html#parseBibtex">parseBibtex</a></li><li><a href="global.html#parseBibtexEntries">parseBibtexEntries</a></li><li><a href="global.html#parseCoded">parseCoded</a></li><li><a href="global.html#parseCsv">parseCsv</a></li><li><a href="global.html#parseCsvRows">parseCsvRows</a></li><li><a href="global.html#parseDimensionsCsv">parseDimensionsCsv</a></li><li><a href="global.html#parseFile">parseFile</a></li><li><a href="global.html#parseInline">parseInline</a></li><li><a href="global.html#parseLensCsv">parseLensCsv</a></li><li><a href="global.html#parseMarkdown">parseMarkdown</a></li><li><a href="global.html#parseOpenAlexCsv">parseOpenAlexCsv</a></li><li><a href="global.html#parseOpenAlexJson">parseOpenAlexJson</a></li><li><a href="global.html#parsePolicyFile">parsePolicyFile</a></li><li><a href="global.html#parsePolicyTable">parsePolicyTable</a></li><li><a href="global.html#parsePubmed">parsePubmed</a></li><li><a href="global.html#parseReference">parseReference</a></li><li><a href="global.html#parseScopusCsv">parseScopusCsv</a></li><li><a href="global.html#parseWosPlain">parseWosPlain</a></li><li><a href="global.html#parseWosTab">parseWosTab</a></li><li><a href="global.html#pearson">pearson</a></li><li><a href="global.html#pendingVariants">pendingVariants</a></li><li><a href="global.html#periods">periods</a></li><li><a href="global.html#pngWithDpi">pngWithDpi</a></li><li><a href="global.html#policyScope">policyScope</a></li><li><a href="global.html#positionVsCitations">positionVsCitations</a></li><li><a href="global.html#prismaCounts">prismaCounts</a></li><li><a href="global.html#prismaSvg">prismaSvg</a></li><li><a href="global.html#qualityOf">qualityOf</a></li><li><a href="global.html#quantile">quantile</a></li><li><a href="global.html#ranks">ranks</a></li><li><a href="global.html#referenceKeys">referenceKeys</a></li><li><a href="global.html#referenceString">referenceString</a></li><li><a href="global.html#reportHtml">reportHtml</a></li><li><a href="global.html#resetUids">resetUids</a></li><li><a href="global.html#resolveLink">resolveLink</a></li><li><a href="global.html#resolvePolicy">resolvePolicy</a></li><li><a href="global.html#resolveReferences">resolveReferences</a></li><li><a href="global.html#risingAuthors">risingAuthors</a></li><li><a href="global.html#rng">rng</a></li><li><a href="global.html#round">round</a></li><li><a href="global.html#scoreActors">scoreActors</a></li><li><a href="global.html#searchTermCheck">searchTermCheck</a></li><li><a href="global.html#sectorOf">sectorOf</a></li><li><a href="global.html#selectionMeasures">selectionMeasures</a></li><li><a href="global.html#shapePoints">shapePoints</a></li><li><a href="global.html#shortLabel">shortLabel</a></li><li><a href="global.html#shuffle">shuffle</a></li><li><a href="global.html#slug">slug</a></li><li><a href="global.html#sourceSensitivity">sourceSensitivity</a></li><li><a href="global.html#sourceTable">sourceTable</a></li><li><a href="global.html#spearman">spearman</a></li><li><a href="global.html#splitList">splitList</a></li><li><a href="global.html#splitScopusAuthors">splitScopusAuthors</a></li><li><a href="global.html#splitScopusReferences">splitScopusReferences</a></li><li><a href="global.html#strength">strength</a></li><li><a href="global.html#stripAccents">stripAccents</a></li><li><a href="global.html#structuralHoles">structuralHoles</a></li><li><a href="global.html#subgraph">subgraph</a></li><li><a href="global.html#suggestAuthorMerges">suggestAuthorMerges</a></li><li><a href="global.html#suggestCuts">suggestCuts</a></li><li><a href="global.html#suggestMerges">suggestMerges</a></li><li><a href="global.html#sum">sum</a></li><li><a href="global.html#symmetricEigen">symmetricEigen</a></li><li><a href="global.html#tableCsv">tableCsv</a></li><li><a href="global.html#thematicEvolution">thematicEvolution</a></li><li><a href="global.html#thesaurusCoverage">thesaurusCoverage</a></li><li><a href="global.html#thinNodes">thinNodes</a></li><li><a href="global.html#thresholdEffect">thresholdEffect</a></li><li><a href="global.html#thresholdSensitivity">thresholdSensitivity</a></li><li><a href="global.html#thresholdWhereCapStops">thresholdWhereCapStops</a></li><li><a href="global.html#tidyKeyword">tidyKeyword</a></li><li><a href="global.html#toCsv">toCsv</a></li><li><a href="global.html#toGexf">toGexf</a></li><li><a href="global.html#toInt">toInt</a></li><li><a href="global.html#toProject">toProject</a></li><li><a href="global.html#toSettings">toSettings</a></li><li><a href="global.html#toVosviewer">toVosviewer</a></li><li><a href="global.html#trigrams">trigrams</a></li><li><a href="global.html#uniq">uniq</a></li><li><a href="global.html#variantKey">variantKey</a></li><li><a href="global.html#vosSimilarity">vosSimilarity</a></li><li><a href="global.html#wardClusters">wardClusters</a></li><li><a href="global.html#weightedImpact">weightedImpact</a></li><li><a href="global.html#weightedImpactBoth">weightedImpactBoth</a></li><li><a href="global.html#worksToText">worksToText</a></li><li><a href="global.html#worksUrl">worksUrl</a></li><li><a href="global.html#xlsxTable">xlsxTable</a></li><li><a href="global.html#yearMismatches">yearMismatches</a></li><li><a href="global.html#zip">zip</a></li></ul>
+</nav>
+
+<br class="clear">
+
+<footer>
+    Documentation generated by <a href="https://github.com/jsdoc/jsdoc">JSDoc 4.0.5</a>
+</footer>
+
+<script> prettyPrint(); </script>
+<script src="scripts/linenumber.js"> </script>
+</body>
+</html>

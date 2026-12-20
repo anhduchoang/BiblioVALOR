@@ -61,6 +61,10 @@ export const HELP_FOR_ROUTE = {
 };
 
 const PAGE_NAMES = new Set(GUIDE_PAGES.map((p) => p[0]));
+/**
+ * Tells whether a name is one of the pages of the user guide.
+ * @param {*} name
+ */
 export const isGuidePage = (name) => PAGE_NAMES.has(name);
 
 /** Heading text to an anchor id, as GitHub does for most headings: lower case, spaces to hyphens. */

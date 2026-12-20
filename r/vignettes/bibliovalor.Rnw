@@ -1,0 +1,84 @@
+%\VignetteIndexEntry{Getting started with bibliovalor}
+%\VignetteEngine{utils::Sweave}
+%\VignetteEncoding{UTF-8}
+\documentclass[a4paper,11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\pkg}[1]{\textbf{#1}}
+\newcommand{\code}[1]{\texttt{#1}}
+\title{Getting started with \pkg{bibliovalor}}
+\author{Anh-Duc Hoang\\Vietnam Institute for Advanced Study in Mathematics}
+\date{Version 0.2.1}
+\SweaveOpts{eval=FALSE}
+\begin{document}
+\maketitle
+
+\section{What the package does}
+
+\pkg{BiblioVALOR} is an open application for bibliometric data cleaning,
+analysis and interpretation. It is written in JavaScript and runs in the web
+browser. The \pkg{bibliovalor} R package bundles the application and serves it
+from your own computer, so it works without an internet connection and your
+exports never leave the machine. The same application is online at
+\url{https://anhduchoang.github.io/BiblioVALOR/}.
+
+\section{Starting and stopping the application}
+
+<<>>=
+library(bibliovalor)
+srv <- run_app()
+@
+
+\code{run\_app()} starts a small local web server and opens the application in
+your default browser. In an interactive session the R console stays free while
+you work. When you are done, stop the server:
+
+<<>>=
+stop_app(srv)
+@
+
+Run from a script or a terminal with \code{Rscript -e "bibliovalor::run\_app()"},
+the server keeps running until you press Ctrl+C. Use \code{run\_app(port = 8080)}
+to choose the port, and \code{app\_dir()} to see where the application files are
+installed.
+
+\section{A first analysis}
+
+\begin{enumerate}
+\item On the \emph{Data} page, upload one or more exports from Web of Science
+  (plain text or tab-delimited), Scopus (CSV), OpenAlex (JSON or CSV), Dimensions
+  or Lens, or press \emph{Try the open sample}, which loads 1,834 OpenAlex
+  records citing Pashler et al.\ (2008) on learning styles.
+\item Review the merge and the cleaning steps (duplicates, author name variants,
+  keyword synonyms). Every decision is listed in the methods text the
+  application writes for you.
+\item Open the \emph{Analyse} pages: performance, conceptual, intellectual and
+  social structure, and weighted impact.
+\item Open \emph{Validation} to see whether each main result holds under other
+  random seeds, clustering resolutions, link normalisations, thresholds,
+  bootstrap samples and databases. Each check ends in a plain flag.
+\item Export tables, figures and the report from the \emph{Report} page.
+\end{enumerate}
+
+The full user guide, with a page for every function, is in the application (the
+\emph{Guide} link in its header).
+
+\section{Citing}
+
+Please cite the software as given by \code{citation("bibliovalor")}:
+
+\begin{quote}
+Anh-Duc Hoang. (2026). anhduchoang/BiblioVALOR: BiblioVALOR Software for
+Bibliometrics data cleaning, analysis, and interpretations (Version
+Bibliometrics) [Computer software]. Zenodo.
+\url{https://doi.org/10.5281/zenodo.25437071}
+\end{quote}
+
+\pkg{BiblioVALOR} builds on the workflow of \pkg{bibliometrix} (Aria and
+Cuccurullo, 2017, \url{https://doi.org/10.1016/j.joi.2017.08.007}) and on the
+VALOR framework (Hoang, 2025, \url{https://doi.org/10.1177/0193841X251336839}).
+
+\end{document}

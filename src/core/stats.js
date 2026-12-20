@@ -15,6 +15,11 @@ export function ranks(arr) {
   return r;
 }
 
+/**
+ * Pearson correlation of two equally long numeric arrays (NaN when undefined).
+ * @param {*} x
+ * @param {*} y
+ */
 export function pearson(x, y) {
   const n = x.length;
   if (n < 2) return NaN;
@@ -31,6 +36,11 @@ export function pearson(x, y) {
   return sxx && syy ? sxy / Math.sqrt(sxx * syy) : NaN;
 }
 
+/**
+ * Spearman rank correlation of two equally long numeric arrays, with ties given average ranks.
+ * @param {*} x
+ * @param {*} y
+ */
 export function spearman(x, y) {
   return pearson(ranks(x), ranks(y));
 }

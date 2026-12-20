@@ -2,6 +2,11 @@
 // Clusters start in separate sectors so related nodes settle near each other.
 import { rng } from '../util.js';
 
+/**
+ * Places the nodes of a network in the plane with a seeded force-directed layout, pulling nodes of the same cluster together. Returns one {x, y} per node; the same seed gives the same layout.
+ * @param {*} adj
+ * @param {Object} [options] Options: `membership`, `iterations`, `seed`, `width`, `height`.
+ */
 export function forceLayout(adj, { membership = null, iterations = 300, seed = 7, width = 1000, height = 700 } = {}) {
   const n = adj.length;
   const rand = rng(seed);

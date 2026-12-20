@@ -3,6 +3,10 @@
 import { countBy, sum, mean, uniq } from './util.js';
 import { ranks } from './stats.js';
 
+/**
+ * h-index of a list of citation counts: the largest h such that h items have at least h citations each (Hirsch, 2005).
+ * @param {*} cites
+ */
 export function hIndex(cites) {
   const c = [...cites].sort((a, b) => b - a);
   let h = 0;
@@ -10,6 +14,10 @@ export function hIndex(cites) {
   return h;
 }
 
+/**
+ * g-index of a list of citation counts: the largest g such that the top g items together have at least g squared citations (Egghe, 2006).
+ * @param {*} cites
+ */
 export function gIndex(cites) {
   const c = [...cites].sort((a, b) => b - a);
   let g = 0;
@@ -59,6 +67,11 @@ export function descriptives(records, { exportYear } = {}) {
   };
 }
 
+/**
+ * Documents and mean citations per year, from the first to the last publication year. Years at or after the export year are marked as partial, so that growth rates can leave them out.
+ * @param {*} records
+ * @param {Object} [options] Options: `exportYear`.
+ */
 export function annualProduction(records, { exportYear } = {}) {
   const years = records.map((r) => r.year).filter(Boolean);
   const minY = Math.min(...years);
@@ -150,6 +163,10 @@ export function addRankGap(rows, prodKey, citeKey) {
   return rows;
 }
 
+/**
+ * One row per source (journal, book series or proceedings) with documents, global and local citations, h-index and first year, plus the gap between its rank by documents and by citations.
+ * @param {*} records
+ */
 export function sourceTable(records) {
   const map = new Map();
   for (const r of records) {
@@ -166,6 +183,11 @@ export function sourceTable(records) {
   return rows;
 }
 
+/**
+ * One row per document with global and local citations, citations per year, the local-to-global citation ratio, and global and local citation ranks.
+ * @param {*} records
+ * @param {Object} [options] Options: `exportYear`.
+ */
 export function documentTable(records, { exportYear } = {}) {
   const nowY = exportYear || Math.max(...records.map((r) => r.year || 0));
   const rows = records.map((r) => ({
@@ -211,6 +233,11 @@ export function countryTable(records) {
   return [...map.values()].map((e) => ({ ...e, mcpShare: e.documents ? e.mcp / e.documents : 0 }));
 }
 
+/**
+ * Occurrences of each keyword in the chosen field (author keywords, index keywords or both), most frequent first.
+ * @param {*} records
+ * @param {*} [field='authorKeywords']
+ */
 export function keywordTable(records, field = 'authorKeywords') {
   const get = field === 'both' ? (r) => uniq([...r.authorKeywords, ...r.indexKeywords]) : (r) => r[field];
   const counts = countBy(records.flatMap(get));

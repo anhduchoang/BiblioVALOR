@@ -13,6 +13,11 @@ function pick(rec, candidates) {
   return '';
 }
 
+/**
+ * Reads a Lens.org CSV export into records of the common data model.
+ * @param {*} text
+ * @param {*} [file='']
+ */
 export function parseLensCsv(text, file = '') {
   const { records } = parseCsv(text, { delimiter: ',' });
   return records.map((r) => {
@@ -45,6 +50,11 @@ export function parseLensCsv(text, file = '') {
   });
 }
 
+/**
+ * Reads a Dimensions CSV export into records of the common data model.
+ * @param {*} text
+ * @param {*} [file='']
+ */
 export function parseDimensionsCsv(text, file = '') {
   const firstLine = String(text).replace(/^\uFEFF/, '').split(/\r?\n/, 1)[0];
   const skip = /^"?About the data/i.test(firstLine) ? 1 : 0;
@@ -82,6 +92,11 @@ function shortOpenAlexId(s) {
   return m ? m[0] : '';
 }
 
+/**
+ * Reads an OpenAlex CSV export into records of the common data model.
+ * @param {*} text
+ * @param {*} [file='']
+ */
 export function parseOpenAlexCsv(text, file = '') {
   const { records } = parseCsv(text, { delimiter: ',' });
   const multi = (s) => splitList(s, /\|/);
@@ -137,6 +152,11 @@ function countryName(code) {
   }
 }
 
+/**
+ * Reads OpenAlex works in JSON (an array of works or an API page with a `results` array) into records of the common data model.
+ * @param {*} text
+ * @param {*} [file='']
+ */
 export function parseOpenAlexJson(text, file = '') {
   const data = JSON.parse(text);
   const works = Array.isArray(data) ? data : data.results || [];

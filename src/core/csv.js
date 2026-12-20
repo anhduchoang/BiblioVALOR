@@ -1,6 +1,10 @@
 // RFC 4180 style CSV parser with quote handling, embedded newlines, BOM removal and
 // delimiter detection (comma, tab, semicolon).
 
+/**
+ * Guesses the field delimiter of a CSV-like export (comma, semicolon or tab) from its first line, ignoring quoted text.
+ * @param {*} text
+ */
 export function detectDelimiter(text) {
   const firstLine = text.slice(0, text.indexOf('\n') > 0 ? text.indexOf('\n') : text.length);
   const counts = { ',': 0, '\t': 0, ';': 0 };

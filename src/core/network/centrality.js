@@ -1,10 +1,18 @@
 // Network position measures: degree, strength, betweenness, harmonic closeness, eigenvector,
 // PageRank, Burt's constraint and effective size.
 
+/**
+ * Degree of every node: the number of distinct neighbours.
+ * @param {*} adj
+ */
 export function degree(adj) {
   return adj.map((m) => m.size);
 }
 
+/**
+ * Strength of every node: the sum of the weights of its links.
+ * @param {*} adj
+ */
 export function strength(adj) {
   return adj.map((m) => [...m.values()].reduce((s, x) => s + x, 0));
 }
@@ -101,6 +109,11 @@ export function eigenvector(adj, iters = 200) {
   return x.map((a) => a / max);
 }
 
+/**
+ * PageRank of every node by power iteration on the weighted, undirected network.
+ * @param {*} adj
+ * @param {Object} [options] Options: `damping`, `iters`.
+ */
 export function pagerank(adj, { damping = 0.85, iters = 100 } = {}) {
   const n = adj.length;
   if (!n) return [];

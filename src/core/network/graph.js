@@ -78,6 +78,11 @@ export function normalize(raw, size, method) {
   });
 }
 
+/**
+ * Lists the links of a network once each, as [i, j, weight] with i < j, from either the raw or the normalised adjacency.
+ * @param {*} g
+ * @param {*} [which='raw']
+ */
 export function edgeList(g, which = 'raw') {
   const out = [];
   g[which].forEach((m, i) => {

@@ -90,6 +90,10 @@ const DOC_TYPES = [
   [/article|journal-article|journal article/i, 'Article'],
 ];
 
+/**
+ * Maps a database document type (for example "Article; Early Access" or "ar") to one of the harmonised types used across databases, or capitalises it when no rule fits.
+ * @param {*} dt
+ */
 export function harmonizeDocType(dt) {
   const s = String(dt || '').trim();
   if (!s) return 'Unknown';
@@ -97,6 +101,10 @@ export function harmonizeDocType(dt) {
   return s.charAt(0).toUpperCase() + s.slice(1).toLowerCase();
 }
 
+/**
+ * Tells whether a record is a retraction or a retracted item, from its document type or title.
+ * @param {*} r
+ */
 export function isRetracted(r) {
   return /^retracted\b|\(retracted article\)|retraction note/i.test(r.title) || /retract/i.test(r.docType);
 }

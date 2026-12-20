@@ -1,0 +1,36 @@
+Package: bibliovalor
+Type: Package
+Title: Bibliometric Cleaning, Analysis and Validation in the Browser
+Version: 0.2.1
+Authors@R: c(
+    person("Anh-Duc", "Hoang", email = "duchoang@viasm.edu.vn",
+           role = c("aut", "cre", "cph"),
+           comment = c(ORCID = "0000-0002-0862-6724")),
+    person("Mike", "Bostock", role = "cph",
+           comment = "world-atlas map files in inst/app/vendor"))
+Description: Runs 'BiblioVALOR', an open application for bibliometric
+    data cleaning, analysis and interpretation, on the user's own computer.
+    It imports and merges 'Web of Science', 'Scopus', 'OpenAlex' and other
+    exports, and covers performance analysis and conceptual, intellectual
+    and social structure, following the workflow of 'bibliometrix'
+    (Aria and Cuccurullo, 2017) <doi:10.1016/j.joi.2017.08.007>. A
+    validation module reruns the main analyses under other random seeds,
+    clustering resolutions, link normalisations, thresholds, bootstrap
+    samples and databases, and summarises each check with a flag, following
+    the VALOR framework (Hoang, 2025) <doi:10.1177/0193841X251336839>. The
+    application is written in 'JavaScript' and runs in the web browser;
+    this package bundles it and serves it locally, so no data leave the
+    computer.
+License: MIT + file LICENSE
+URL: https://github.com/anhduchoang/BiblioVALOR,
+    https://anhduchoang.github.io/BiblioVALOR/
+BugReports: https://github.com/anhduchoang/BiblioVALOR/issues
+Imports:
+    httpuv (>= 1.5.0),
+    tools,
+    utils
+Encoding: UTF-8
+SystemRequirements: A modern web browser (for example Chrome, Firefox,
+    Safari or Edge).
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.1

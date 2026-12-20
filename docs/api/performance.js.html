@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>JSDoc: Source: performance.js</title>
+
+    <script src="scripts/prettify/prettify.js"> </script>
+    <script src="scripts/prettify/lang-css.js"> </script>
+    <!--[if lt IE 9]>
+      <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+    <link type="text/css" rel="stylesheet" href="styles/prettify-tomorrow.css">
+    <link type="text/css" rel="stylesheet" href="styles/jsdoc-default.css">
+</head>
+
+<body>
+
+<div id="main">
+
+    <h1 class="page-title">Source: performance.js</h1>
+
+    
+
+
+
+    
+    <section>
+        <article>
+            <pre class="prettyprint source linenums"><code>// Performance analysis: descriptives, annual production, authors, sources, documents,
+// countries and keywords, with fair (tie-aware) rankings and rank-gap columns.
+import { countBy, sum, mean, uniq } from './util.js';
+import { ranks } from './stats.js';
+
+/**
+ * h-index of a list of citation counts: the largest h such that h items have at least h citations each (Hirsch, 2005).
+ * @param {*} cites
+ */
+export function hIndex(cites) {
+  const c = [...cites].sort((a, b) => b - a);
+  let h = 0;
+  while (h &lt; c.length &amp;&amp; c[h] >= h + 1) h++;
+  return h;
+}
+
+/**
+ * g-index of a list of citation counts: the largest g such that the top g items together have at least g squared citations (Egghe, 2006).
+ * @param {*} cites
+ */
+export function gIndex(cites) {
+  const c = [...cites].sort((a, b) => b - a);
+  let g = 0;
+  let total = 0;
+  for (let i = 0; i &lt; c.length; i++) {
+    total += c[i];
+    if (total >= (i + 1) ** 2) g = i + 1;
+  }
+  return g;
+}
+
+/** Year of the data export; a year equal to it (or later) is counted as partial. */
+export function descriptives(records, { exportYear } = {}) {
+  const years = records.map((r) => r.year).filter(Boolean);
+  const minY = Math.min(...years);
+  const maxY = Math.max(...years);
+  const authors = uniq(records.flatMap((r) => r.authors));
+  const single = records.filter((r) => r.authors.length === 1);
+  const singleAuthors = uniq(single.flatMap((r) => r.authors));
+  const intl = records.filter((r) => r.countries.length > 1).length;
+  const nowY = exportYear || maxY;
+  const lastFull = exportYear &amp;&amp; maxY >= exportYear ? exportYear - 1 : maxY;
+  const count = countBy(years);
+  const first = count.get(minY) || 0;
+  const last = count.get(lastFull) || 0;
+  const span = lastFull - minY;
+  const growth = span > 0 &amp;&amp; first > 0 ? ((last / first) ** (1 / span) - 1) * 100 : NaN;
+  return {
+    timespan: `${minY}–${maxY}`,
+    firstYear: minY,
+    lastYear: maxY,
+    documents: records.length,
+    sources: uniq(records.map((r) => r.source).filter(Boolean)).length,
+    annualGrowthRate: growth,
+    growthYears: `${minY}–${lastFull}`,
+    meanDocAge: mean(records.filter((r) => r.year).map((r) => nowY - r.year)),
+    meanCitationsPerDoc: mean(records.map((r) => r.tc)),
+    references: sum(records.map((r) => r.references.length)),
+    authorKeywords: uniq(records.flatMap((r) => r.authorKeywords)).length,
+    indexKeywords: uniq(records.flatMap((r) => r.indexKeywords)).length,
+    authors: authors.length,
+    singleAuthoredDocs: single.length,
+    authorsOfSingleAuthoredDocs: singleAuthors.length,
+    coAuthorsPerDoc: mean(records.map((r) => r.authors.length)),
+    internationalCoAuthorshipPct: (intl / records.length) * 100,
+    partialYear: exportYear &amp;&amp; maxY >= exportYear ? maxY : null,
+  };
+}
+
+/**
+ * Documents and mean citations per year, from the first to the last publication year. Years at or after the export year are marked as partial, so that growth rates can leave them out.
+ * @param {*} records
+ * @param {Object} [options] Options: `exportYear`.
+ */
+export function annualProduction(records, { exportYear } = {}) {
+  const years = records.map((r) => r.year).filter(Boolean);
+  const minY = Math.min(...years);
+  const maxY = Math.max(...years);
+  const out = [];
+  for (let y = minY; y &lt;= maxY; y++) {
+    const recs = records.filter((r) => r.year === y);
+    const age = (exportYear || maxY + 1) - y;
+    out.push({
+      year: y,
+      documents: recs.length,
+      meanCitations: recs.length ? mean(recs.map((r) => r.tc)) : 0,
+      meanCitationsPerYear: recs.length &amp;&amp; age > 0 ? mean(recs.map((r) => r.tc)) / age : 0,
+      partial: !!(exportYear &amp;&amp; y >= exportYear),
+    });
+  }
+  return out;
+}
+
+/**
+ * Rank a table, extending the top-N cut-off to include ties.
+ * primary: column to rank by; tieBreak: column used when primary is equal (never alphabetical).
+ */
+export function fairTopN(rows, primary, tieBreak, n) {
+  const sorted = [...rows].sort((a, b) => b[primary] - a[primary] || (tieBreak ? b[tieBreak] - a[tieBreak] : 0));
+  if (sorted.length &lt;= n) return sorted.map((r, i) => ({ ...r, rank: i + 1, tieExtended: false }));
+  const cut = sorted[n - 1];
+  const out = [];
+  let rank = 0;
+  let prev = null;
+  sorted.forEach((r, i) => {
+    const same = prev &amp;&amp; prev[primary] === r[primary] &amp;&amp; (!tieBreak || prev[tieBreak] === r[tieBreak]);
+    if (!same) rank = i + 1;
+    prev = r;
+    const tiedWithCut = r[primary] === cut[primary] &amp;&amp; (!tieBreak || r[tieBreak] === cut[tieBreak]);
+    if (i &lt; n || tiedWithCut) out.push({ ...r, rank, tieExtended: i >= n });
+  });
+  return out;
+}
+
+/** Author table with full and fractional counts, h, g, m, global and local citations, rank gap. */
+export function authorTable(records, { exportYear } = {}) {
+  const map = new Map();
+  for (const r of records) {
+    const k = r.authors.length;
+    r.authors.forEach((a, idx) => {
+      if (!map.has(a)) map.set(a, { author: a, documents: 0, fractional: 0, firstAuthored: 0, cites: [], lc: 0, firstYear: Infinity, years: [] });
+      const e = map.get(a);
+      e.documents++;
+      e.fractional += 1 / k;
+      if (idx === 0) e.firstAuthored++;
+      e.cites.push(r.tc);
+      e.lc += r.lc || 0;
+      if (r.year) {
+        e.firstYear = Math.min(e.firstYear, r.year);
+        e.years.push(r.year);
+      }
+    });
+  }
+  const nowY = exportYear || Math.max(...records.map((r) => r.year || 0));
+  const rows = [...map.values()].map((e) => {
+    const h = hIndex(e.cites);
+    return {
+      author: e.author,
+      documents: e.documents,
+      fractional: e.fractional,
+      firstAuthored: e.firstAuthored,
+      tc: sum(e.cites),
+      lc: e.lc,
+      h,
+      g: gIndex(e.cites),
+      m: Number.isFinite(e.firstYear) ? h / (nowY - e.firstYear + 1) : 0,
+      firstYear: Number.isFinite(e.firstYear) ? e.firstYear : null,
+    };
+  });
+  addRankGap(rows, 'documents', 'tc');
+  return rows;
+}
+
+/** Adds productionRank, citationRank and rankGap (positive = cited more than its output suggests). */
+export function addRankGap(rows, prodKey, citeKey) {
+  const pr = ranks(rows.map((r) => -r[prodKey]));
+  const cr = ranks(rows.map((r) => -r[citeKey]));
+  rows.forEach((r, i) => {
+    r.productionRank = pr[i];
+    r.citationRank = cr[i];
+    r.rankGap = pr[i] - cr[i];
+  });
+  return rows;
+}
+
+/**
+ * One row per source (journal, book series or proceedings) with documents, global and local citations, h-index and first year, plus the gap between its rank by documents and by citations.
+ * @param {*} records
+ */
+export function sourceTable(records) {
+  const map = new Map();
+  for (const r of records) {
+    if (!r.source) continue;
+    if (!map.has(r.source)) map.set(r.source, { source: r.source, documents: 0, cites: [], lc: 0, firstYear: Infinity });
+    const e = map.get(r.source);
+    e.documents++;
+    e.cites.push(r.tc);
+    e.lc += r.lc || 0;
+    if (r.year) e.firstYear = Math.min(e.firstYear, r.year);
+  }
+  const rows = [...map.values()].map((e) => ({ source: e.source, documents: e.documents, tc: sum(e.cites), lc: e.lc, h: hIndex(e.cites), firstYear: e.firstYear }));
+  addRankGap(rows, 'documents', 'tc');
+  return rows;
+}
+
+/**
+ * One row per document with global and local citations, citations per year, the local-to-global citation ratio, and global and local citation ranks.
+ * @param {*} records
+ * @param {Object} [options] Options: `exportYear`.
+ */
+export function documentTable(records, { exportYear } = {}) {
+  const nowY = exportYear || Math.max(...records.map((r) => r.year || 0));
+  const rows = records.map((r) => ({
+    uid: r.uid,
+    document: `${(r.authors[0] || 'Anonymous').split(' ')[0]} (${r.year ?? 'n.d.'}) ${r.title}`,
+    title: r.title,
+    firstAuthor: r.authors[0] || '',
+    year: r.year,
+    source: r.source,
+    doi: r.doi,
+    tc: r.tc,
+    lc: r.lc || 0,
+    tcPerYear: r.year ? r.tc / (nowY - r.year + 1) : 0,
+    lcShare: r.tc ? (r.lc || 0) / r.tc : 0,
+  }));
+  const gr = ranks(rows.map((r) => -r.tc));
+  const lr = ranks(rows.map((r) => -r.lc));
+  rows.forEach((r, i) => {
+    r.globalRank = gr[i];
+    r.localRank = lr[i];
+  });
+  return rows;
+}
+
+/** Countries by first affiliation; SCP = single-country paper, MCP = multiple-country paper. */
+export function countryTable(records) {
+  const map = new Map();
+  for (const r of records) {
+    const c = r.countries[0];
+    if (!c) continue;
+    if (!map.has(c)) map.set(c, { country: c, documents: 0, scp: 0, mcp: 0, tc: 0, participations: 0 });
+    const e = map.get(c);
+    e.documents++;
+    e.tc += r.tc;
+    if (r.countries.length > 1) e.mcp++;
+    else e.scp++;
+  }
+  for (const r of records)
+    for (const c of r.countries) {
+      if (!map.has(c)) map.set(c, { country: c, documents: 0, scp: 0, mcp: 0, tc: 0, participations: 0 });
+      map.get(c).participations++;
+    }
+  return [...map.values()].map((e) => ({ ...e, mcpShare: e.documents ? e.mcp / e.documents : 0 }));
+}
+
+/**
+ * Occurrences of each keyword in the chosen field (author keywords, index keywords or both), most frequent first.
+ * @param {*} records
+ * @param {*} [field='authorKeywords']
+ */
+export function keywordTable(records, field = 'authorKeywords') {
+  const get = field === 'both' ? (r) => uniq([...r.authorKeywords, ...r.indexKeywords]) : (r) => r[field];
+  const counts = countBy(records.flatMap(get));
+  return [...counts].map(([keyword, occurrences]) => ({ keyword, occurrences })).sort((a, b) => b.occurrences - a.occurrences);
+}
+</code></pre>
+        </article>
+    </section>
+
+
+
+
+</div>
+
+<nav>
+    <h2><a href="index.html">Home</a></h2><h3>Modules</h3><ul><li><a href="module-bibliovalor.html">bibliovalor</a></li></ul><h3>Global</h3><ul><li><a href="global.html#DEFAULT_STARTS">DEFAULT_STARTS</a></li><li><a href="global.html#FIELD_GUIDE">FIELD_GUIDE</a></li><li><a href="global.html#GUIDE_PAGES">GUIDE_PAGES</a></li><li><a href="global.html#HELP_FOR_ROUTE">HELP_FOR_ROUTE</a></li><li><a href="global.html#POLICY_COLUMNS">POLICY_COLUMNS</a></li><li><a href="global.html#actorNetwork">actorNetwork</a></li><li><a href="global.html#addRankGap">addRankGap</a></li><li><a href="global.html#adjustedRand">adjustedRand</a></li><li><a href="global.html#affiliationLinks">affiliationLinks</a></li><li><a href="global.html#aiRequest">aiRequest</a></li><li><a href="global.html#aiText">aiText</a></li><li><a href="global.html#allCentralities">allCentralities</a></li><li><a href="global.html#analyseNetwork">analyseNetwork</a></li><li><a href="global.html#annualProduction">annualProduction</a></li><li><a href="global.html#applyCleaning">applyCleaning</a></li><li><a href="global.html#applyFilters">applyFilters</a></li><li><a href="global.html#articleNetwork">articleNetwork</a></li><li><a href="global.html#auditTrail">auditTrail</a></li><li><a href="global.html#authorTable">authorTable</a></li><li><a href="global.html#betweenness">betweenness</a></li><li><a href="global.html#bibliographicCoupling">bibliographicCoupling</a></li><li><a href="global.html#bounds">bounds</a></li><li><a href="global.html#bradford">bradford</a></li><li><a href="global.html#bridgeActors">bridgeActors</a></li><li><a href="global.html#brokerageRoles">brokerageRoles</a></li><li><a href="global.html#buildFilter">buildFilter</a></li><li><a href="global.html#buildMethods">buildMethods</a></li><li><a href="global.html#buildNetwork">buildNetwork</a></li><li><a href="global.html#callAI">callAI</a></li><li><a href="global.html#canonicalReferences">canonicalReferences</a></li><li><a href="global.html#clusterLayout">clusterLayout</a></li><li><a href="global.html#clusterNetwork">clusterNetwork</a></li><li><a href="global.html#clusterSummary">clusterSummary</a></li><li><a href="global.html#clusteringStability">clusteringStability</a></li><li><a href="global.html#clustersConnected">clustersConnected</a></li><li><a href="global.html#coCitation">coCitation</a></li><li><a href="global.html#codeByCode">codeByCode</a></li><li><a href="global.html#coderAgreement">coderAgreement</a></li><li><a href="global.html#combine">combine</a></li><li><a href="global.html#components">components</a></li><li><a href="global.html#computeLocalCitations">computeLocalCitations</a></li><li><a href="global.html#contradictionList">contradictionList</a></li><li><a href="global.html#countBy">countBy</a></li><li><a href="global.html#countWorks">countWorks</a></li><li><a href="global.html#countryCollaboration">countryCollaboration</a></li><li><a href="global.html#countryOf">countryOf</a></li><li><a href="global.html#countryTable">countryTable</a></li><li><a href="global.html#crc32">crc32</a></li><li><a href="global.html#crossClusterTies">crossClusterTies</a></li><li><a href="global.html#degree">degree</a></li><li><a href="global.html#describeSearch">describeSearch</a></li><li><a href="global.html#descriptives">descriptives</a></li><li><a href="global.html#detectDelimiter">detectDelimiter</a></li><li><a href="global.html#detectFormat">detectFormat</a></li><li><a href="global.html#diceSimilarity">diceSimilarity</a></li><li><a href="global.html#documentTable">documentTable</a></li><li><a href="global.html#docxSections">docxSections</a></li><li><a href="global.html#docxTable">docxTable</a></li><li><a href="global.html#edgeList">edgeList</a></li><li><a href="global.html#eigenvector">eigenvector</a></li><li><a href="global.html#encodeTiff">encodeTiff</a></li><li><a href="global.html#factorialAnalysis">factorialAnalysis</a></li><li><a href="global.html#fairTopN">fairTopN</a></li><li><a href="global.html#fetchWorks">fetchWorks</a></li><li><a href="global.html#fieldCompleteness">fieldCompleteness</a></li><li><a href="global.html#fieldCoverage">fieldCoverage</a></li><li><a href="global.html#finalCodes">finalCodes</a></li><li><a href="global.html#flagFrom">flagFrom</a></li><li><a href="global.html#forceLayout">forceLayout</a></li><li><a href="global.html#fromProject">fromProject</a></li><li><a href="global.html#fromTags">fromTags</a></li><li><a href="global.html#gIndex">gIndex</a></li><li><a href="global.html#groupBy">groupBy</a></li><li><a href="global.html#guideChecklist">guideChecklist</a></li><li><a href="global.html#guideRoute">guideRoute</a></li><li><a href="global.html#hIndex">hIndex</a></li><li><a href="global.html#harmonicCloseness">harmonicCloseness</a></li><li><a href="global.html#harmonizeDocType">harmonizeDocType</a></li><li><a href="global.html#historiograph">historiograph</a></li><li><a href="global.html#impactFactors">impactFactors</a></li><li><a href="global.html#institutionOf">institutionOf</a></li><li><a href="global.html#isGuidePage">isGuidePage</a></li><li><a href="global.html#isRetracted">isRetracted</a></li><li><a href="global.html#itemsPerDoc">itemsPerDoc</a></li><li><a href="global.html#k2kChecklist">k2kChecklist</a></li><li><a href="global.html#k2kMethodsText">k2kMethodsText</a></li><li><a href="global.html#kappaWords">kappaWords</a></li><li><a href="global.html#kendallTauB">kendallTauB</a></li><li><a href="global.html#keywordByCode">keywordByCode</a></li><li><a href="global.html#keywordTable">keywordTable</a></li><li><a href="global.html#leiden">leiden</a></li><li><a href="global.html#linearFit">linearFit</a></li><li><a href="global.html#lotka">lotka</a></li><li><a href="global.html#makeRecord">makeRecord</a></li><li><a href="global.html#makeSlices">makeSlices</a></li><li><a href="global.html#mapName">mapName</a></li><li><a href="global.html#matchCoded">matchCoded</a></li><li><a href="global.html#mean">mean</a></li><li><a href="global.html#median">median</a></li><li><a href="global.html#mergeRecords">mergeRecords</a></li><li><a href="global.html#mergedExport">mergedExport</a></li><li><a href="global.html#methodsParagraphs">methodsParagraphs</a></li><li><a href="global.html#methodsPrompt">methodsPrompt</a></li><li><a href="global.html#methodsText">methodsText</a></li><li><a href="global.html#nmi">nmi</a></li><li><a href="global.html#normaliseValues">normaliseValues</a></li><li><a href="global.html#normalize">normalize</a></li><li><a href="global.html#normalizeAuthor">normalizeAuthor</a></li><li><a href="global.html#normalizeDoi">normalizeDoi</a></li><li><a href="global.html#normalizeText">normalizeText</a></li><li><a href="global.html#pageLinks">pageLinks</a></li><li><a href="global.html#pagerank">pagerank</a></li><li><a href="global.html#parseBibtex">parseBibtex</a></li><li><a href="global.html#parseBibtexEntries">parseBibtexEntries</a></li><li><a href="global.html#parseCoded">parseCoded</a></li><li><a href="global.html#parseCsv">parseCsv</a></li><li><a href="global.html#parseCsvRows">parseCsvRows</a></li><li><a href="global.html#parseDimensionsCsv">parseDimensionsCsv</a></li><li><a href="global.html#parseFile">parseFile</a></li><li><a href="global.html#parseInline">parseInline</a></li><li><a href="global.html#parseLensCsv">parseLensCsv</a></li><li><a href="global.html#parseMarkdown">parseMarkdown</a></li><li><a href="global.html#parseOpenAlexCsv">parseOpenAlexCsv</a></li><li><a href="global.html#parseOpenAlexJson">parseOpenAlexJson</a></li><li><a href="global.html#parsePolicyFile">parsePolicyFile</a></li><li><a href="global.html#parsePolicyTable">parsePolicyTable</a></li><li><a href="global.html#parsePubmed">parsePubmed</a></li><li><a href="global.html#parseReference">parseReference</a></li><li><a href="global.html#parseScopusCsv">parseScopusCsv</a></li><li><a href="global.html#parseWosPlain">parseWosPlain</a></li><li><a href="global.html#parseWosTab">parseWosTab</a></li><li><a href="global.html#pearson">pearson</a></li><li><a href="global.html#pendingVariants">pendingVariants</a></li><li><a href="global.html#periods">periods</a></li><li><a href="global.html#pngWithDpi">pngWithDpi</a></li><li><a href="global.html#policyScope">policyScope</a></li><li><a href="global.html#positionVsCitations">positionVsCitations</a></li><li><a href="global.html#prismaCounts">prismaCounts</a></li><li><a href="global.html#prismaSvg">prismaSvg</a></li><li><a href="global.html#qualityOf">qualityOf</a></li><li><a href="global.html#quantile">quantile</a></li><li><a href="global.html#ranks">ranks</a></li><li><a href="global.html#referenceKeys">referenceKeys</a></li><li><a href="global.html#referenceString">referenceString</a></li><li><a href="global.html#reportHtml">reportHtml</a></li><li><a href="global.html#resetUids">resetUids</a></li><li><a href="global.html#resolveLink">resolveLink</a></li><li><a href="global.html#resolvePolicy">resolvePolicy</a></li><li><a href="global.html#resolveReferences">resolveReferences</a></li><li><a href="global.html#risingAuthors">risingAuthors</a></li><li><a href="global.html#rng">rng</a></li><li><a href="global.html#round">round</a></li><li><a href="global.html#scoreActors">scoreActors</a></li><li><a href="global.html#searchTermCheck">searchTermCheck</a></li><li><a href="global.html#sectorOf">sectorOf</a></li><li><a href="global.html#selectionMeasures">selectionMeasures</a></li><li><a href="global.html#shapePoints">shapePoints</a></li><li><a href="global.html#shortLabel">shortLabel</a></li><li><a href="global.html#shuffle">shuffle</a></li><li><a href="global.html#slug">slug</a></li><li><a href="global.html#sourceSensitivity">sourceSensitivity</a></li><li><a href="global.html#sourceTable">sourceTable</a></li><li><a href="global.html#spearman">spearman</a></li><li><a href="global.html#splitList">splitList</a></li><li><a href="global.html#splitScopusAuthors">splitScopusAuthors</a></li><li><a href="global.html#splitScopusReferences">splitScopusReferences</a></li><li><a href="global.html#strength">strength</a></li><li><a href="global.html#stripAccents">stripAccents</a></li><li><a href="global.html#structuralHoles">structuralHoles</a></li><li><a href="global.html#subgraph">subgraph</a></li><li><a href="global.html#suggestAuthorMerges">suggestAuthorMerges</a></li><li><a href="global.html#suggestCuts">suggestCuts</a></li><li><a href="global.html#suggestMerges">suggestMerges</a></li><li><a href="global.html#sum">sum</a></li><li><a href="global.html#symmetricEigen">symmetricEigen</a></li><li><a href="global.html#tableCsv">tableCsv</a></li><li><a href="global.html#thematicEvolution">thematicEvolution</a></li><li><a href="global.html#thesaurusCoverage">thesaurusCoverage</a></li><li><a href="global.html#thinNodes">thinNodes</a></li><li><a href="global.html#thresholdEffect">thresholdEffect</a></li><li><a href="global.html#thresholdSensitivity">thresholdSensitivity</a></li><li><a href="global.html#thresholdWhereCapStops">thresholdWhereCapStops</a></li><li><a href="global.html#tidyKeyword">tidyKeyword</a></li><li><a href="global.html#toCsv">toCsv</a></li><li><a href="global.html#toGexf">toGexf</a></li><li><a href="global.html#toInt">toInt</a></li><li><a href="global.html#toProject">toProject</a></li><li><a href="global.html#toSettings">toSettings</a></li><li><a href="global.html#toVosviewer">toVosviewer</a></li><li><a href="global.html#trigrams">trigrams</a></li><li><a href="global.html#uniq">uniq</a></li><li><a href="global.html#variantKey">variantKey</a></li><li><a href="global.html#vosSimilarity">vosSimilarity</a></li><li><a href="global.html#wardClusters">wardClusters</a></li><li><a href="global.html#weightedImpact">weightedImpact</a></li><li><a href="global.html#weightedImpactBoth">weightedImpactBoth</a></li><li><a href="global.html#worksToText">worksToText</a></li><li><a href="global.html#worksUrl">worksUrl</a></li><li><a href="global.html#xlsxTable">xlsxTable</a></li><li><a href="global.html#yearMismatches">yearMismatches</a></li><li><a href="global.html#zip">zip</a></li></ul>
+</nav>
+
+<br class="clear">
+
+<footer>
+    Documentation generated by <a href="https://github.com/jsdoc/jsdoc">JSDoc 4.0.5</a>
+</footer>
+
+<script> prettyPrint(); </script>
+<script src="scripts/linenumber.js"> </script>
+</body>
+</html>

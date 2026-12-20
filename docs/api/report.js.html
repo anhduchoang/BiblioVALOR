@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>JSDoc: Source: report.js</title>
+
+    <script src="scripts/prettify/prettify.js"> </script>
+    <script src="scripts/prettify/lang-css.js"> </script>
+    <!--[if lt IE 9]>
+      <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+    <link type="text/css" rel="stylesheet" href="styles/prettify-tomorrow.css">
+    <link type="text/css" rel="stylesheet" href="styles/jsdoc-default.css">
+</head>
+
+<body>
+
+<div id="main">
+
+    <h1 class="page-title">Source: report.js</h1>
+
+    
+
+
+
+    
+    <section>
+        <article>
+            <pre class="prettyprint source linenums"><code>// Report: methods text written from the settings actually used, the checks and their flags,
+// and the contradiction list. Output is a standalone HTML document.
+
+function esc(s) {
+  return String(s ?? '').replace(/[&amp;&lt;>"']/g, (c) => ({ '&amp;': '&amp;amp;', '&lt;': '&amp;lt;', '>': '&amp;gt;', '"': '&amp;quot;', "'": '&amp;#39;' })[c]);
+}
+
+const FIELD_NAMES = { authorKeywords: 'author keywords', indexKeywords: 'index keywords (Keywords Plus or indexed terms)', both: 'author and index keywords', authors: 'authors', institutions: 'institutions', countries: 'countries' };
+const NORM_NAMES = { association: 'association strength', cosine: 'cosine similarity (Salton)', jaccard: 'Jaccard similarity', inclusion: 'inclusion index', none: 'raw co-occurrence counts' };
+const FLAG_TEXT = { holds: 'Holds', check: 'Check', weak: 'Weak' };
+
+/** Methods paragraphs from what the app did. ctx: { project, files, merge, cleaning, filters, network, coauthor, validation } */
+export function methodsText(ctx) {
+  const p = [];
+  const { files = [], merge, cleaning, filters = [], network, validation = {} } = ctx;
+  if (files.length) {
+    const parts = files.map((f) => `${f.db} (${f.count} records${f.exportDate ? `, exported ${f.exportDate}` : ''}${f.searchString ? `; search: ${f.searchString}` : ''})`);
+    p.push(`Records were retrieved from ${parts.join('; ')}.`);
+  }
+  if (merge)
+    p.push(
+      `Records were merged in BiblioVALOR. Duplicates were matched first by DOI and then by title similarity (trigram Dice coefficient of at least 0.95 with the same first author and year; pairs from 0.85 were reviewed by hand). ` +
+        `${merge.input} records became ${merge.output} unique documents (${merge.removed} duplicates removed; ${merge.matchedAcrossByDoi} matched across databases by DOI and ${merge.matchedAcrossByTitle} by title). ` +
+        `When databases disagreed, fields were taken in the order ${merge.priority.join(', ')}.` +
+        (merge.tcComparison &amp;&amp; Number.isFinite(merge.tcComparison.spearman) ? ` Citation counts for overlapping documents agreed with Spearman's rho = ${merge.tcComparison.spearman.toFixed(2)}.` : ''),
+    );
+  if (cleaning) p.push(`Keywords were harmonised with a thesaurus of ${cleaning.mergedTerms} variant terms${cleaning.removed ? ` and ${cleaning.removed} generic terms were removed` : ''}; author name variants merged: ${cleaning.authorMerges || 0}.`);
+  const applied = filters.filter((f) => f.applied);
+  if (applied.length) p.push(`Records were screened with these criteria: ${applied.map((f) => `${f.label} (${f.reason}; ${f.removed} removed)`).join('; ')}.`);
+  if (network) {
+    const s = network.settings;
+    p.push(
+      `A co-word network of ${FIELD_NAMES[s.field] || s.field} was built from terms occurring at least ${s.minOcc} times (top ${s.topN}), with ${s.counting} counting and links normalised by ${NORM_NAMES[s.normalization] || s.normalization}. ` +
+        `Clusters were found with ${s.algorithm === 'vos' ? 'VOSviewer\'s clustering technique (Leiden with the VOS quality function' : `the ${s.algorithm === 'louvain' ? 'Louvain' : 'Leiden'} algorithm (modularity`}, resolution ${s.resolution}, best of ${s.starts || 10} random starts from seed ${s.seed}); the solution had ${network.clusters.length} clusters and ${network.qualityName || 'modularity'} ${network.modularity.toFixed(3)}.`,
+    );
+  }
+  if (validation.stability) {
+    const st = validation.stability;
+    p.push(`Clustering stability was checked by rerunning the clustering with ${st.familySummary.map((f) => `${f.runs} ${f.family} variations`).join(', ')}, and comparing each solution with the reference using the adjusted Rand index (mean ${st.overallAri.toFixed(2)}).`);
+  }
+  if (validation.sensitivity &amp;&amp; validation.sensitivity.rows?.length) p.push(`Rankings computed from each database alone were compared with the merged data using Kendall's tau-b (lowest ${validation.sensitivity.minTau.toFixed(2)}).`);
+  if (validation.position) p.push(`Network position in the co-authorship network was compared with citations using Spearman correlations; betweenness, harmonic closeness, eigenvector centrality, PageRank and Burt's constraint were computed.`);
+  if (validation.rising) p.push(`Rising authors were identified by the change in degree share and citations per year between the last two time slices (${validation.rising.slices.map((s) => `${s.from}–${s.to}`).join(', ')}).`);
+  p.push('The analysis was carried out with BiblioVALOR, an independent browser application whose design learns from bibliometrix and Biblioshiny (Aria &amp; Cuccurullo, 2017).');
+  return p;
+}
+
+/**
+ * Writes the full report as one HTML page: methods text, descriptives, PRISMA diagram, validation flags and the contradiction list with the authors' explanations.
+ * @param {*} ctx
+ */
+export function reportHtml(ctx) {
+  const { project = {}, descriptives, prisma, prismaSvg, validation = {}, contradictions, network } = ctx;
+  const flagRow = (name, v) => (v ? `&lt;tr>&lt;td>${esc(name)}&lt;/td>&lt;td class="flag ${v.flag}">${FLAG_TEXT[v.flag] || ''}&lt;/td>&lt;td>${esc(v.summary)}&lt;/td>&lt;/tr>` : '');
+  const desc = descriptives
+    ? `&lt;table>&lt;tbody>${[
+        ['Documents', descriptives.documents],
+        ['Timespan', descriptives.timespan],
+        ['Sources', descriptives.sources],
+        ['Authors', descriptives.authors],
+        ['Single-authored documents', descriptives.singleAuthoredDocs],
+        ['Co-authors per document', descriptives.coAuthorsPerDoc?.toFixed?.(2)],
+        ['International co-authorship (%)', descriptives.internationalCoAuthorshipPct?.toFixed?.(1)],
+        [`Annual growth rate, ${descriptives.growthYears} (%)`, Number.isFinite(descriptives.annualGrowthRate) ? descriptives.annualGrowthRate.toFixed(2) : 'not available'],
+        ['Mean citations per document', descriptives.meanCitationsPerDoc?.toFixed?.(2)],
+        ['Incomplete year', descriptives.partialYear ?? 'none'],
+      ]
+        .map(([k, v]) => `&lt;tr>&lt;th>${esc(k)}&lt;/th>&lt;td>${esc(v)}&lt;/td>&lt;/tr>`)
+        .join('')}&lt;/tbody>&lt;/table>`
+    : '';
+  const clusters = network
+    ? `&lt;h2>Co-word clusters&lt;/h2>&lt;table>&lt;thead>&lt;tr>&lt;th>Cluster&lt;/th>&lt;th>Label&lt;/th>&lt;th>Terms&lt;/th>&lt;th>Centrality&lt;/th>&lt;th>Density&lt;/th>&lt;th>Stability&lt;/th>&lt;/tr>&lt;/thead>&lt;tbody>${network.clusters
+        .map((c) => {
+          const st = validation.stability?.clusters.find((x) => x.cluster === c.cluster);
+          return `&lt;tr>&lt;td>${c.cluster + 1}&lt;/td>&lt;td>${esc(ctx.clusterLabels?.[c.cluster] || c.label)}&lt;/td>&lt;td>${esc(c.topTerms.slice(0, 6).join(', '))}&lt;/td>&lt;td>${c.centrality.toFixed(2)}&lt;/td>&lt;td>${c.density.toFixed(2)}&lt;/td>&lt;td>${st ? `${Math.round(st.meanStability * 100)}%` : ''}&lt;/td>&lt;/tr>`;
+        })
+        .join('')}&lt;/tbody>&lt;/table>`
+    : '';
+  const contra = contradictions?.items.length
+    ? `&lt;h2>Contradiction list&lt;/h2>&lt;p>Each item needs a sentence of explanation before a finding is reported.&lt;/p>&lt;table>&lt;thead>&lt;tr>&lt;th>Type&lt;/th>&lt;th>Subject&lt;/th>&lt;th>Numbers&lt;/th>&lt;th>Question to answer&lt;/th>&lt;th>Your explanation&lt;/th>&lt;/tr>&lt;/thead>&lt;tbody>${contradictions.items
+        .map((i) => `&lt;tr>&lt;td>${esc(i.kind)}&lt;/td>&lt;td>${esc(i.subject)}&lt;/td>&lt;td>${esc(i.evidence)}&lt;/td>&lt;td>${esc(i.prompt)}&lt;/td>&lt;td>${esc(i.note || '')}&lt;/td>&lt;/tr>`)
+        .join('')}&lt;/tbody>&lt;/table>`
+    : '';
+  return `&lt;!DOCTYPE html>&lt;html lang="en">&lt;head>&lt;meta charset="utf-8">&lt;title>${esc(project.title || 'BiblioVALOR report')}&lt;/title>
+&lt;style>body{font-family:Literata,Georgia,serif;max-width:900px;margin:2rem auto;padding:0 1rem;color:#10131a;line-height:1.55}h1,h2{font-weight:600}table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.92rem}th,td{border-bottom:1px solid #d9dce3;padding:.35rem .5rem;text-align:left;vertical-align:top}.flag{font-weight:600}.flag.holds{color:#0b6b3a}.flag.check{color:#8a5a00}.flag.weak{color:#b93815}h1{color:#ae0625}.muted{color:#555}&lt;/style>&lt;/head>&lt;body>
+&lt;h1>${esc(project.title || 'Bibliometric analysis')}&lt;/h1>
+${project.questions ? `&lt;p>&lt;strong>Research questions.&lt;/strong> ${esc(project.questions)}&lt;/p>` : ''}
+&lt;p class="muted">Generated by BiblioVALOR on ${new Date().toISOString().slice(0, 10)}.&lt;/p>
+&lt;h2>Methods&lt;/h2>${ctx.methodsBuilt ? ctx.methodsBuilt.sections.map((s) => `&lt;h3>${esc(s.title)}&lt;/h3>${s.paragraphs.map((t) => `&lt;p>${esc(t)}&lt;/p>`).join('')}`).join('') + (ctx.methodsBuilt.references.length ? `&lt;h3>References&lt;/h3>${ctx.methodsBuilt.references.map((r) => `&lt;p class="ref">${esc(r)}&lt;/p>`).join('')}` : '') : methodsText(ctx).map((t) => `&lt;p>${esc(t)}&lt;/p>`).join('')}
+${prismaSvg ? `&lt;h2>PRISMA flow&lt;/h2>${prismaSvg}` : ''}
+&lt;h2>Main information&lt;/h2>${desc}
+&lt;h2>Validation checks&lt;/h2>&lt;table>&lt;thead>&lt;tr>&lt;th>Check&lt;/th>&lt;th>Result&lt;/th>&lt;th>Summary&lt;/th>&lt;/tr>&lt;/thead>&lt;tbody>
+${flagRow('Network position and citations', validation.position)}${flagRow('Bridge authors', validation.bridges)}${flagRow('Rising authors', validation.rising)}${flagRow('Clustering stability', validation.stability)}${flagRow('Source sensitivity', validation.sensitivity)}${flagRow('Threshold sensitivity', validation.threshold)}
+&lt;/tbody>&lt;/table>
+${clusters}${contra}
+&lt;h2>Reference&lt;/h2>&lt;p>Aria, M., &amp;amp; Cuccurullo, C. (2017). bibliometrix: An R-tool for comprehensive science mapping analysis. &lt;em>Journal of Informetrics, 11&lt;/em>(4), 959–975. https://doi.org/10.1016/j.joi.2017.08.007&lt;/p>
+&lt;/body>&lt;/html>`;
+}
+</code></pre>
+        </article>
+    </section>
+
+
+
+
+</div>
+
+<nav>
+    <h2><a href="index.html">Home</a></h2><h3>Modules</h3><ul><li><a href="module-bibliovalor.html">bibliovalor</a></li></ul><h3>Global</h3><ul><li><a href="global.html#DEFAULT_STARTS">DEFAULT_STARTS</a></li><li><a href="global.html#FIELD_GUIDE">FIELD_GUIDE</a></li><li><a href="global.html#GUIDE_PAGES">GUIDE_PAGES</a></li><li><a href="global.html#HELP_FOR_ROUTE">HELP_FOR_ROUTE</a></li><li><a href="global.html#POLICY_COLUMNS">POLICY_COLUMNS</a></li><li><a href="global.html#actorNetwork">actorNetwork</a></li><li><a href="global.html#addRankGap">addRankGap</a></li><li><a href="global.html#adjustedRand">adjustedRand</a></li><li><a href="global.html#affiliationLinks">affiliationLinks</a></li><li><a href="global.html#aiRequest">aiRequest</a></li><li><a href="global.html#aiText">aiText</a></li><li><a href="global.html#allCentralities">allCentralities</a></li><li><a href="global.html#analyseNetwork">analyseNetwork</a></li><li><a href="global.html#annualProduction">annualProduction</a></li><li><a href="global.html#applyCleaning">applyCleaning</a></li><li><a href="global.html#applyFilters">applyFilters</a></li><li><a href="global.html#articleNetwork">articleNetwork</a></li><li><a href="global.html#auditTrail">auditTrail</a></li><li><a href="global.html#authorTable">authorTable</a></li><li><a href="global.html#betweenness">betweenness</a></li><li><a href="global.html#bibliographicCoupling">bibliographicCoupling</a></li><li><a href="global.html#bounds">bounds</a></li><li><a href="global.html#bradford">bradford</a></li><li><a href="global.html#bridgeActors">bridgeActors</a></li><li><a href="global.html#brokerageRoles">brokerageRoles</a></li><li><a href="global.html#buildFilter">buildFilter</a></li><li><a href="global.html#buildMethods">buildMethods</a></li><li><a href="global.html#buildNetwork">buildNetwork</a></li><li><a href="global.html#callAI">callAI</a></li><li><a href="global.html#canonicalReferences">canonicalReferences</a></li><li><a href="global.html#clusterLayout">clusterLayout</a></li><li><a href="global.html#clusterNetwork">clusterNetwork</a></li><li><a href="global.html#clusterSummary">clusterSummary</a></li><li><a href="global.html#clusteringStability">clusteringStability</a></li><li><a href="global.html#clustersConnected">clustersConnected</a></li><li><a href="global.html#coCitation">coCitation</a></li><li><a href="global.html#codeByCode">codeByCode</a></li><li><a href="global.html#coderAgreement">coderAgreement</a></li><li><a href="global.html#combine">combine</a></li><li><a href="global.html#components">components</a></li><li><a href="global.html#computeLocalCitations">computeLocalCitations</a></li><li><a href="global.html#contradictionList">contradictionList</a></li><li><a href="global.html#countBy">countBy</a></li><li><a href="global.html#countWorks">countWorks</a></li><li><a href="global.html#countryCollaboration">countryCollaboration</a></li><li><a href="global.html#countryOf">countryOf</a></li><li><a href="global.html#countryTable">countryTable</a></li><li><a href="global.html#crc32">crc32</a></li><li><a href="global.html#crossClusterTies">crossClusterTies</a></li><li><a href="global.html#degree">degree</a></li><li><a href="global.html#describeSearch">describeSearch</a></li><li><a href="global.html#descriptives">descriptives</a></li><li><a href="global.html#detectDelimiter">detectDelimiter</a></li><li><a href="global.html#detectFormat">detectFormat</a></li><li><a href="global.html#diceSimilarity">diceSimilarity</a></li><li><a href="global.html#documentTable">documentTable</a></li><li><a href="global.html#docxSections">docxSections</a></li><li><a href="global.html#docxTable">docxTable</a></li><li><a href="global.html#edgeList">edgeList</a></li><li><a href="global.html#eigenvector">eigenvector</a></li><li><a href="global.html#encodeTiff">encodeTiff</a></li><li><a href="global.html#factorialAnalysis">factorialAnalysis</a></li><li><a href="global.html#fairTopN">fairTopN</a></li><li><a href="global.html#fetchWorks">fetchWorks</a></li><li><a href="global.html#fieldCompleteness">fieldCompleteness</a></li><li><a href="global.html#fieldCoverage">fieldCoverage</a></li><li><a href="global.html#finalCodes">finalCodes</a></li><li><a href="global.html#flagFrom">flagFrom</a></li><li><a href="global.html#forceLayout">forceLayout</a></li><li><a href="global.html#fromProject">fromProject</a></li><li><a href="global.html#fromTags">fromTags</a></li><li><a href="global.html#gIndex">gIndex</a></li><li><a href="global.html#groupBy">groupBy</a></li><li><a href="global.html#guideChecklist">guideChecklist</a></li><li><a href="global.html#guideRoute">guideRoute</a></li><li><a href="global.html#hIndex">hIndex</a></li><li><a href="global.html#harmonicCloseness">harmonicCloseness</a></li><li><a href="global.html#harmonizeDocType">harmonizeDocType</a></li><li><a href="global.html#historiograph">historiograph</a></li><li><a href="global.html#impactFactors">impactFactors</a></li><li><a href="global.html#institutionOf">institutionOf</a></li><li><a href="global.html#isGuidePage">isGuidePage</a></li><li><a href="global.html#isRetracted">isRetracted</a></li><li><a href="global.html#itemsPerDoc">itemsPerDoc</a></li><li><a href="global.html#k2kChecklist">k2kChecklist</a></li><li><a href="global.html#k2kMethodsText">k2kMethodsText</a></li><li><a href="global.html#kappaWords">kappaWords</a></li><li><a href="global.html#kendallTauB">kendallTauB</a></li><li><a href="global.html#keywordByCode">keywordByCode</a></li><li><a href="global.html#keywordTable">keywordTable</a></li><li><a href="global.html#leiden">leiden</a></li><li><a href="global.html#linearFit">linearFit</a></li><li><a href="global.html#lotka">lotka</a></li><li><a href="global.html#makeRecord">makeRecord</a></li><li><a href="global.html#makeSlices">makeSlices</a></li><li><a href="global.html#mapName">mapName</a></li><li><a href="global.html#matchCoded">matchCoded</a></li><li><a href="global.html#mean">mean</a></li><li><a href="global.html#median">median</a></li><li><a href="global.html#mergeRecords">mergeRecords</a></li><li><a href="global.html#mergedExport">mergedExport</a></li><li><a href="global.html#methodsParagraphs">methodsParagraphs</a></li><li><a href="global.html#methodsPrompt">methodsPrompt</a></li><li><a href="global.html#methodsText">methodsText</a></li><li><a href="global.html#nmi">nmi</a></li><li><a href="global.html#normaliseValues">normaliseValues</a></li><li><a href="global.html#normalize">normalize</a></li><li><a href="global.html#normalizeAuthor">normalizeAuthor</a></li><li><a href="global.html#normalizeDoi">normalizeDoi</a></li><li><a href="global.html#normalizeText">normalizeText</a></li><li><a href="global.html#pageLinks">pageLinks</a></li><li><a href="global.html#pagerank">pagerank</a></li><li><a href="global.html#parseBibtex">parseBibtex</a></li><li><a href="global.html#parseBibtexEntries">parseBibtexEntries</a></li><li><a href="global.html#parseCoded">parseCoded</a></li><li><a href="global.html#parseCsv">parseCsv</a></li><li><a href="global.html#parseCsvRows">parseCsvRows</a></li><li><a href="global.html#parseDimensionsCsv">parseDimensionsCsv</a></li><li><a href="global.html#parseFile">parseFile</a></li><li><a href="global.html#parseInline">parseInline</a></li><li><a href="global.html#parseLensCsv">parseLensCsv</a></li><li><a href="global.html#parseMarkdown">parseMarkdown</a></li><li><a href="global.html#parseOpenAlexCsv">parseOpenAlexCsv</a></li><li><a href="global.html#parseOpenAlexJson">parseOpenAlexJson</a></li><li><a href="global.html#parsePolicyFile">parsePolicyFile</a></li><li><a href="global.html#parsePolicyTable">parsePolicyTable</a></li><li><a href="global.html#parsePubmed">parsePubmed</a></li><li><a href="global.html#parseReference">parseReference</a></li><li><a href="global.html#parseScopusCsv">parseScopusCsv</a></li><li><a href="global.html#parseWosPlain">parseWosPlain</a></li><li><a href="global.html#parseWosTab">parseWosTab</a></li><li><a href="global.html#pearson">pearson</a></li><li><a href="global.html#pendingVariants">pendingVariants</a></li><li><a href="global.html#periods">periods</a></li><li><a href="global.html#pngWithDpi">pngWithDpi</a></li><li><a href="global.html#policyScope">policyScope</a></li><li><a href="global.html#positionVsCitations">positionVsCitations</a></li><li><a href="global.html#prismaCounts">prismaCounts</a></li><li><a href="global.html#prismaSvg">prismaSvg</a></li><li><a href="global.html#qualityOf">qualityOf</a></li><li><a href="global.html#quantile">quantile</a></li><li><a href="global.html#ranks">ranks</a></li><li><a href="global.html#referenceKeys">referenceKeys</a></li><li><a href="global.html#referenceString">referenceString</a></li><li><a href="global.html#reportHtml">reportHtml</a></li><li><a href="global.html#resetUids">resetUids</a></li><li><a href="global.html#resolveLink">resolveLink</a></li><li><a href="global.html#resolvePolicy">resolvePolicy</a></li><li><a href="global.html#resolveReferences">resolveReferences</a></li><li><a href="global.html#risingAuthors">risingAuthors</a></li><li><a href="global.html#rng">rng</a></li><li><a href="global.html#round">round</a></li><li><a href="global.html#scoreActors">scoreActors</a></li><li><a href="global.html#searchTermCheck">searchTermCheck</a></li><li><a href="global.html#sectorOf">sectorOf</a></li><li><a href="global.html#selectionMeasures">selectionMeasures</a></li><li><a href="global.html#shapePoints">shapePoints</a></li><li><a href="global.html#shortLabel">shortLabel</a></li><li><a href="global.html#shuffle">shuffle</a></li><li><a href="global.html#slug">slug</a></li><li><a href="global.html#sourceSensitivity">sourceSensitivity</a></li><li><a href="global.html#sourceTable">sourceTable</a></li><li><a href="global.html#spearman">spearman</a></li><li><a href="global.html#splitList">splitList</a></li><li><a href="global.html#splitScopusAuthors">splitScopusAuthors</a></li><li><a href="global.html#splitScopusReferences">splitScopusReferences</a></li><li><a href="global.html#strength">strength</a></li><li><a href="global.html#stripAccents">stripAccents</a></li><li><a href="global.html#structuralHoles">structuralHoles</a></li><li><a href="global.html#subgraph">subgraph</a></li><li><a href="global.html#suggestAuthorMerges">suggestAuthorMerges</a></li><li><a href="global.html#suggestCuts">suggestCuts</a></li><li><a href="global.html#suggestMerges">suggestMerges</a></li><li><a href="global.html#sum">sum</a></li><li><a href="global.html#symmetricEigen">symmetricEigen</a></li><li><a href="global.html#tableCsv">tableCsv</a></li><li><a href="global.html#thematicEvolution">thematicEvolution</a></li><li><a href="global.html#thesaurusCoverage">thesaurusCoverage</a></li><li><a href="global.html#thinNodes">thinNodes</a></li><li><a href="global.html#thresholdEffect">thresholdEffect</a></li><li><a href="global.html#thresholdSensitivity">thresholdSensitivity</a></li><li><a href="global.html#thresholdWhereCapStops">thresholdWhereCapStops</a></li><li><a href="global.html#tidyKeyword">tidyKeyword</a></li><li><a href="global.html#toCsv">toCsv</a></li><li><a href="global.html#toGexf">toGexf</a></li><li><a href="global.html#toInt">toInt</a></li><li><a href="global.html#toProject">toProject</a></li><li><a href="global.html#toSettings">toSettings</a></li><li><a href="global.html#toVosviewer">toVosviewer</a></li><li><a href="global.html#trigrams">trigrams</a></li><li><a href="global.html#uniq">uniq</a></li><li><a href="global.html#variantKey">variantKey</a></li><li><a href="global.html#vosSimilarity">vosSimilarity</a></li><li><a href="global.html#wardClusters">wardClusters</a></li><li><a href="global.html#weightedImpact">weightedImpact</a></li><li><a href="global.html#weightedImpactBoth">weightedImpactBoth</a></li><li><a href="global.html#worksToText">worksToText</a></li><li><a href="global.html#worksUrl">worksUrl</a></li><li><a href="global.html#xlsxTable">xlsxTable</a></li><li><a href="global.html#yearMismatches">yearMismatches</a></li><li><a href="global.html#zip">zip</a></li></ul>
+</nav>
+
+<br class="clear">
+
+<footer>
+    Documentation generated by <a href="https://github.com/jsdoc/jsdoc">JSDoc 4.0.5</a>
+</footer>
+
+<script> prettyPrint(); </script>
+<script src="scripts/linenumber.js"> </script>
+</body>
+</html>

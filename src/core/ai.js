@@ -47,6 +47,13 @@ export function aiText(cfg, json) {
   return text;
 }
 
+/**
+ * Sends one prompt to the language model the user configured (OpenAI-compatible server or Anthropic) and returns its text. Used only when the user turns on AI help in Settings; nothing is sent otherwise.
+ * @param {*} cfg
+ * @param {*} msg
+ * @param {*} [fetchFn=globalThis.fetch]
+ * @param {Object} [options] Options: `signal`.
+ */
 export async function callAI(cfg, msg, fetchFn = globalThis.fetch, { signal } = {}) {
   const { url, init } = aiRequest(cfg, msg);
   let res;

@@ -45,6 +45,10 @@ export function methodsText(ctx) {
   return p;
 }
 
+/**
+ * Writes the full report as one HTML page: methods text, descriptives, PRISMA diagram, validation flags and the contradiction list with the authors' explanations.
+ * @param {*} ctx
+ */
 export function reportHtml(ctx) {
   const { project = {}, descriptives, prisma, prismaSvg, validation = {}, contradictions, network } = ctx;
   const flagRow = (name, v) => (v ? `<tr><td>${esc(name)}</td><td class="flag ${v.flag}">${FLAG_TEXT[v.flag] || ''}</td><td>${esc(v.summary)}</td></tr>` : '');

@@ -54,6 +54,11 @@ function fromTags(t) {
   };
 }
 
+/**
+ * Reads a Web of Science plain-text export (tagged fields) into records of the common data model.
+ * @param {*} text
+ * @param {*} [file='']
+ */
 export function parseWosPlain(text, file = '') {
   const lines = String(text).replace(/^\uFEFF/, '').split(/\r?\n/);
   const records = [];
@@ -85,6 +90,11 @@ export function parseWosPlain(text, file = '') {
   });
 }
 
+/**
+ * Reads a Web of Science tab-delimited export into records of the common data model.
+ * @param {*} text
+ * @param {*} [file='']
+ */
 export function parseWosTab(text, file = '') {
   const rows = parseCsvRows(String(text).replace(/^\uFEFF/, ''), '\t');
   if (!rows.length) return [];

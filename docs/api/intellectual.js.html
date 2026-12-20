@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>JSDoc: Source: intellectual.js</title>
+
+    <script src="scripts/prettify/prettify.js"> </script>
+    <script src="scripts/prettify/lang-css.js"> </script>
+    <!--[if lt IE 9]>
+      <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+    <link type="text/css" rel="stylesheet" href="styles/prettify-tomorrow.css">
+    <link type="text/css" rel="stylesheet" href="styles/jsdoc-default.css">
+</head>
+
+<body>
+
+<div id="main">
+
+    <h1 class="page-title">Source: intellectual.js</h1>
+
+    
+
+
+
+    
+    <section>
+        <article>
+            <pre class="prettyprint source linenums"><code>// Intellectual structure: co-citation network of cited references, bibliographic coupling of citing units,
+// and the historiograph
+// (the citation links among the most locally cited documents, laid out by year).
+import { buildNetwork, components, normalize } from './network/graph.js';
+import { leiden, clusterNetwork } from './network/leiden.js';
+import { allCentralities } from './network/centrality.js';
+import { forceLayout } from './network/layout.js';
+import { clusterSummary } from './network/analysis.js';
+import { normalizeDoi, stripAccents, normalizeText } from './util.js';
+
+/**
+ * Read one cited reference string (WoS, Scopus or a bare DOI/id) into its parts.
+ * Returns { surname, initial, year, volume, page, doi, source, label }.
+ */
+export function parseReference(raw) {
+  const ref = String(raw || '').trim();
+  let doi = normalizeDoi((ref.match(/(?:doi[:\s]*|doi\.org\/)(10\.\d{4,9}\/[^\s,;]+)/i) || ref.match(/\b(10\.\d{4,9}\/[^\s,;]+)/) || [])[1] || '');
+  // arXiv preprints: "arXiv:2110.14168", "10.48550/arXiv.2110.14168" and "...v2" are one work,
+  // written as arXiv's own DOI so that spellings with and without a DOI meet
+  const arxiv = (doi.startsWith('10.48550/') || !doi) &amp;&amp; ref.match(/arxiv[:.\s]*(\d{4}\.\d{4,5})/i);
+  if (arxiv) doi = `10.48550/arxiv.${arxiv[1]}`;
+  const s = stripAccents(ref);
+  let surname = '';
+  let initial = '';
+  let year = null;
+  let volume = '';
+  let page = '';
+  let source = '';
+  const wos = s.match(/^\*?([^,]+?),\s*((?:19|20)\d{2}),\s*([^,]+)(.*)$/);
+  if (wos) {
+    // WoS: "Shulman LS, 1986, EDUC RESEARCHER, V15, P4, DOI ..."
+    const name = wos[1].trim().split(/\s+/);
+    surname = name[0];
+    initial = (name[1] || '').charAt(0);
+    year = +wos[2];
+    source = wos[3].trim();
+    volume = (wos[4].match(/\bV(\d+)/) || [])[1] || '';
+    page = (wos[4].match(/\bP(\d+)/) || [])[1] || '';
+  } else {
+    // Scopus, older exports: "Shulman, L.S., Title (1986) Educational Researcher, 15 (2), pp. 4-14."
+    // Scopus, 2025 on: "Shulman L.S., Title, Educational Researcher, 15, 2, pp. 4-14, (1986)"
+    const y = s.match(/\(((?:19|20)\d{2})\)/);
+    if (y) year = +y[1];
+    const first = s.match(/^([A-Za-z'\- ]+?),\s*([A-Z])\./);
+    if (first) {
+      surname = first[1].trim().split(/\s+/).pop();
+      initial = first[2];
+    } else {
+      // "Chang C-Y., ..." (surname, then initials) or "Ghosal Gaurav Rohit, ..." (surname, then given names)
+      const tokens = s.split(',')[0].trim().split(/\s+/);
+      if (tokens.length >= 2 &amp;&amp; tokens.length &lt;= 6 &amp;&amp; tokens.every((t) => /^[A-Za-z'.\-]+$/.test(t))) {
+        const last = tokens[tokens.length - 1];
+        if (/\./.test(last) || /^[A-Z](?:-?[A-Z])*$/.test(last)) {
+          surname = tokens[tokens.length - 2];
+          initial = last.charAt(0);
+        } else {
+          surname = tokens[0];
+          initial = tokens[1].charAt(0);
+        }
+      }
+    }
+    const tail = y ? s.slice(y.index + y[0].length) : '';
+    const m = tail.match(/^\s*([^,]+),\s*(\d+)\s*(?:\([^)]*\))?\s*,\s*(?:pp?\.\s*)?([A-Za-z]?\d+)/);
+    if (m) {
+      source = m[1].trim();
+      volume = m[2];
+      page = m[3].replace(/^[A-Za-z]/, '');
+    } else if (y &amp;&amp; /^[\s.]*$/.test(tail)) {
+      // year at the end: source, volume, issue and pages come before it
+      const head = s.slice(0, y.index).replace(/[\s,]+$/, '');
+      const n = head.match(/,\s*([^,]+?),\s*(\d+)\s*(?:,\s*[^,]{1,12})?(?:,\s*(?:pp?\.\s*)?([A-Za-z]?\d+)(?:\s*-\s*[A-Za-z]?\d+)?)?$/);
+      if (n &amp;&amp; !/^\d+$/.test(n[1].trim())) {
+        source = n[1].trim();
+        volume = n[2];
+        page = (n[3] || '').replace(/^[A-Za-z]/, '');
+      }
+    } else if (tail) source = tail.split(',')[0].trim();
+  }
+  surname = surname.toUpperCase().replace(/[^A-Z'\-]/g, '');
+  const label = surname &amp;&amp; year ? `${surname} ${initial}${initial ? ' ' : ''}(${year})${source ? `, ${source.length > 28 ? source.slice(0, 27) + '…' : source}` : ''}` : doi ? `doi:${doi}` : ref.slice(0, 60);
+  return { surname, initial, year, volume, page, doi, source, label };
+}
+
+/** The keys a reference can be matched by: DOI, and author-year-volume-page or author-year. */
+function referenceKeys(p, raw) {
+  const keys = [];
+  if (p.doi) keys.push(`doi:${p.doi}`);
+  if (p.surname &amp;&amp; p.year &amp;&amp; p.volume &amp;&amp; p.page) keys.push(`svp:${p.surname}|${p.year}|${p.volume}|${p.page}`);
+  if (!keys.length) keys.push(p.surname &amp;&amp; p.year ? `sy:${p.surname}|${p.initial}|${p.year}` : `raw:${normalizeText(raw).slice(0, 80)}`);
+  return keys;
+}
+
+/**
+ * Give every cited reference a canonical id, joining spellings that share a DOI or an
+ * author-year-volume-page key (so a WoS and a Scopus form of the same work meet).
+ */
+export function canonicalReferences(records) {
+  const parent = new Map();
+  const find = (x) => {
+    while (parent.get(x) !== x) {
+      parent.set(x, parent.get(parent.get(x)));
+      x = parent.get(x);
+    }
+    return x;
+  };
+  const add = (x) => (parent.has(x) ? null : parent.set(x, x));
+  const union = (a, b) => {
+    const ra = find(a);
+    const rb = find(b);
+    if (ra !== rb) parent.set(rb, ra);
+  };
+  const parsed = records.map((r) =>
+    r.references.map((raw) => {
+      const p = parseReference(raw);
+      const keys = referenceKeys(p, raw);
+      keys.forEach(add);
+      for (let i = 1; i &lt; keys.length; i++) union(keys[0], keys[i]);
+      return { p, keys, raw };
+    }),
+  );
+  const info = new Map();
+  const perDoc = parsed.map((list) => {
+    const ids = new Set();
+    for (const { p, keys, raw } of list) {
+      const id = find(keys[0]);
+      ids.add(id);
+      const cur = info.get(id);
+      // Prefer a label that has a short source (WoS style) and a DOI
+      if (!cur) info.set(id, { label: p.label, doi: p.doi, year: p.year, surname: p.surname, examples: [raw] });
+      else {
+        if (!cur.doi &amp;&amp; p.doi) cur.doi = p.doi;
+        if (p.source &amp;&amp; p.source.length &lt; 30 &amp;&amp; (!cur.label.includes(',') || cur.label.length > p.label.length)) cur.label = p.label;
+        if (cur.examples.length &lt; 3 &amp;&amp; !cur.examples.includes(raw)) cur.examples.push(raw);
+      }
+    }
+    return [...ids];
+  });
+  return { perDoc, info };
+}
+
+/** Co-citation network: two references are linked when the same document cites both. */
+export function coCitation(records, { minCitations = 3, topN = 60, normalization = 'association', resolution = 1, seed = 1, algorithm = 'leiden' } = {}) {
+  const { perDoc, info } = canonicalReferences(records);
+  const g = buildNetwork(perDoc, { minOcc: minCitations, topN, normalization });
+  // make labels readable and unique
+  const seen = new Map();
+  const display = g.labels.map((id) => {
+    let l = info.get(id)?.label || id;
+    const n = (seen.get(l) || 0) + 1;
+    seen.set(l, n);
+    if (n > 1) l = `${l} [${n}]`;
+    return l;
+  });
+  const byDoi = new Map(records.filter((r) => r.doi).map((r) => [r.doi, r]));
+  const cl = g.labels.length ? clusterNetwork(g, { algorithm, resolution, seed }) : { membership: [], quality: 0, adj: g.adj };
+  const { membership, quality } = cl;
+  const cent = allCentralities(g.raw);
+  const pos = g.labels.length ? forceLayout(cl.adj, { membership, seed }) : [];
+  const nodes = g.labels.map((id, i) => {
+    const inf = info.get(id) || {};
+    const local = inf.doi ? byDoi.get(inf.doi) : null;
+    return {
+      id: i,
+      key: id,
+      label: display[i],
+      doi: inf.doi || '',
+      year: inf.year,
+      inDataset: !!local,
+      title: local ? local.title : '',
+      occurrences: g.size[i],
+      citations: g.size[i],
+      cluster: membership[i],
+      x: pos[i]?.[0] ?? 0,
+      y: pos[i]?.[1] ?? 0,
+      degree: cent.degree[i],
+      betweenness: cent.betweenness[i],
+      pagerank: cent.pagerank[i],
+    };
+  });
+  const gl = { ...g, labels: display };
+  const comp = components(g.raw);
+  return {
+    nodes,
+    graph: gl,
+    membership,
+    modularity: quality,
+    clusters: clusterSummary(gl, membership),
+    components: new Set(comp).size,
+    edges: g.raw.reduce((t, m) => t + m.size, 0) / 2,
+    distinctReferences: info.size,
+    citingDocuments: perDoc.filter((x) => x.length).length,
+  };
+}
+
+/** Short label for a record: first author surname and year. */
+export function shortLabel(r) {
+  const sur = (r.authors[0] || 'ANON').split(' ')[0];
+  return `${sur} ${r.year ?? ''}`.trim();
+}
+
+/**
+ * Historiograph (Garfield, 2004): the most locally cited documents and the citation links among them.
+ * Needs records with localRefs and lc (from computeLocalCitations).
+ */
+export function historiograph(records, { topN = 30 } = {}) {
+  const ranked = records.filter((r) => (r.lc || 0) > 0).sort((a, b) => b.lc - a.lc || b.tc - a.tc).slice(0, topN);
+  const keep = new Map(ranked.map((r, i) => [r.uid, i]));
+  const edges = [];
+  ranked.forEach((r, i) => {
+    for (const u of r.localRefs || []) if (keep.has(u)) edges.push({ from: i, to: keep.get(u) });
+  });
+  // cluster the undirected version to colour the groups
+  const adj = ranked.map(() => new Map());
+  for (const e of edges) {
+    adj[e.from].set(e.to, 1);
+    adj[e.to].set(e.from, 1);
+  }
+  const { membership } = ranked.length ? leiden(adj, { seed: 1 }) : { membership: [] };
+  const labels = new Map();
+  const nodes = ranked.map((r, i) => {
+    let l = shortLabel(r);
+    const n = (labels.get(l) || 0) + 1;
+    labels.set(l, n);
+    if (n > 1) l += String.fromCharCode(96 + n);
+    return { id: i, uid: r.uid, label: l, title: r.title, year: r.year, lc: r.lc, tc: r.tc, doi: r.doi, cluster: membership[i] ?? 0, citesIn: edges.filter((e) => e.to === i).length, citesOut: edges.filter((e) => e.from === i).length };
+  });
+  return { nodes, edges, totalWithLocalCitations: records.filter((r) => (r.lc || 0) > 0).length };
+}
+
+export const COUPLING_UNITS = [['documents', 'Documents'], ['authors', 'Authors'], ['sources', 'Sources']];
+
+/**
+ * Bibliographic coupling (Kessler, 1963): two citing units are linked when they cite the same works.
+ * The link counts the shared cited works (for authors and sources, the product of how often each cites them).
+ * unit: documents | authors | sources. The most cited units with references are kept (topN).
+ * normalization: salton (cosine on the number of references), association, none.
+ */
+export function bibliographicCoupling(records, { unit = 'documents', topN = 60, minShared = 1, normalization = 'salton', resolution = 1, seed = 1, algorithm = 'leiden' } = {}) {
+  const { perDoc } = canonicalReferences(records);
+  const units = new Map();
+  records.forEach((r, d) => {
+    const refs = [...new Set(perDoc[d] || [])];
+    if (!refs.length) return;
+    const keys = unit === 'documents' ? [r.uid] : unit === 'authors' ? [...new Set(r.authors || [])] : [r.source || ''];
+    for (const k of keys) {
+      if (!k) continue;
+      let u = units.get(k);
+      if (!u) {
+        u = { key: k, label: unit === 'documents' ? shortLabel(r) : k, refs: new Map(), docs: [], tc: 0, record: unit === 'documents' ? r : null };
+        units.set(k, u);
+      }
+      u.docs.push(d);
+      u.tc += r.tc || 0;
+      for (const x of refs) u.refs.set(x, (u.refs.get(x) || 0) + 1);
+    }
+  });
+  const pool = [...units.values()].sort((a, b) => b.tc - a.tc || b.refs.size - a.refs.size || (a.key &lt; b.key ? -1 : 1)).slice(0, topN);
+  const couple = (list) => {
+    const inv = new Map();
+    list.forEach((u, i) => {
+      for (const [ref, c] of u.refs) {
+        if (!inv.has(ref)) inv.set(ref, []);
+        inv.get(ref).push([i, c]);
+      }
+    });
+    const raw = list.map(() => new Map());
+    for (const arr of inv.values())
+      for (let a = 0; a &lt; arr.length; a++)
+        for (let b = a + 1; b &lt; arr.length; b++) {
+          const [i, ci] = arr[a];
+          const [j, cj] = arr[b];
+          const w = ci * cj;
+          raw[i].set(j, (raw[i].get(j) || 0) + w);
+          raw[j].set(i, (raw[j].get(i) || 0) + w);
+        }
+    for (const m of raw) for (const [j, w] of m) if (w &lt; minShared) m.delete(j);
+    return raw;
+  };
+  let raw = couple(pool);
+  const list = pool.filter((_, i) => raw[i].size > 0);
+  const isolated = pool.length - list.length;
+  raw = couple(list);
+  const refCount = list.map((u) => [...u.refs.values()].reduce((t, c) => t + c, 0));
+  const adj = normalize(raw, refCount, normalization === 'salton' ? 'cosine' : normalization === 'association' ? 'association' : 'none');
+  const seen = new Map();
+  const labels = list.map((u) => {
+    let l = u.label;
+    const n = (seen.get(l) || 0) + 1;
+    seen.set(l, n);
+    return n > 1 ? `${l} [${n}]` : l;
+  });
+  const { membership, quality } = list.length ? clusterNetwork({ raw, adj }, { algorithm, resolution, seed }) : { membership: [], quality: 0 };
+  const cent = allCentralities(raw);
+  const pos = list.length ? forceLayout(adj, { membership, seed }) : [];
+  const nodes = list.map((u, i) => ({
+    id: i,
+    key: u.key,
+    label: labels[i],
+    title: u.record ? u.record.title : '',
+    year: u.record ? u.record.year : null,
+    doi: u.record ? u.record.doi : '',
+    documents: u.docs.length,
+    references: u.refs.size,
+    tc: u.tc,
+    occurrences: u.tc + 1,
+    coupling: [...raw[i].values()].reduce((t, w) => t + w, 0),
+    partners: raw[i].size,
+    cluster: membership[i],
+    x: pos[i]?.[0] ?? 0,
+    y: pos[i]?.[1] ?? 0,
+    degree: cent.degree[i],
+    betweenness: cent.betweenness[i],
+    pagerank: cent.pagerank[i],
+  }));
+  const g = { labels, size: list.map((u) => u.tc + 1), raw, adj };
+  const kwOf = (d) => new Set([...(records[d].authorKeywords || []), ...(records[d].indexKeywords || [])].map((x) => String(x).toLowerCase()));
+  const allDocs = new Set(list.flatMap((u) => u.docs));
+  const overall = new Map();
+  for (const d of allDocs) for (const k of kwOf(d)) overall.set(k, (overall.get(k) || 0) + 1);
+  const clusters = clusterSummary(g, membership).map((c) => {
+    // Name each cluster by the keywords its documents use more often than the rest of the map.
+    const docs = new Set();
+    nodes.forEach((n, i) => n.cluster === c.cluster &amp;&amp; list[i].docs.forEach((d) => docs.add(d)));
+    const kw = new Map();
+    for (const d of docs) for (const k of kwOf(d)) kw.set(k, (kw.get(k) || 0) + 1);
+    const score = (k, n) => n / docs.size - overall.get(k) / allDocs.size;
+    const top = [...kw].filter(([, n]) => n >= Math.min(2, docs.size)).sort((a, b) => score(b[0], b[1]) - score(a[0], a[1]) || b[1] - a[1] || (a[0] &lt; b[0] ? -1 : 1)).slice(0, 5).map(([k]) => k);
+    return { ...c, keywords: top, label: top.slice(0, 3).join(' · ') || c.label, documents: docs.size };
+  });
+  return {
+    unit,
+    nodes,
+    graph: g,
+    membership,
+    modularity: quality,
+    clusters,
+    isolated,
+    edges: raw.reduce((t, m) => t + m.size, 0) / 2,
+    unitsWithReferences: units.size,
+  };
+}
+</code></pre>
+        </article>
+    </section>
+
+
+
+
+</div>
+
+<nav>
+    <h2><a href="index.html">Home</a></h2><h3>Modules</h3><ul><li><a href="module-bibliovalor.html">bibliovalor</a></li></ul><h3>Global</h3><ul><li><a href="global.html#DEFAULT_STARTS">DEFAULT_STARTS</a></li><li><a href="global.html#FIELD_GUIDE">FIELD_GUIDE</a></li><li><a href="global.html#GUIDE_PAGES">GUIDE_PAGES</a></li><li><a href="global.html#HELP_FOR_ROUTE">HELP_FOR_ROUTE</a></li><li><a href="global.html#POLICY_COLUMNS">POLICY_COLUMNS</a></li><li><a href="global.html#actorNetwork">actorNetwork</a></li><li><a href="global.html#addRankGap">addRankGap</a></li><li><a href="global.html#adjustedRand">adjustedRand</a></li><li><a href="global.html#affiliationLinks">affiliationLinks</a></li><li><a href="global.html#aiRequest">aiRequest</a></li><li><a href="global.html#aiText">aiText</a></li><li><a href="global.html#allCentralities">allCentralities</a></li><li><a href="global.html#analyseNetwork">analyseNetwork</a></li><li><a href="global.html#annualProduction">annualProduction</a></li><li><a href="global.html#applyCleaning">applyCleaning</a></li><li><a href="global.html#applyFilters">applyFilters</a></li><li><a href="global.html#articleNetwork">articleNetwork</a></li><li><a href="global.html#auditTrail">auditTrail</a></li><li><a href="global.html#authorTable">authorTable</a></li><li><a href="global.html#betweenness">betweenness</a></li><li><a href="global.html#bibliographicCoupling">bibliographicCoupling</a></li><li><a href="global.html#bounds">bounds</a></li><li><a href="global.html#bradford">bradford</a></li><li><a href="global.html#bridgeActors">bridgeActors</a></li><li><a href="global.html#brokerageRoles">brokerageRoles</a></li><li><a href="global.html#buildFilter">buildFilter</a></li><li><a href="global.html#buildMethods">buildMethods</a></li><li><a href="global.html#buildNetwork">buildNetwork</a></li><li><a href="global.html#callAI">callAI</a></li><li><a href="global.html#canonicalReferences">canonicalReferences</a></li><li><a href="global.html#clusterLayout">clusterLayout</a></li><li><a href="global.html#clusterNetwork">clusterNetwork</a></li><li><a href="global.html#clusterSummary">clusterSummary</a></li><li><a href="global.html#clusteringStability">clusteringStability</a></li><li><a href="global.html#clustersConnected">clustersConnected</a></li><li><a href="global.html#coCitation">coCitation</a></li><li><a href="global.html#codeByCode">codeByCode</a></li><li><a href="global.html#coderAgreement">coderAgreement</a></li><li><a href="global.html#combine">combine</a></li><li><a href="global.html#components">components</a></li><li><a href="global.html#computeLocalCitations">computeLocalCitations</a></li><li><a href="global.html#contradictionList">contradictionList</a></li><li><a href="global.html#countBy">countBy</a></li><li><a href="global.html#countWorks">countWorks</a></li><li><a href="global.html#countryCollaboration">countryCollaboration</a></li><li><a href="global.html#countryOf">countryOf</a></li><li><a href="global.html#countryTable">countryTable</a></li><li><a href="global.html#crc32">crc32</a></li><li><a href="global.html#crossClusterTies">crossClusterTies</a></li><li><a href="global.html#degree">degree</a></li><li><a href="global.html#describeSearch">describeSearch</a></li><li><a href="global.html#descriptives">descriptives</a></li><li><a href="global.html#detectDelimiter">detectDelimiter</a></li><li><a href="global.html#detectFormat">detectFormat</a></li><li><a href="global.html#diceSimilarity">diceSimilarity</a></li><li><a href="global.html#documentTable">documentTable</a></li><li><a href="global.html#docxSections">docxSections</a></li><li><a href="global.html#docxTable">docxTable</a></li><li><a href="global.html#edgeList">edgeList</a></li><li><a href="global.html#eigenvector">eigenvector</a></li><li><a href="global.html#encodeTiff">encodeTiff</a></li><li><a href="global.html#factorialAnalysis">factorialAnalysis</a></li><li><a href="global.html#fairTopN">fairTopN</a></li><li><a href="global.html#fetchWorks">fetchWorks</a></li><li><a href="global.html#fieldCompleteness">fieldCompleteness</a></li><li><a href="global.html#fieldCoverage">fieldCoverage</a></li><li><a href="global.html#finalCodes">finalCodes</a></li><li><a href="global.html#flagFrom">flagFrom</a></li><li><a href="global.html#forceLayout">forceLayout</a></li><li><a href="global.html#fromProject">fromProject</a></li><li><a href="global.html#fromTags">fromTags</a></li><li><a href="global.html#gIndex">gIndex</a></li><li><a href="global.html#groupBy">groupBy</a></li><li><a href="global.html#guideChecklist">guideChecklist</a></li><li><a href="global.html#guideRoute">guideRoute</a></li><li><a href="global.html#hIndex">hIndex</a></li><li><a href="global.html#harmonicCloseness">harmonicCloseness</a></li><li><a href="global.html#harmonizeDocType">harmonizeDocType</a></li><li><a href="global.html#historiograph">historiograph</a></li><li><a href="global.html#impactFactors">impactFactors</a></li><li><a href="global.html#institutionOf">institutionOf</a></li><li><a href="global.html#isGuidePage">isGuidePage</a></li><li><a href="global.html#isRetracted">isRetracted</a></li><li><a href="global.html#itemsPerDoc">itemsPerDoc</a></li><li><a href="global.html#k2kChecklist">k2kChecklist</a></li><li><a href="global.html#k2kMethodsText">k2kMethodsText</a></li><li><a href="global.html#kappaWords">kappaWords</a></li><li><a href="global.html#kendallTauB">kendallTauB</a></li><li><a href="global.html#keywordByCode">keywordByCode</a></li><li><a href="global.html#keywordTable">keywordTable</a></li><li><a href="global.html#leiden">leiden</a></li><li><a href="global.html#linearFit">linearFit</a></li><li><a href="global.html#lotka">lotka</a></li><li><a href="global.html#makeRecord">makeRecord</a></li><li><a href="global.html#makeSlices">makeSlices</a></li><li><a href="global.html#mapName">mapName</a></li><li><a href="global.html#matchCoded">matchCoded</a></li><li><a href="global.html#mean">mean</a></li><li><a href="global.html#median">median</a></li><li><a href="global.html#mergeRecords">mergeRecords</a></li><li><a href="global.html#mergedExport">mergedExport</a></li><li><a href="global.html#methodsParagraphs">methodsParagraphs</a></li><li><a href="global.html#methodsPrompt">methodsPrompt</a></li><li><a href="global.html#methodsText">methodsText</a></li><li><a href="global.html#nmi">nmi</a></li><li><a href="global.html#normaliseValues">normaliseValues</a></li><li><a href="global.html#normalize">normalize</a></li><li><a href="global.html#normalizeAuthor">normalizeAuthor</a></li><li><a href="global.html#normalizeDoi">normalizeDoi</a></li><li><a href="global.html#normalizeText">normalizeText</a></li><li><a href="global.html#pageLinks">pageLinks</a></li><li><a href="global.html#pagerank">pagerank</a></li><li><a href="global.html#parseBibtex">parseBibtex</a></li><li><a href="global.html#parseBibtexEntries">parseBibtexEntries</a></li><li><a href="global.html#parseCoded">parseCoded</a></li><li><a href="global.html#parseCsv">parseCsv</a></li><li><a href="global.html#parseCsvRows">parseCsvRows</a></li><li><a href="global.html#parseDimensionsCsv">parseDimensionsCsv</a></li><li><a href="global.html#parseFile">parseFile</a></li><li><a href="global.html#parseInline">parseInline</a></li><li><a href="global.html#parseLensCsv">parseLensCsv</a></li><li><a href="global.html#parseMarkdown">parseMarkdown</a></li><li><a href="global.html#parseOpenAlexCsv">parseOpenAlexCsv</a></li><li><a href="global.html#parseOpenAlexJson">parseOpenAlexJson</a></li><li><a href="global.html#parsePolicyFile">parsePolicyFile</a></li><li><a href="global.html#parsePolicyTable">parsePolicyTable</a></li><li><a href="global.html#parsePubmed">parsePubmed</a></li><li><a href="global.html#parseReference">parseReference</a></li><li><a href="global.html#parseScopusCsv">parseScopusCsv</a></li><li><a href="global.html#parseWosPlain">parseWosPlain</a></li><li><a href="global.html#parseWosTab">parseWosTab</a></li><li><a href="global.html#pearson">pearson</a></li><li><a href="global.html#pendingVariants">pendingVariants</a></li><li><a href="global.html#periods">periods</a></li><li><a href="global.html#pngWithDpi">pngWithDpi</a></li><li><a href="global.html#policyScope">policyScope</a></li><li><a href="global.html#positionVsCitations">positionVsCitations</a></li><li><a href="global.html#prismaCounts">prismaCounts</a></li><li><a href="global.html#prismaSvg">prismaSvg</a></li><li><a href="global.html#qualityOf">qualityOf</a></li><li><a href="global.html#quantile">quantile</a></li><li><a href="global.html#ranks">ranks</a></li><li><a href="global.html#referenceKeys">referenceKeys</a></li><li><a href="global.html#referenceString">referenceString</a></li><li><a href="global.html#reportHtml">reportHtml</a></li><li><a href="global.html#resetUids">resetUids</a></li><li><a href="global.html#resolveLink">resolveLink</a></li><li><a href="global.html#resolvePolicy">resolvePolicy</a></li><li><a href="global.html#resolveReferences">resolveReferences</a></li><li><a href="global.html#risingAuthors">risingAuthors</a></li><li><a href="global.html#rng">rng</a></li><li><a href="global.html#round">round</a></li><li><a href="global.html#scoreActors">scoreActors</a></li><li><a href="global.html#searchTermCheck">searchTermCheck</a></li><li><a href="global.html#sectorOf">sectorOf</a></li><li><a href="global.html#selectionMeasures">selectionMeasures</a></li><li><a href="global.html#shapePoints">shapePoints</a></li><li><a href="global.html#shortLabel">shortLabel</a></li><li><a href="global.html#shuffle">shuffle</a></li><li><a href="global.html#slug">slug</a></li><li><a href="global.html#sourceSensitivity">sourceSensitivity</a></li><li><a href="global.html#sourceTable">sourceTable</a></li><li><a href="global.html#spearman">spearman</a></li><li><a href="global.html#splitList">splitList</a></li><li><a href="global.html#splitScopusAuthors">splitScopusAuthors</a></li><li><a href="global.html#splitScopusReferences">splitScopusReferences</a></li><li><a href="global.html#strength">strength</a></li><li><a href="global.html#stripAccents">stripAccents</a></li><li><a href="global.html#structuralHoles">structuralHoles</a></li><li><a href="global.html#subgraph">subgraph</a></li><li><a href="global.html#suggestAuthorMerges">suggestAuthorMerges</a></li><li><a href="global.html#suggestCuts">suggestCuts</a></li><li><a href="global.html#suggestMerges">suggestMerges</a></li><li><a href="global.html#sum">sum</a></li><li><a href="global.html#symmetricEigen">symmetricEigen</a></li><li><a href="global.html#tableCsv">tableCsv</a></li><li><a href="global.html#thematicEvolution">thematicEvolution</a></li><li><a href="global.html#thesaurusCoverage">thesaurusCoverage</a></li><li><a href="global.html#thinNodes">thinNodes</a></li><li><a href="global.html#thresholdEffect">thresholdEffect</a></li><li><a href="global.html#thresholdSensitivity">thresholdSensitivity</a></li><li><a href="global.html#thresholdWhereCapStops">thresholdWhereCapStops</a></li><li><a href="global.html#tidyKeyword">tidyKeyword</a></li><li><a href="global.html#toCsv">toCsv</a></li><li><a href="global.html#toGexf">toGexf</a></li><li><a href="global.html#toInt">toInt</a></li><li><a href="global.html#toProject">toProject</a></li><li><a href="global.html#toSettings">toSettings</a></li><li><a href="global.html#toVosviewer">toVosviewer</a></li><li><a href="global.html#trigrams">trigrams</a></li><li><a href="global.html#uniq">uniq</a></li><li><a href="global.html#variantKey">variantKey</a></li><li><a href="global.html#vosSimilarity">vosSimilarity</a></li><li><a href="global.html#wardClusters">wardClusters</a></li><li><a href="global.html#weightedImpact">weightedImpact</a></li><li><a href="global.html#weightedImpactBoth">weightedImpactBoth</a></li><li><a href="global.html#worksToText">worksToText</a></li><li><a href="global.html#worksUrl">worksUrl</a></li><li><a href="global.html#xlsxTable">xlsxTable</a></li><li><a href="global.html#yearMismatches">yearMismatches</a></li><li><a href="global.html#zip">zip</a></li></ul>
+</nav>
+
+<br class="clear">
+
+<footer>
+    Documentation generated by <a href="https://github.com/jsdoc/jsdoc">JSDoc 4.0.5</a>
+</footer>
+
+<script> prettyPrint(); </script>
+<script src="scripts/linenumber.js"> </script>
+</body>
+</html>

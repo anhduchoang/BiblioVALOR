@@ -48,10 +48,19 @@ export function diceSimilarity(a, b) {
   return (2 * inter) / (A.size + B.size);
 }
 
+/**
+ * The distinct values of an array, in first-seen order.
+ * @param {*} arr
+ */
 export function uniq(arr) {
   return [...new Set(arr)];
 }
 
+/**
+ * Groups an array into a Map from key to the items with that key.
+ * @param {*} arr
+ * @param {*} keyFn
+ */
 export function groupBy(arr, keyFn) {
   const m = new Map();
   for (const x of arr) {
@@ -62,22 +71,38 @@ export function groupBy(arr, keyFn) {
   return m;
 }
 
+/**
+ * Counts how often each value occurs, as a Map from value to count.
+ * @param {*} arr
+ */
 export function countBy(arr) {
   const m = new Map();
   for (const x of arr) m.set(x, (m.get(x) || 0) + 1);
   return m;
 }
 
+/**
+ * Sum of the finite numbers in an array.
+ * @param {*} arr
+ */
 export function sum(arr) {
   let s = 0;
   for (const x of arr) s += x;
   return s;
 }
 
+/**
+ * Arithmetic mean of an array (NaN for an empty array).
+ * @param {*} arr
+ */
 export function mean(arr) {
   return arr.length ? sum(arr) / arr.length : NaN;
 }
 
+/**
+ * Median of an array (NaN for an empty array).
+ * @param {*} arr
+ */
 export function median(arr) {
   if (!arr.length) return NaN;
   const a = [...arr].sort((x, y) => x - y);
@@ -85,6 +110,11 @@ export function median(arr) {
   return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2;
 }
 
+/**
+ * Quantile q (between 0 and 1) of an array, with linear interpolation between order statistics.
+ * @param {*} arr
+ * @param {*} q
+ */
 export function quantile(arr, q) {
   if (!arr.length) return NaN;
   const a = [...arr].sort((x, y) => x - y);
@@ -106,6 +136,11 @@ export function rng(seed = 1) {
   };
 }
 
+/**
+ * A shuffled copy of an array (Fisher-Yates), driven by the given random function so that results can be repeated.
+ * @param {*} arr
+ * @param {*} rand
+ */
 export function shuffle(arr, rand) {
   const a = [...arr];
   for (let i = a.length - 1; i > 0; i--) {
@@ -131,6 +166,10 @@ export function splitList(s, sep = /;/) {
     .filter(Boolean);
 }
 
+/**
+ * Parses an integer from a string that may contain other characters; returns null when there is none.
+ * @param {*} s
+ */
 export function toInt(s) {
   const n = parseInt(String(s ?? '').replace(/[^\d-]/g, ''), 10);
   return Number.isFinite(n) ? n : null;

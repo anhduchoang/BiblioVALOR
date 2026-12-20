@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>JSDoc: Source: merge.js</title>
+
+    <script src="scripts/prettify/prettify.js"> </script>
+    <script src="scripts/prettify/lang-css.js"> </script>
+    <!--[if lt IE 9]>
+      <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+    <link type="text/css" rel="stylesheet" href="styles/prettify-tomorrow.css">
+    <link type="text/css" rel="stylesheet" href="styles/jsdoc-default.css">
+</head>
+
+<body>
+
+<div id="main">
+
+    <h1 class="page-title">Source: merge.js</h1>
+
+    
+
+
+
+    
+    <section>
+        <article>
+            <pre class="prettyprint source linenums"><code>// Merge records from several files and databases, removing duplicates.
+// Step 1: same DOI. Step 2: same or very similar title, same first author, year within one.
+// Uncertain pairs go to a review list; they are merged only when the user accepts them.
+import { normalizeText, diceSimilarity, trigrams, uniq } from './util.js';
+import { spearman } from './stats.js';
+
+export const DEFAULT_PRIORITY = ['WoS', 'Scopus', 'OpenAlex', 'Dimensions', 'Lens', 'PubMed', 'BibTeX'];
+
+class UnionFind {
+  constructor(n) {
+    this.p = Array.from({ length: n }, (_, i) => i);
+  }
+  find(x) {
+    while (this.p[x] !== x) x = this.p[x] = this.p[this.p[x]];
+    return x;
+  }
+  union(a, b) {
+    a = this.find(a);
+    b = this.find(b);
+    if (a !== b) this.p[Math.max(a, b)] = Math.min(a, b);
+  }
+}
+
+function firstSurname(r) {
+  return (r.authors[0] || '').split(' ')[0];
+}
+
+/**
+ * @param {Array} records all parsed records
+ * @param {Object} opts { priority: string[], acceptedPairs: Set&lt;string>, rejectedPairs: Set&lt;string>, autoThreshold, reviewThreshold }
+ */
+export function mergeRecords(records, opts = {}) {
+  const priority = opts.priority || DEFAULT_PRIORITY;
+  const accepted = opts.acceptedPairs || new Set();
+  const rejected = opts.rejectedPairs || new Set();
+  const autoT = opts.autoThreshold ?? 0.95;
+  const reviewT = opts.reviewThreshold ?? 0.85;
+  const n = records.length;
+  const uf = new UnionFind(n);
+  const how = new Map(); // index -> 'doi' | 'title'
+
+  // Step 1: DOI
+  const byDoi = new Map();
+  records.forEach((r, i) => {
+    if (!r.doi) return;
+    if (byDoi.has(r.doi)) {
+      uf.union(byDoi.get(r.doi), i);
+      how.set(i, 'doi');
+    } else byDoi.set(r.doi, i);
+  });
+
+  // DOIs held by each group so far (keyed by union-find root)
+  const groupDois = new Map();
+  records.forEach((r, i) => {
+    if (!r.doi) return;
+    const root = uf.find(i);
+    if (!groupDois.has(root)) groupDois.set(root, new Set());
+    groupDois.get(root).add(r.doi);
+  });
+  const doisDiffer = (x, y) => !!(x &amp;&amp; y &amp;&amp; x.size &amp;&amp; y.size &amp;&amp; ![...x].some((d) => y.has(d)));
+
+  // Step 2: titles, within year blocks
+  const norm = records.map((r) => normalizeText(r.title));
+  const tri = records.map((r) => trigrams(r.title));
+  const byYear = new Map();
+  records.forEach((r, i) => {
+    const y = r.year ?? 0;
+    if (!byYear.has(y)) byYear.set(y, []);
+    byYear.get(y).push(i);
+  });
+  const reviewPairs = [];
+  const seen = new Set();
+  for (let i = 0; i &lt; n; i++) {
+    if (!norm[i]) continue;
+    const y = records[i].year ?? 0;
+    for (const yy of [y - 1, y, y + 1]) {
+      for (const j of byYear.get(yy) || []) {
+        if (j &lt;= i || !norm[j]) continue;
+        const a = records[i];
+        const b = records[j];
+        if (a.doi &amp;&amp; b.doi &amp;&amp; a.doi !== b.doi) continue; // different DOIs are different papers
+        if (uf.find(i) === uf.find(j)) continue;
+        // A record without a DOI must not join two groups that hold different DOIs on its own:
+        // such a pair (often one paper with two DOIs) goes to the review list instead.
+        const conflict = doisDiffer(groupDois.get(uf.find(i)), groupDois.get(uf.find(j)));
+        const key = `${a.uid}|${b.uid}`;
+        if (seen.has(key)) continue;
+        seen.add(key);
+        const lenRatio = Math.min(norm[i].length, norm[j].length) / Math.max(norm[i].length, norm[j].length);
+        if (lenRatio &lt; 0.6) continue;
+        const sim = norm[i] === norm[j] ? 1 : diceSimilarity(tri[i], tri[j]);
+        if (sim &lt; reviewT) continue;
+        const sameAuthor = firstSurname(a) &amp;&amp; firstSurname(a) === firstSurname(b);
+        const sameYear = a.year === b.year;
+        const auto = !conflict &amp;&amp; ((sim >= autoT &amp;&amp; sameAuthor &amp;&amp; sameYear) || (sim === 1 &amp;&amp; sameAuthor));
+        const pairKey = [a.uid, b.uid].sort().join('|');
+        if ((auto &amp;&amp; !rejected.has(pairKey)) || accepted.has(pairKey)) {
+          const ri = uf.find(i);
+          const rj = uf.find(j);
+          uf.union(i, j);
+          groupDois.set(uf.find(i), new Set([...(groupDois.get(ri) || []), ...(groupDois.get(rj) || [])]));
+          how.set(j, 'title');
+          if (!auto) reviewPairs.push({ key: pairKey, a, b, similarity: sim, sameAuthor, sameYear, decision: 'merged' });
+        } else {
+          reviewPairs.push({ key: pairKey, a, b, similarity: sim, sameAuthor, sameYear, doiConflict: conflict, decision: rejected.has(pairKey) ? 'kept apart' : 'not reviewed' });
+        }
+      }
+    }
+  }
+
+  // Build clusters
+  const clusters = new Map();
+  for (let i = 0; i &lt; n; i++) {
+    const root = uf.find(i);
+    if (!clusters.has(root)) clusters.set(root, []);
+    clusters.get(root).push(i);
+  }
+  const rank = (db) => {
+    const k = priority.indexOf(db);
+    return k &lt; 0 ? priority.length : k;
+  };
+  const merged = [];
+  let withinSource = 0;
+  let crossDoi = 0;
+  let crossTitle = 0;
+  const overlap = new Map(); // "WoS+Scopus" -> count
+  for (const idxs of clusters.values()) {
+    const recs = idxs.map((i) => records[i]).sort((x, y) => rank(x.db) - rank(y.db));
+    const dbs = uniq(recs.map((r) => r.db));
+    withinSource += recs.length - dbs.length;
+    if (dbs.length > 1) {
+      if (idxs.some((i) => how.get(i) === 'title')) crossTitle++;
+      else crossDoi++;
+    }
+    const comboKey = [...dbs].sort((x, y) => rank(x) - rank(y)).join(' + ');
+    overlap.set(comboKey, (overlap.get(comboKey) || 0) + 1);
+    merged.push(combine(recs));
+  }
+
+  // Citation counts compared where two databases hold the same paper
+  const tcPairs = {};
+  for (const r of merged) {
+    const dbs = Object.keys(r.tcBySource);
+    for (let x = 0; x &lt; dbs.length; x++)
+      for (let y = x + 1; y &lt; dbs.length; y++) {
+        const [d1, d2] = [dbs[x], dbs[y]].sort((p, q) => rank(p) - rank(q));
+        const k = `${d1} vs ${d2}`;
+        (tcPairs[k] ||= []).push([r.tcBySource[d1], r.tcBySource[d2]]);
+      }
+  }
+  const tcComparison = Object.entries(tcPairs).map(([k, pairs]) => {
+    const [d1, d2] = k.split(' vs ');
+    const a = pairs.map((p) => p[0]);
+    const b = pairs.map((p) => p[1]);
+    const diffs = pairs.map((p) => p[1] - p[0]);
+    return {
+      comparison: k,
+      papers: pairs.length,
+      meanFirst: a.reduce((s, x) => s + x, 0) / a.length,
+      meanSecond: b.reduce((s, x) => s + x, 0) / b.length,
+      meanDifference: diffs.reduce((s, x) => s + x, 0) / diffs.length,
+      spearman: pairs.length > 2 ? spearman(a, b) : NaN,
+      firstDb: d1,
+      secondDb: d2,
+    };
+  });
+
+  const perDb = {};
+  for (const r of records) perDb[r.db] = (perDb[r.db] || 0) + 1;
+  return {
+    records: merged,
+    reviewPairs,
+    report: {
+      input: records.length,
+      output: merged.length,
+      removed: records.length - merged.length,
+      perDatabase: perDb,
+      duplicatesWithinSource: withinSource,
+      matchedAcrossByDoi: crossDoi,
+      matchedAcrossByTitle: crossTitle,
+      overlap: [...overlap].map(([combo, count]) => ({ combo, count })).sort((x, y) => y.count - x.count),
+      pendingReview: reviewPairs.filter((p) => p.decision === 'not reviewed').length,
+      tcComparison,
+      priority,
+    },
+  };
+}
+
+const SCALAR = ['title', 'year', 'earlyAccessYear', 'source', 'doi', 'abstract', 'docType', 'language', 'volume', 'issue', 'pages'];
+
+/** Combine duplicate records; recs are sorted by database priority. Field provenance is kept. */
+export function combine(recs) {
+  const base = recs[0];
+  if (recs.length === 1) {
+    const r = { ...base, provenance: {} };
+    for (const f of SCALAR) if (r[f]) r.provenance[f] = base.db;
+    return r;
+  }
+  const out = { ...base, provenance: {}, sources: uniq(recs.flatMap((r) => r.sources)), tcBySource: {}, mergedFrom: recs.map((r) => r.uid) };
+  for (const f of SCALAR) {
+    const src = recs.find((r) => r[f] !== '' &amp;&amp; r[f] != null);
+    out[f] = src ? src[f] : base[f];
+    if (src) out.provenance[f] = src.db;
+  }
+  const longest = (field) => recs.reduce((best, r) => ((r[field] || []).length > (best[field] || []).length ? r : best), recs[0]);
+  for (const f of ['authors', 'authorsFull', 'references', 'affiliations']) {
+    const src = f === 'authors' || f === 'authorsFull' ? recs.find((r) => r[f].length) || base : longest(f);
+    out[f] = src[f];
+    out.provenance[f] = src.db;
+  }
+  out.countries = uniq(recs.find((r) => r.countries.length)?.countries || []);
+  out.institutions = uniq(recs.find((r) => r.institutions.length)?.institutions || []);
+  for (const f of ['authorKeywords', 'indexKeywords']) {
+    const seen = new Map();
+    for (const r of recs) for (const k of r[f]) if (!seen.has(k.toLowerCase())) seen.set(k.toLowerCase(), k);
+    out[f] = [...seen.values()];
+  }
+  out.orcids = uniq(recs.flatMap((r) => r.orcids));
+  out.authorAffiliations = longest('authorAffiliations').authorAffiliations || [];
+  for (const r of recs) for (const [db, tc] of Object.entries(r.tcBySource)) out.tcBySource[db] = Math.max(out.tcBySource[db] ?? 0, tc);
+  out.tc = base.tc;
+  out.provenance.tc = base.db;
+  out.extIds = uniq(recs.map((r) => r.extId).filter(Boolean));
+  return out;
+}
+</code></pre>
+        </article>
+    </section>
+
+
+
+
+</div>
+
+<nav>
+    <h2><a href="index.html">Home</a></h2><h3>Modules</h3><ul><li><a href="module-bibliovalor.html">bibliovalor</a></li></ul><h3>Global</h3><ul><li><a href="global.html#DEFAULT_STARTS">DEFAULT_STARTS</a></li><li><a href="global.html#FIELD_GUIDE">FIELD_GUIDE</a></li><li><a href="global.html#GUIDE_PAGES">GUIDE_PAGES</a></li><li><a href="global.html#HELP_FOR_ROUTE">HELP_FOR_ROUTE</a></li><li><a href="global.html#POLICY_COLUMNS">POLICY_COLUMNS</a></li><li><a href="global.html#actorNetwork">actorNetwork</a></li><li><a href="global.html#addRankGap">addRankGap</a></li><li><a href="global.html#adjustedRand">adjustedRand</a></li><li><a href="global.html#affiliationLinks">affiliationLinks</a></li><li><a href="global.html#aiRequest">aiRequest</a></li><li><a href="global.html#aiText">aiText</a></li><li><a href="global.html#allCentralities">allCentralities</a></li><li><a href="global.html#analyseNetwork">analyseNetwork</a></li><li><a href="global.html#annualProduction">annualProduction</a></li><li><a href="global.html#applyCleaning">applyCleaning</a></li><li><a href="global.html#applyFilters">applyFilters</a></li><li><a href="global.html#articleNetwork">articleNetwork</a></li><li><a href="global.html#auditTrail">auditTrail</a></li><li><a href="global.html#authorTable">authorTable</a></li><li><a href="global.html#betweenness">betweenness</a></li><li><a href="global.html#bibliographicCoupling">bibliographicCoupling</a></li><li><a href="global.html#bounds">bounds</a></li><li><a href="global.html#bradford">bradford</a></li><li><a href="global.html#bridgeActors">bridgeActors</a></li><li><a href="global.html#brokerageRoles">brokerageRoles</a></li><li><a href="global.html#buildFilter">buildFilter</a></li><li><a href="global.html#buildMethods">buildMethods</a></li><li><a href="global.html#buildNetwork">buildNetwork</a></li><li><a href="global.html#callAI">callAI</a></li><li><a href="global.html#canonicalReferences">canonicalReferences</a></li><li><a href="global.html#clusterLayout">clusterLayout</a></li><li><a href="global.html#clusterNetwork">clusterNetwork</a></li><li><a href="global.html#clusterSummary">clusterSummary</a></li><li><a href="global.html#clusteringStability">clusteringStability</a></li><li><a href="global.html#clustersConnected">clustersConnected</a></li><li><a href="global.html#coCitation">coCitation</a></li><li><a href="global.html#codeByCode">codeByCode</a></li><li><a href="global.html#coderAgreement">coderAgreement</a></li><li><a href="global.html#combine">combine</a></li><li><a href="global.html#components">components</a></li><li><a href="global.html#computeLocalCitations">computeLocalCitations</a></li><li><a href="global.html#contradictionList">contradictionList</a></li><li><a href="global.html#countBy">countBy</a></li><li><a href="global.html#countWorks">countWorks</a></li><li><a href="global.html#countryCollaboration">countryCollaboration</a></li><li><a href="global.html#countryOf">countryOf</a></li><li><a href="global.html#countryTable">countryTable</a></li><li><a href="global.html#crc32">crc32</a></li><li><a href="global.html#crossClusterTies">crossClusterTies</a></li><li><a href="global.html#degree">degree</a></li><li><a href="global.html#describeSearch">describeSearch</a></li><li><a href="global.html#descriptives">descriptives</a></li><li><a href="global.html#detectDelimiter">detectDelimiter</a></li><li><a href="global.html#detectFormat">detectFormat</a></li><li><a href="global.html#diceSimilarity">diceSimilarity</a></li><li><a href="global.html#documentTable">documentTable</a></li><li><a href="global.html#docxSections">docxSections</a></li><li><a href="global.html#docxTable">docxTable</a></li><li><a href="global.html#edgeList">edgeList</a></li><li><a href="global.html#eigenvector">eigenvector</a></li><li><a href="global.html#encodeTiff">encodeTiff</a></li><li><a href="global.html#factorialAnalysis">factorialAnalysis</a></li><li><a href="global.html#fairTopN">fairTopN</a></li><li><a href="global.html#fetchWorks">fetchWorks</a></li><li><a href="global.html#fieldCompleteness">fieldCompleteness</a></li><li><a href="global.html#fieldCoverage">fieldCoverage</a></li><li><a href="global.html#finalCodes">finalCodes</a></li><li><a href="global.html#flagFrom">flagFrom</a></li><li><a href="global.html#forceLayout">forceLayout</a></li><li><a href="global.html#fromProject">fromProject</a></li><li><a href="global.html#fromTags">fromTags</a></li><li><a href="global.html#gIndex">gIndex</a></li><li><a href="global.html#groupBy">groupBy</a></li><li><a href="global.html#guideChecklist">guideChecklist</a></li><li><a href="global.html#guideRoute">guideRoute</a></li><li><a href="global.html#hIndex">hIndex</a></li><li><a href="global.html#harmonicCloseness">harmonicCloseness</a></li><li><a href="global.html#harmonizeDocType">harmonizeDocType</a></li><li><a href="global.html#historiograph">historiograph</a></li><li><a href="global.html#impactFactors">impactFactors</a></li><li><a href="global.html#institutionOf">institutionOf</a></li><li><a href="global.html#isGuidePage">isGuidePage</a></li><li><a href="global.html#isRetracted">isRetracted</a></li><li><a href="global.html#itemsPerDoc">itemsPerDoc</a></li><li><a href="global.html#k2kChecklist">k2kChecklist</a></li><li><a href="global.html#k2kMethodsText">k2kMethodsText</a></li><li><a href="global.html#kappaWords">kappaWords</a></li><li><a href="global.html#kendallTauB">kendallTauB</a></li><li><a href="global.html#keywordByCode">keywordByCode</a></li><li><a href="global.html#keywordTable">keywordTable</a></li><li><a href="global.html#leiden">leiden</a></li><li><a href="global.html#linearFit">linearFit</a></li><li><a href="global.html#lotka">lotka</a></li><li><a href="global.html#makeRecord">makeRecord</a></li><li><a href="global.html#makeSlices">makeSlices</a></li><li><a href="global.html#mapName">mapName</a></li><li><a href="global.html#matchCoded">matchCoded</a></li><li><a href="global.html#mean">mean</a></li><li><a href="global.html#median">median</a></li><li><a href="global.html#mergeRecords">mergeRecords</a></li><li><a href="global.html#mergedExport">mergedExport</a></li><li><a href="global.html#methodsParagraphs">methodsParagraphs</a></li><li><a href="global.html#methodsPrompt">methodsPrompt</a></li><li><a href="global.html#methodsText">methodsText</a></li><li><a href="global.html#nmi">nmi</a></li><li><a href="global.html#normaliseValues">normaliseValues</a></li><li><a href="global.html#normalize">normalize</a></li><li><a href="global.html#normalizeAuthor">normalizeAuthor</a></li><li><a href="global.html#normalizeDoi">normalizeDoi</a></li><li><a href="global.html#normalizeText">normalizeText</a></li><li><a href="global.html#pageLinks">pageLinks</a></li><li><a href="global.html#pagerank">pagerank</a></li><li><a href="global.html#parseBibtex">parseBibtex</a></li><li><a href="global.html#parseBibtexEntries">parseBibtexEntries</a></li><li><a href="global.html#parseCoded">parseCoded</a></li><li><a href="global.html#parseCsv">parseCsv</a></li><li><a href="global.html#parseCsvRows">parseCsvRows</a></li><li><a href="global.html#parseDimensionsCsv">parseDimensionsCsv</a></li><li><a href="global.html#parseFile">parseFile</a></li><li><a href="global.html#parseInline">parseInline</a></li><li><a href="global.html#parseLensCsv">parseLensCsv</a></li><li><a href="global.html#parseMarkdown">parseMarkdown</a></li><li><a href="global.html#parseOpenAlexCsv">parseOpenAlexCsv</a></li><li><a href="global.html#parseOpenAlexJson">parseOpenAlexJson</a></li><li><a href="global.html#parsePolicyFile">parsePolicyFile</a></li><li><a href="global.html#parsePolicyTable">parsePolicyTable</a></li><li><a href="global.html#parsePubmed">parsePubmed</a></li><li><a href="global.html#parseReference">parseReference</a></li><li><a href="global.html#parseScopusCsv">parseScopusCsv</a></li><li><a href="global.html#parseWosPlain">parseWosPlain</a></li><li><a href="global.html#parseWosTab">parseWosTab</a></li><li><a href="global.html#pearson">pearson</a></li><li><a href="global.html#pendingVariants">pendingVariants</a></li><li><a href="global.html#periods">periods</a></li><li><a href="global.html#pngWithDpi">pngWithDpi</a></li><li><a href="global.html#policyScope">policyScope</a></li><li><a href="global.html#positionVsCitations">positionVsCitations</a></li><li><a href="global.html#prismaCounts">prismaCounts</a></li><li><a href="global.html#prismaSvg">prismaSvg</a></li><li><a href="global.html#qualityOf">qualityOf</a></li><li><a href="global.html#quantile">quantile</a></li><li><a href="global.html#ranks">ranks</a></li><li><a href="global.html#referenceKeys">referenceKeys</a></li><li><a href="global.html#referenceString">referenceString</a></li><li><a href="global.html#reportHtml">reportHtml</a></li><li><a href="global.html#resetUids">resetUids</a></li><li><a href="global.html#resolveLink">resolveLink</a></li><li><a href="global.html#resolvePolicy">resolvePolicy</a></li><li><a href="global.html#resolveReferences">resolveReferences</a></li><li><a href="global.html#risingAuthors">risingAuthors</a></li><li><a href="global.html#rng">rng</a></li><li><a href="global.html#round">round</a></li><li><a href="global.html#scoreActors">scoreActors</a></li><li><a href="global.html#searchTermCheck">searchTermCheck</a></li><li><a href="global.html#sectorOf">sectorOf</a></li><li><a href="global.html#selectionMeasures">selectionMeasures</a></li><li><a href="global.html#shapePoints">shapePoints</a></li><li><a href="global.html#shortLabel">shortLabel</a></li><li><a href="global.html#shuffle">shuffle</a></li><li><a href="global.html#slug">slug</a></li><li><a href="global.html#sourceSensitivity">sourceSensitivity</a></li><li><a href="global.html#sourceTable">sourceTable</a></li><li><a href="global.html#spearman">spearman</a></li><li><a href="global.html#splitList">splitList</a></li><li><a href="global.html#splitScopusAuthors">splitScopusAuthors</a></li><li><a href="global.html#splitScopusReferences">splitScopusReferences</a></li><li><a href="global.html#strength">strength</a></li><li><a href="global.html#stripAccents">stripAccents</a></li><li><a href="global.html#structuralHoles">structuralHoles</a></li><li><a href="global.html#subgraph">subgraph</a></li><li><a href="global.html#suggestAuthorMerges">suggestAuthorMerges</a></li><li><a href="global.html#suggestCuts">suggestCuts</a></li><li><a href="global.html#suggestMerges">suggestMerges</a></li><li><a href="global.html#sum">sum</a></li><li><a href="global.html#symmetricEigen">symmetricEigen</a></li><li><a href="global.html#tableCsv">tableCsv</a></li><li><a href="global.html#thematicEvolution">thematicEvolution</a></li><li><a href="global.html#thesaurusCoverage">thesaurusCoverage</a></li><li><a href="global.html#thinNodes">thinNodes</a></li><li><a href="global.html#thresholdEffect">thresholdEffect</a></li><li><a href="global.html#thresholdSensitivity">thresholdSensitivity</a></li><li><a href="global.html#thresholdWhereCapStops">thresholdWhereCapStops</a></li><li><a href="global.html#tidyKeyword">tidyKeyword</a></li><li><a href="global.html#toCsv">toCsv</a></li><li><a href="global.html#toGexf">toGexf</a></li><li><a href="global.html#toInt">toInt</a></li><li><a href="global.html#toProject">toProject</a></li><li><a href="global.html#toSettings">toSettings</a></li><li><a href="global.html#toVosviewer">toVosviewer</a></li><li><a href="global.html#trigrams">trigrams</a></li><li><a href="global.html#uniq">uniq</a></li><li><a href="global.html#variantKey">variantKey</a></li><li><a href="global.html#vosSimilarity">vosSimilarity</a></li><li><a href="global.html#wardClusters">wardClusters</a></li><li><a href="global.html#weightedImpact">weightedImpact</a></li><li><a href="global.html#weightedImpactBoth">weightedImpactBoth</a></li><li><a href="global.html#worksToText">worksToText</a></li><li><a href="global.html#worksUrl">worksUrl</a></li><li><a href="global.html#xlsxTable">xlsxTable</a></li><li><a href="global.html#yearMismatches">yearMismatches</a></li><li><a href="global.html#zip">zip</a></li></ul>
+</nav>
+
+<br class="clear">
+
+<footer>
+    Documentation generated by <a href="https://github.com/jsdoc/jsdoc">JSDoc 4.0.5</a>
+</footer>
+
+<script> prettyPrint(); </script>
+<script src="scripts/linenumber.js"> </script>
+</body>
+</html>

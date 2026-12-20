@@ -2,6 +2,11 @@
 import { makeRecord } from '../model.js';
 import { toInt, uniq } from '../util.js';
 
+/**
+ * Reads a PubMed export in MEDLINE format into records of the common data model.
+ * @param {*} text
+ * @param {*} [file='']
+ */
 export function parsePubmed(text, file = '') {
   const lines = String(text).replace(/^\uFEFF/, '').split(/\r?\n/);
   const recs = [];

@@ -16,6 +16,11 @@ export const DEFAULT_NETWORK = {
   starts: 10,
 };
 
+/**
+ * Builds a co-occurrence network from the records, clusters it, lays it out and summarises the clusters, in one call. Settings not given take the values of `DEFAULT_NETWORK`.
+ * @param {*} records
+ * @param {*} [settings={}]
+ */
 export function analyseNetwork(records, settings = {}) {
   const s = { ...DEFAULT_NETWORK, ...settings };
   const docs = itemsPerDoc(records, s.field);

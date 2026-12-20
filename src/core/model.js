@@ -25,7 +25,7 @@ import { normalizeDoi, uniq } from './util.js';
  * @property {string[]} affiliations C1
  * @property {string[]} countries    one per affiliation found
  * @property {string[]} institutions one per affiliation found
- * @property {{author: string, institution: string}[]} authorAffiliations  which author works where, when the export says
+ * @property {Array<{author: string, institution: string}>} authorAffiliations  which author works where, when the export says
  * @property {string[]} orcids
  * @property {string} docType        DT, harmonised later
  * @property {string} language       LA
@@ -37,6 +37,12 @@ import { normalizeDoi, uniq } from './util.js';
 
 let counter = 0;
 
+/**
+ * Builds a record in the common data model from the fields one parser read, the database name and the file name. Author names are normalised and a unique id is assigned.
+ * @param {*} fields
+ * @param {*} db
+ * @param {*} file
+ */
 export function makeRecord(fields, db, file) {
   const authorsFull = (fields.authorsFull || fields.authors || []).map((a) => String(a).trim()).filter(Boolean);
   const authorsRaw = fields.authors && fields.authors.length ? fields.authors : authorsFull;

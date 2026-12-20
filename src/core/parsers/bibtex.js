@@ -65,6 +65,12 @@ export function parseBibtexEntries(text) {
 
 const TYPE_MAP = { article: 'Article', inproceedings: 'Proceedings Paper', conference: 'Proceedings Paper', book: 'Book', incollection: 'Book Chapter', inbook: 'Book Chapter', phdthesis: 'Thesis', misc: 'Other' };
 
+/**
+ * Reads a BibTeX export (Scopus or another source) into records of the common data model.
+ * @param {*} text
+ * @param {*} [file='']
+ * @param {*} [db='BibTeX']
+ */
 export function parseBibtex(text, file = '', db = 'BibTeX') {
   return parseBibtexEntries(text).map(({ type, fields: f }) => {
     const authors = splitList(f.author || '', /\s+and\s+/i);

@@ -49,6 +49,29 @@ python3 -m http.server 8080
 
 Opening `index.html` straight from the disk does not work in most browsers, because modules need a server.
 
+### From R
+
+The `bibliovalor` R package (in `r/`) bundles the app and serves it on your computer:
+
+```r
+library(bibliovalor)
+srv <- run_app()    # opens the app in your browser
+stop_app(srv)
+```
+
+`r/build-r-package.sh` copies the app into the package and builds the source tarball (see `r/README.md`).
+
+### From Node.js
+
+The same code is set up as an npm package with a small command-line server (Node.js 20 or newer):
+
+```bash
+npx bibliovalor --open          # from npm, once it is published
+node bin/bibliovalor.js --open  # from this folder
+```
+
+The analysis functions can also be imported directly, for example `import { parsers, network, validation } from 'bibliovalor'`. Their help pages are in `docs/api/` (built with `npm run docs`).
+
 ## Test it
 
 Needs Node.js 20 or later; there are no dependencies to install.
@@ -93,11 +116,14 @@ src/core/             analysis, no browser code; tested in Node
   report.js export.js
   guide.js            user guide page list and Markdown reader
 src/ui/               screens, charts, network view
+src/core/index.js     entry point of the npm package
+bin/bibliovalor.js    command-line server for the npm package
+r/                    the R package (run_app(), help files, vignettes)
 tests/                node --test
 samples/ scripts/
 assets/               logo and app icons (logo by Anh-Duc Hoang; vb-icon.svg is the vector mark)
 vendor/world-atlas/   map source data and its licence
-docs/                 method notes and the user guide (docs/guide/)
+docs/                 method notes, the user guide (docs/guide/) and the API help pages (docs/api/)
 ```
 
 ## Limits in this preview

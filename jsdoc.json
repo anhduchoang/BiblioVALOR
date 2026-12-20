@@ -1,0 +1,7 @@
+{
+  "source": { "include": ["src/core"], "includePattern": "\\.js$" },
+  "sourceType": "module",
+  "opts": { "destination": "docs/api", "recurse": true, "readme": "docs/api-readme.md" },
+  "templates": { "default": { "includeDate": false } },
+  "plugins": ["plugins/markdown"]
+}

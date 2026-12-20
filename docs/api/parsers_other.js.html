@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>JSDoc: Source: parsers/other.js</title>
+
+    <script src="scripts/prettify/prettify.js"> </script>
+    <script src="scripts/prettify/lang-css.js"> </script>
+    <!--[if lt IE 9]>
+      <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+    <link type="text/css" rel="stylesheet" href="styles/prettify-tomorrow.css">
+    <link type="text/css" rel="stylesheet" href="styles/jsdoc-default.css">
+</head>
+
+<body>
+
+<div id="main">
+
+    <h1 class="page-title">Source: parsers/other.js</h1>
+
+    
+
+
+
+    
+    <section>
+        <article>
+            <pre class="prettyprint source linenums"><code>// Lens.org CSV, Dimensions CSV and OpenAlex CSV/JSON exports.
+// Column names vary between export versions, so each field is looked up from a list of candidates.
+import { makeRecord } from '../model.js';
+import { parseCsv } from '../csv.js';
+import { splitList, toInt } from '../util.js';
+
+function pick(rec, candidates) {
+  const keys = Object.keys(rec);
+  for (const c of candidates) {
+    const k = keys.find((x) => x.toLowerCase() === c.toLowerCase());
+    if (k &amp;&amp; rec[k] !== '') return rec[k];
+  }
+  return '';
+}
+
+/**
+ * Reads a Lens.org CSV export into records of the common data model.
+ * @param {*} text
+ * @param {*} [file='']
+ */
+export function parseLensCsv(text, file = '') {
+  const { records } = parseCsv(text, { delimiter: ',' });
+  return records.map((r) => {
+    const ps = pick(r, ['Start Page']);
+    const pe = pick(r, ['End Page']);
+    const rec = makeRecord(
+      {
+        title: pick(r, ['Title']),
+        authors: splitList(pick(r, ['Author/s', 'Authors'])),
+        year: toInt(pick(r, ['Publication Year'])),
+        source: pick(r, ['Source Title']),
+        doi: pick(r, ['DOI']),
+        abstract: pick(r, ['Abstract']),
+        authorKeywords: splitList(pick(r, ['Keywords'])),
+        indexKeywords: splitList(pick(r, ['MeSH Terms', 'Fields of Study'])),
+        references: splitList(pick(r, ['References'])),
+        tc: toInt(pick(r, ['Citing Works Count', 'Scholarly Citation Count'])) ?? 0,
+        affiliations: splitList(pick(r, ['Affiliations', 'Institutions'])),
+        docType: pick(r, ['Publication Type']),
+        language: pick(r, ['Language']),
+        volume: pick(r, ['Volume']),
+        issue: pick(r, ['Issue Number']),
+        pages: ps ? (pe ? `${ps}-${pe}` : ps) : '',
+      },
+      'Lens',
+      file,
+    );
+    rec.extId = pick(r, ['Lens ID']);
+    return rec;
+  });
+}
+
+/**
+ * Reads a Dimensions CSV export into records of the common data model.
+ * @param {*} text
+ * @param {*} [file='']
+ */
+export function parseDimensionsCsv(text, file = '') {
+  const firstLine = String(text).replace(/^\uFEFF/, '').split(/\r?\n/, 1)[0];
+  const skip = /^"?About the data/i.test(firstLine) ? 1 : 0;
+  const { records } = parseCsv(text, { delimiter: ',', skip });
+  return records.map((r) => {
+    const rec = makeRecord(
+      {
+        title: pick(r, ['Title']),
+        authors: splitList(pick(r, ['Authors'])),
+        year: toInt(pick(r, ['PubYear', 'Publication Year'])),
+        source: pick(r, ['Source title', 'Anthology title']),
+        doi: pick(r, ['DOI']),
+        abstract: pick(r, ['Abstract']),
+        authorKeywords: [],
+        indexKeywords: splitList(pick(r, ['MeSH terms', 'Fields of Research (ANZSRC 2020)', 'Fields of Research'])),
+        references: splitList(pick(r, ['Cited references', 'References'])),
+        tc: toInt(pick(r, ['Times cited'])) ?? 0,
+        affiliations: splitList(pick(r, ['Authors Affiliations', 'Authors (Raw Affiliation)'])),
+        docType: pick(r, ['Publication Type']),
+        language: '',
+        volume: pick(r, ['Volume']),
+        issue: pick(r, ['Issue']),
+        pages: pick(r, ['Pagination']),
+      },
+      'Dimensions',
+      file,
+    );
+    rec.extId = pick(r, ['Publication ID']);
+    return rec;
+  });
+}
+
+function shortOpenAlexId(s) {
+  const m = String(s || '').match(/W\d+/);
+  return m ? m[0] : '';
+}
+
+/**
+ * Reads an OpenAlex CSV export into records of the common data model.
+ * @param {*} text
+ * @param {*} [file='']
+ */
+export function parseOpenAlexCsv(text, file = '') {
+  const { records } = parseCsv(text, { delimiter: ',' });
+  const multi = (s) => splitList(s, /\|/);
+  return records.map((r) => {
+    const authors = multi(pick(r, ['authorships.author.display_name', 'author_names', 'authors']));
+    const rec = makeRecord(
+      {
+        title: pick(r, ['display_name', 'title']),
+        authors,
+        year: toInt(pick(r, ['publication_year'])),
+        source: pick(r, ['primary_location.source.display_name', 'host_venue.display_name', 'source_display_name']),
+        doi: pick(r, ['doi']),
+        abstract: pick(r, ['abstract']),
+        authorKeywords: multi(pick(r, ['keywords.display_name', 'keywords'])),
+        indexKeywords: multi(pick(r, ['topics.display_name', 'concepts.display_name'])),
+        references: multi(pick(r, ['referenced_works'])).map(shortOpenAlexId).filter(Boolean),
+        tc: toInt(pick(r, ['cited_by_count'])) ?? 0,
+        affiliations: multi(pick(r, ['authorships.institutions.display_name', 'authorships.raw_affiliation_strings'])),
+        docType: pick(r, ['type']),
+        language: pick(r, ['language']),
+        volume: pick(r, ['biblio.volume']),
+        issue: pick(r, ['biblio.issue']),
+        pages: pick(r, ['biblio.first_page']),
+      },
+      'OpenAlex',
+      file,
+    );
+    const countries = multi(pick(r, ['authorships.countries']));
+    if (countries.length &amp;&amp; !rec.countries.length) rec.countries = [...new Set(countries)];
+    rec.extId = shortOpenAlexId(pick(r, ['id']));
+    return rec;
+  });
+}
+
+function abstractFromIndex(inv) {
+  if (!inv) return '';
+  const words = [];
+  for (const [w, pos] of Object.entries(inv)) for (const p of pos) words[p] = w;
+  return words.filter(Boolean).join(' ');
+}
+
+const ISO = { US: 'USA', GB: 'United Kingdom', CN: 'China', VN: 'Vietnam', KR: 'South Korea', DE: 'Germany', FR: 'France', JP: 'Japan', AU: 'Australia', CA: 'Canada', NL: 'Netherlands', ES: 'Spain', IT: 'Italy', IN: 'India', BR: 'Brazil', TW: 'Taiwan', HK: 'Hong Kong', SG: 'Singapore', SE: 'Sweden', NO: 'Norway', FI: 'Finland', DK: 'Denmark', BE: 'Belgium', CH: 'Switzerland', AT: 'Austria', TR: 'Turkey', IR: 'Iran', ID: 'Indonesia', MY: 'Malaysia', TH: 'Thailand', PH: 'Philippines', ZA: 'South Africa', NZ: 'New Zealand', IE: 'Ireland', PT: 'Portugal', PL: 'Poland', RU: 'Russia', MX: 'Mexico', CL: 'Chile', SA: 'Saudi Arabia', AE: 'United Arab Emirates', IL: 'Israel', EG: 'Egypt', NG: 'Nigeria', PK: 'Pakistan', BD: 'Bangladesh' };
+
+let regionNames = null;
+function countryName(code) {
+  const c = String(code || '').toUpperCase();
+  if (ISO[c]) return ISO[c];
+  try {
+    regionNames ||= new Intl.DisplayNames(['en'], { type: 'region' });
+    return regionNames.of(c) || c;
+  } catch {
+    return c;
+  }
+}
+
+/**
+ * Reads OpenAlex works in JSON (an array of works or an API page with a `results` array) into records of the common data model.
+ * @param {*} text
+ * @param {*} [file='']
+ */
+export function parseOpenAlexJson(text, file = '') {
+  const data = JSON.parse(text);
+  const works = Array.isArray(data) ? data : data.results || [];
+  return works.map((w) => {
+    const auths = w.authorships || [];
+    const rec = makeRecord(
+      {
+        title: w.display_name || w.title || '',
+        authors: auths.map((a) => a.author?.display_name).filter(Boolean),
+        year: w.publication_year ?? null,
+        source: w.primary_location?.source?.display_name || '',
+        doi: w.doi || '',
+        abstract: abstractFromIndex(w.abstract_inverted_index),
+        authorKeywords: (w.keywords || []).map((k) => k.display_name || k.keyword).filter(Boolean),
+        indexKeywords: (w.topics || w.concepts || []).map((k) => k.display_name).filter(Boolean),
+        // bare OpenAlex ids, or reference strings written in when BiblioVALOR looked them up
+        references: (w.referenced_works || []).map((r) => (/^(https?:\/\/openalex\.org\/)?W\d+$/i.test(String(r).trim()) ? shortOpenAlexId(r) : String(r).trim())).filter(Boolean),
+        tc: w.cited_by_count ?? 0,
+        affiliations: auths.flatMap((a) => (a.institutions || []).map((i) => (i.country_code ? `${i.display_name}, ${countryName(i.country_code)}` : i.display_name))).filter(Boolean),
+        authorAffiliations: auths.flatMap((a) => (a.institutions || []).map((i) => ({ name: a.author?.display_name || '', aff: i.display_name || '' }))),
+        orcids: auths.map((a) => a.author?.orcid).filter(Boolean),
+        docType: w.type || '',
+        language: w.language || '',
+        volume: w.biblio?.volume || '',
+        issue: w.biblio?.issue || '',
+        pages: w.biblio?.first_page || '',
+      },
+      'OpenAlex',
+      file,
+    );
+    const cc = [...new Set(auths.flatMap((a) => a.countries || []).map(countryName))];
+    if (cc.length) rec.countries = cc;
+    rec.extId = shortOpenAlexId(w.id);
+    return rec;
+  });
+}
+</code></pre>
+        </article>
+    </section>
+
+
+
+
+</div>
+
+<nav>
+    <h2><a href="index.html">Home</a></h2><h3>Modules</h3><ul><li><a href="module-bibliovalor.html">bibliovalor</a></li></ul><h3>Global</h3><ul><li><a href="global.html#DEFAULT_STARTS">DEFAULT_STARTS</a></li><li><a href="global.html#FIELD_GUIDE">FIELD_GUIDE</a></li><li><a href="global.html#GUIDE_PAGES">GUIDE_PAGES</a></li><li><a href="global.html#HELP_FOR_ROUTE">HELP_FOR_ROUTE</a></li><li><a href="global.html#POLICY_COLUMNS">POLICY_COLUMNS</a></li><li><a href="global.html#actorNetwork">actorNetwork</a></li><li><a href="global.html#addRankGap">addRankGap</a></li><li><a href="global.html#adjustedRand">adjustedRand</a></li><li><a href="global.html#affiliationLinks">affiliationLinks</a></li><li><a href="global.html#aiRequest">aiRequest</a></li><li><a href="global.html#aiText">aiText</a></li><li><a href="global.html#allCentralities">allCentralities</a></li><li><a href="global.html#analyseNetwork">analyseNetwork</a></li><li><a href="global.html#annualProduction">annualProduction</a></li><li><a href="global.html#applyCleaning">applyCleaning</a></li><li><a href="global.html#applyFilters">applyFilters</a></li><li><a href="global.html#articleNetwork">articleNetwork</a></li><li><a href="global.html#auditTrail">auditTrail</a></li><li><a href="global.html#authorTable">authorTable</a></li><li><a href="global.html#betweenness">betweenness</a></li><li><a href="global.html#bibliographicCoupling">bibliographicCoupling</a></li><li><a href="global.html#bounds">bounds</a></li><li><a href="global.html#bradford">bradford</a></li><li><a href="global.html#bridgeActors">bridgeActors</a></li><li><a href="global.html#brokerageRoles">brokerageRoles</a></li><li><a href="global.html#buildFilter">buildFilter</a></li><li><a href="global.html#buildMethods">buildMethods</a></li><li><a href="global.html#buildNetwork">buildNetwork</a></li><li><a href="global.html#callAI">callAI</a></li><li><a href="global.html#canonicalReferences">canonicalReferences</a></li><li><a href="global.html#clusterLayout">clusterLayout</a></li><li><a href="global.html#clusterNetwork">clusterNetwork</a></li><li><a href="global.html#clusterSummary">clusterSummary</a></li><li><a href="global.html#clusteringStability">clusteringStability</a></li><li><a href="global.html#clustersConnected">clustersConnected</a></li><li><a href="global.html#coCitation">coCitation</a></li><li><a href="global.html#codeByCode">codeByCode</a></li><li><a href="global.html#coderAgreement">coderAgreement</a></li><li><a href="global.html#combine">combine</a></li><li><a href="global.html#components">components</a></li><li><a href="global.html#computeLocalCitations">computeLocalCitations</a></li><li><a href="global.html#contradictionList">contradictionList</a></li><li><a href="global.html#countBy">countBy</a></li><li><a href="global.html#countWorks">countWorks</a></li><li><a href="global.html#countryCollaboration">countryCollaboration</a></li><li><a href="global.html#countryOf">countryOf</a></li><li><a href="global.html#countryTable">countryTable</a></li><li><a href="global.html#crc32">crc32</a></li><li><a href="global.html#crossClusterTies">crossClusterTies</a></li><li><a href="global.html#degree">degree</a></li><li><a href="global.html#describeSearch">describeSearch</a></li><li><a href="global.html#descriptives">descriptives</a></li><li><a href="global.html#detectDelimiter">detectDelimiter</a></li><li><a href="global.html#detectFormat">detectFormat</a></li><li><a href="global.html#diceSimilarity">diceSimilarity</a></li><li><a href="global.html#documentTable">documentTable</a></li><li><a href="global.html#docxSections">docxSections</a></li><li><a href="global.html#docxTable">docxTable</a></li><li><a href="global.html#edgeList">edgeList</a></li><li><a href="global.html#eigenvector">eigenvector</a></li><li><a href="global.html#encodeTiff">encodeTiff</a></li><li><a href="global.html#factorialAnalysis">factorialAnalysis</a></li><li><a href="global.html#fairTopN">fairTopN</a></li><li><a href="global.html#fetchWorks">fetchWorks</a></li><li><a href="global.html#fieldCompleteness">fieldCompleteness</a></li><li><a href="global.html#fieldCoverage">fieldCoverage</a></li><li><a href="global.html#finalCodes">finalCodes</a></li><li><a href="global.html#flagFrom">flagFrom</a></li><li><a href="global.html#forceLayout">forceLayout</a></li><li><a href="global.html#fromProject">fromProject</a></li><li><a href="global.html#fromTags">fromTags</a></li><li><a href="global.html#gIndex">gIndex</a></li><li><a href="global.html#groupBy">groupBy</a></li><li><a href="global.html#guideChecklist">guideChecklist</a></li><li><a href="global.html#guideRoute">guideRoute</a></li><li><a href="global.html#hIndex">hIndex</a></li><li><a href="global.html#harmonicCloseness">harmonicCloseness</a></li><li><a href="global.html#harmonizeDocType">harmonizeDocType</a></li><li><a href="global.html#historiograph">historiograph</a></li><li><a href="global.html#impactFactors">impactFactors</a></li><li><a href="global.html#institutionOf">institutionOf</a></li><li><a href="global.html#isGuidePage">isGuidePage</a></li><li><a href="global.html#isRetracted">isRetracted</a></li><li><a href="global.html#itemsPerDoc">itemsPerDoc</a></li><li><a href="global.html#k2kChecklist">k2kChecklist</a></li><li><a href="global.html#k2kMethodsText">k2kMethodsText</a></li><li><a href="global.html#kappaWords">kappaWords</a></li><li><a href="global.html#kendallTauB">kendallTauB</a></li><li><a href="global.html#keywordByCode">keywordByCode</a></li><li><a href="global.html#keywordTable">keywordTable</a></li><li><a href="global.html#leiden">leiden</a></li><li><a href="global.html#linearFit">linearFit</a></li><li><a href="global.html#lotka">lotka</a></li><li><a href="global.html#makeRecord">makeRecord</a></li><li><a href="global.html#makeSlices">makeSlices</a></li><li><a href="global.html#mapName">mapName</a></li><li><a href="global.html#matchCoded">matchCoded</a></li><li><a href="global.html#mean">mean</a></li><li><a href="global.html#median">median</a></li><li><a href="global.html#mergeRecords">mergeRecords</a></li><li><a href="global.html#mergedExport">mergedExport</a></li><li><a href="global.html#methodsParagraphs">methodsParagraphs</a></li><li><a href="global.html#methodsPrompt">methodsPrompt</a></li><li><a href="global.html#methodsText">methodsText</a></li><li><a href="global.html#nmi">nmi</a></li><li><a href="global.html#normaliseValues">normaliseValues</a></li><li><a href="global.html#normalize">normalize</a></li><li><a href="global.html#normalizeAuthor">normalizeAuthor</a></li><li><a href="global.html#normalizeDoi">normalizeDoi</a></li><li><a href="global.html#normalizeText">normalizeText</a></li><li><a href="global.html#pageLinks">pageLinks</a></li><li><a href="global.html#pagerank">pagerank</a></li><li><a href="global.html#parseBibtex">parseBibtex</a></li><li><a href="global.html#parseBibtexEntries">parseBibtexEntries</a></li><li><a href="global.html#parseCoded">parseCoded</a></li><li><a href="global.html#parseCsv">parseCsv</a></li><li><a href="global.html#parseCsvRows">parseCsvRows</a></li><li><a href="global.html#parseDimensionsCsv">parseDimensionsCsv</a></li><li><a href="global.html#parseFile">parseFile</a></li><li><a href="global.html#parseInline">parseInline</a></li><li><a href="global.html#parseLensCsv">parseLensCsv</a></li><li><a href="global.html#parseMarkdown">parseMarkdown</a></li><li><a href="global.html#parseOpenAlexCsv">parseOpenAlexCsv</a></li><li><a href="global.html#parseOpenAlexJson">parseOpenAlexJson</a></li><li><a href="global.html#parsePolicyFile">parsePolicyFile</a></li><li><a href="global.html#parsePolicyTable">parsePolicyTable</a></li><li><a href="global.html#parsePubmed">parsePubmed</a></li><li><a href="global.html#parseReference">parseReference</a></li><li><a href="global.html#parseScopusCsv">parseScopusCsv</a></li><li><a href="global.html#parseWosPlain">parseWosPlain</a></li><li><a href="global.html#parseWosTab">parseWosTab</a></li><li><a href="global.html#pearson">pearson</a></li><li><a href="global.html#pendingVariants">pendingVariants</a></li><li><a href="global.html#periods">periods</a></li><li><a href="global.html#pngWithDpi">pngWithDpi</a></li><li><a href="global.html#policyScope">policyScope</a></li><li><a href="global.html#positionVsCitations">positionVsCitations</a></li><li><a href="global.html#prismaCounts">prismaCounts</a></li><li><a href="global.html#prismaSvg">prismaSvg</a></li><li><a href="global.html#qualityOf">qualityOf</a></li><li><a href="global.html#quantile">quantile</a></li><li><a href="global.html#ranks">ranks</a></li><li><a href="global.html#referenceKeys">referenceKeys</a></li><li><a href="global.html#referenceString">referenceString</a></li><li><a href="global.html#reportHtml">reportHtml</a></li><li><a href="global.html#resetUids">resetUids</a></li><li><a href="global.html#resolveLink">resolveLink</a></li><li><a href="global.html#resolvePolicy">resolvePolicy</a></li><li><a href="global.html#resolveReferences">resolveReferences</a></li><li><a href="global.html#risingAuthors">risingAuthors</a></li><li><a href="global.html#rng">rng</a></li><li><a href="global.html#round">round</a></li><li><a href="global.html#scoreActors">scoreActors</a></li><li><a href="global.html#searchTermCheck">searchTermCheck</a></li><li><a href="global.html#sectorOf">sectorOf</a></li><li><a href="global.html#selectionMeasures">selectionMeasures</a></li><li><a href="global.html#shapePoints">shapePoints</a></li><li><a href="global.html#shortLabel">shortLabel</a></li><li><a href="global.html#shuffle">shuffle</a></li><li><a href="global.html#slug">slug</a></li><li><a href="global.html#sourceSensitivity">sourceSensitivity</a></li><li><a href="global.html#sourceTable">sourceTable</a></li><li><a href="global.html#spearman">spearman</a></li><li><a href="global.html#splitList">splitList</a></li><li><a href="global.html#splitScopusAuthors">splitScopusAuthors</a></li><li><a href="global.html#splitScopusReferences">splitScopusReferences</a></li><li><a href="global.html#strength">strength</a></li><li><a href="global.html#stripAccents">stripAccents</a></li><li><a href="global.html#structuralHoles">structuralHoles</a></li><li><a href="global.html#subgraph">subgraph</a></li><li><a href="global.html#suggestAuthorMerges">suggestAuthorMerges</a></li><li><a href="global.html#suggestCuts">suggestCuts</a></li><li><a href="global.html#suggestMerges">suggestMerges</a></li><li><a href="global.html#sum">sum</a></li><li><a href="global.html#symmetricEigen">symmetricEigen</a></li><li><a href="global.html#tableCsv">tableCsv</a></li><li><a href="global.html#thematicEvolution">thematicEvolution</a></li><li><a href="global.html#thesaurusCoverage">thesaurusCoverage</a></li><li><a href="global.html#thinNodes">thinNodes</a></li><li><a href="global.html#thresholdEffect">thresholdEffect</a></li><li><a href="global.html#thresholdSensitivity">thresholdSensitivity</a></li><li><a href="global.html#thresholdWhereCapStops">thresholdWhereCapStops</a></li><li><a href="global.html#tidyKeyword">tidyKeyword</a></li><li><a href="global.html#toCsv">toCsv</a></li><li><a href="global.html#toGexf">toGexf</a></li><li><a href="global.html#toInt">toInt</a></li><li><a href="global.html#toProject">toProject</a></li><li><a href="global.html#toSettings">toSettings</a></li><li><a href="global.html#toVosviewer">toVosviewer</a></li><li><a href="global.html#trigrams">trigrams</a></li><li><a href="global.html#uniq">uniq</a></li><li><a href="global.html#variantKey">variantKey</a></li><li><a href="global.html#vosSimilarity">vosSimilarity</a></li><li><a href="global.html#wardClusters">wardClusters</a></li><li><a href="global.html#weightedImpact">weightedImpact</a></li><li><a href="global.html#weightedImpactBoth">weightedImpactBoth</a></li><li><a href="global.html#worksToText">worksToText</a></li><li><a href="global.html#worksUrl">worksUrl</a></li><li><a href="global.html#xlsxTable">xlsxTable</a></li><li><a href="global.html#yearMismatches">yearMismatches</a></li><li><a href="global.html#zip">zip</a></li></ul>
+</nav>
+
+<br class="clear">
+
+<footer>
+    Documentation generated by <a href="https://github.com/jsdoc/jsdoc">JSDoc 4.0.5</a>
+</footer>
+
+<script> prettyPrint(); </script>
+<script src="scripts/linenumber.js"> </script>
+</body>
+</html>

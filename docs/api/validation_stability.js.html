@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>JSDoc: Source: validation/stability.js</title>
+
+    <script src="scripts/prettify/prettify.js"> </script>
+    <script src="scripts/prettify/lang-css.js"> </script>
+    <!--[if lt IE 9]>
+      <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+    <link type="text/css" rel="stylesheet" href="styles/prettify-tomorrow.css">
+    <link type="text/css" rel="stylesheet" href="styles/jsdoc-default.css">
+</head>
+
+<body>
+
+<div id="main">
+
+    <h1 class="page-title">Source: validation/stability.js</h1>
+
+    
+
+
+
+    
+    <section>
+        <article>
+            <pre class="prettyprint source linenums"><code>// Clustering stability: rerun clustering across resolutions, seeds, normalizations, thresholds and
+// bootstrap samples of documents; compare each solution with the reference using ARI and NMI;
+// measure how often each node stays in its cluster.
+import { itemsPerDoc, buildNetwork } from '../network/graph.js';
+import { clusterNetwork } from '../network/leiden.js';
+import { adjustedRand, nmi } from '../stats.js';
+import { rng, mean } from '../util.js';
+import { DEFAULT_NETWORK } from '../network/analysis.js';
+import { flagFrom } from './flags.js';
+
+function labelsToMap(labels, membership) {
+  return new Map(labels.map((l, i) => [l, membership[i]]));
+}
+
+function compare(refMap, runMap) {
+  const common = [...refMap.keys()].filter((k) => runMap.has(k));
+  const a = common.map((k) => refMap.get(k));
+  const b = common.map((k) => runMap.get(k));
+  return { ari: adjustedRand(a, b), nmi: nmi(a, b), common: common.length };
+}
+
+/**
+ * opts: { resolutions:[...], seeds:10, bootstraps:20, normalizations:[...], thresholdDeltas:[-1,1,2], onProgress }
+ */
+export function clusteringStability(records, netSettings = {}, opts = {}) {
+  const s = { ...DEFAULT_NETWORK, ...netSettings };
+  const docs = itemsPerDoc(records, s.field);
+  const base = buildNetwork(docs, s);
+  const ref = clusterNetwork(base, { ...s });
+  const refMap = labelsToMap(base.labels, ref.membership);
+  const runs = [];
+  const add = (family, setting, labels, membership) => {
+    const runMap = labelsToMap(labels, membership);
+    runs.push({ family, setting, ...compare(refMap, runMap), clusters: new Set(membership).size, runMap });
+  };
+  const resolutions = opts.resolutions || [0.5, 0.75, 1, 1.25, 1.5].map((x) => +(x * s.resolution).toFixed(2));
+  const nSeeds = opts.seeds ?? 10;
+  const nBoot = opts.bootstraps ?? 20;
+  const norms = opts.normalizations || ['association', 'cosine', 'jaccard', 'inclusion', 'none'];
+  const deltas = opts.thresholdDeltas || [-1, 1, 2];
+
+  // Seeds (same network, different random order)
+  for (let k = 0; k &lt; nSeeds; k++) {
+    const r = clusterNetwork(base, { ...s, seed: 1000 + k });
+    add('random seed', `seed ${1000 + k}`, base.labels, r.membership);
+  }
+  // Resolutions, each with 5 seeds for the recommendation
+  const perRes = [];
+  for (const res of resolutions) {
+    const ms = [];
+    for (let k = 0; k &lt; 5; k++) {
+      const r = clusterNetwork(base, { ...s, resolution: res, seed: 2000 + k });
+      ms.push(r.membership);
+      if (k === 0) add('resolution', `resolution ${res}`, base.labels, r.membership);
+    }
+    perRes.push({ resolution: res, memberships: ms });
+  }
+  // Normalizations
+  for (const nm of norms) {
+    if (nm === s.normalization || s.algorithm === 'vos') continue; // VOS clustering uses its own normalization
+    const g = buildNetwork(docs, { ...s, normalization: nm });
+    const r = clusterNetwork(g, { ...s });
+    add('normalization', nm, g.labels, r.membership);
+  }
+  // Occurrence thresholds
+  for (const d of deltas) {
+    const m = s.minOcc + d;
+    if (m &lt; 1) continue;
+    const g = buildNetwork(docs, { ...s, minOcc: m });
+    if (g.labels.length &lt; 3) continue;
+    const r = clusterNetwork(g, { ...s });
+    add('occurrence threshold', `min occurrences ${m}`, g.labels, r.membership);
+  }
+  // Bootstrap samples of documents on the same node set
+  const rand = rng(s.seed + 77);
+  for (let b = 0; b &lt; nBoot; b++) {
+    const sample = docs.map(() => docs[Math.floor(rand() * docs.length)]);
+    const g = buildNetwork(sample, { ...s, fixedNodes: base.labels });
+    const r = clusterNetwork(g, { ...s, seed: s.seed + b });
+    add('bootstrap', `sample ${b + 1}`, g.labels, r.membership);
+  }
+
+  // Node and cluster stability
+  const refClusters = new Map();
+  for (const [l, c] of refMap) {
+    if (!refClusters.has(c)) refClusters.set(c, new Set());
+    refClusters.get(c).add(l);
+  }
+  const stay = new Map(base.labels.map((l) => [l, { stayed: 0, seen: 0 }]));
+  const clusterJaccard = new Map([...refClusters.keys()].map((c) => [c, []]));
+  for (const run of runs) {
+    const runClusters = new Map();
+    for (const [l, c] of run.runMap) {
+      if (!runClusters.has(c)) runClusters.set(c, new Set());
+      runClusters.get(c).add(l);
+    }
+    for (const [c, members] of refClusters) {
+      let best = null;
+      let bestJ = -1;
+      for (const [d, mem2] of runClusters) {
+        let inter = 0;
+        for (const x of members) if (mem2.has(x)) inter++;
+        const present = [...members].filter((x) => run.runMap.has(x)).length;
+        const j = inter / (present + mem2.size - inter || 1);
+        if (j > bestJ) {
+          bestJ = j;
+          best = d;
+        }
+      }
+      clusterJaccard.get(c).push(bestJ);
+      for (const x of members) {
+        if (!run.runMap.has(x)) continue;
+        const e = stay.get(x);
+        e.seen++;
+        if (run.runMap.get(x) === best) e.stayed++;
+      }
+    }
+  }
+  const nodeStability = base.labels.map((l) => {
+    const e = stay.get(l);
+    return { node: l, cluster: refMap.get(l), stability: e.seen ? e.stayed / e.seen : NaN };
+  });
+  const clusters = [...refClusters].map(([c, members]) => {
+    const ns = nodeStability.filter((x) => x.cluster === c);
+    const meanStab = mean(ns.map((x) => x.stability));
+    const core = ns.filter((x) => x.stability >= 0.8).sort((a, b) => b.stability - a.stability).map((x) => x.node);
+    return { cluster: c, size: members.size, meanStability: meanStab, meanJaccard: mean(clusterJaccard.get(c)), stableCore: core, unstable: meanStab &lt; 0.6 };
+  }).sort((a, b) => a.cluster - b.cluster);
+
+  const families = {};
+  for (const r of runs) (families[r.family] ||= []).push(r);
+  const familySummary = Object.entries(families).map(([family, rs]) => ({
+    family,
+    runs: rs.length,
+    meanAri: mean(rs.map((r) => r.ari)),
+    minAri: Math.min(...rs.map((r) => r.ari)),
+    meanNmi: mean(rs.map((r) => r.nmi)),
+  }));
+
+  // Recommended resolution: highest agreement across seeds and with neighbouring resolutions
+  const recScores = perRes.map((pr, i) => {
+    const pairs = [];
+    for (let a = 0; a &lt; pr.memberships.length; a++) for (let b = a + 1; b &lt; pr.memberships.length; b++) pairs.push(adjustedRand(pr.memberships[a], pr.memberships[b]));
+    const within = mean(pairs);
+    const nb = [perRes[i - 1], perRes[i + 1]].filter(Boolean).map((q) => adjustedRand(pr.memberships[0], q.memberships[0]));
+    const across = nb.length ? mean(nb) : within;
+    return { resolution: pr.resolution, seedAgreement: within, neighbourAgreement: across, score: (within + across) / 2, clusters: new Set(pr.memberships[0]).size };
+  });
+  const best = [...recScores].sort((a, b) => b.score - a.score || Math.abs(a.resolution - s.resolution) - Math.abs(b.resolution - s.resolution))[0];
+
+  const overall = mean(runs.filter((r) => r.family !== 'resolution').map((r) => r.ari));
+  const flag = flagFrom(overall, 0.75, 0.5);
+  const unstable = clusters.filter((c) => c.unstable);
+  return {
+    settings: s,
+    reference: { clusters: ref.communities, modularity: ref.quality, nodes: base.labels.length },
+    runs: runs.map(({ runMap, ...r }) => r),
+    familySummary,
+    nodeStability,
+    clusters,
+    recommendation: { ...best, reason: `Resolution ${best.resolution} gives the most similar clusters across random seeds (mean ARI ${best.seedAgreement.toFixed(2)}) and with the neighbouring resolutions (mean ARI ${best.neighbourAgreement.toFixed(2)}), with ${best.clusters} clusters.` },
+    recScores,
+    overallAri: overall,
+    flag,
+    summary:
+      `Across ${runs.length - resolutions.length} reruns (seeds, normalizations, thresholds, bootstrap samples), mean agreement with the reference clustering is ARI ${overall.toFixed(2)}. ` +
+      (unstable.length ? `${unstable.length} of ${clusters.length} clusters are unstable (fewer than 60% of their terms stay together).` : `All ${clusters.length} clusters keep most of their terms together.`),
+  };
+}
+</code></pre>
+        </article>
+    </section>
+
+
+
+
+</div>
+
+<nav>
+    <h2><a href="index.html">Home</a></h2><h3>Modules</h3><ul><li><a href="module-bibliovalor.html">bibliovalor</a></li></ul><h3>Global</h3><ul><li><a href="global.html#DEFAULT_STARTS">DEFAULT_STARTS</a></li><li><a href="global.html#FIELD_GUIDE">FIELD_GUIDE</a></li><li><a href="global.html#GUIDE_PAGES">GUIDE_PAGES</a></li><li><a href="global.html#HELP_FOR_ROUTE">HELP_FOR_ROUTE</a></li><li><a href="global.html#POLICY_COLUMNS">POLICY_COLUMNS</a></li><li><a href="global.html#actorNetwork">actorNetwork</a></li><li><a href="global.html#addRankGap">addRankGap</a></li><li><a href="global.html#adjustedRand">adjustedRand</a></li><li><a href="global.html#affiliationLinks">affiliationLinks</a></li><li><a href="global.html#aiRequest">aiRequest</a></li><li><a href="global.html#aiText">aiText</a></li><li><a href="global.html#allCentralities">allCentralities</a></li><li><a href="global.html#analyseNetwork">analyseNetwork</a></li><li><a href="global.html#annualProduction">annualProduction</a></li><li><a href="global.html#applyCleaning">applyCleaning</a></li><li><a href="global.html#applyFilters">applyFilters</a></li><li><a href="global.html#articleNetwork">articleNetwork</a></li><li><a href="global.html#auditTrail">auditTrail</a></li><li><a href="global.html#authorTable">authorTable</a></li><li><a href="global.html#betweenness">betweenness</a></li><li><a href="global.html#bibliographicCoupling">bibliographicCoupling</a></li><li><a href="global.html#bounds">bounds</a></li><li><a href="global.html#bradford">bradford</a></li><li><a href="global.html#bridgeActors">bridgeActors</a></li><li><a href="global.html#brokerageRoles">brokerageRoles</a></li><li><a href="global.html#buildFilter">buildFilter</a></li><li><a href="global.html#buildMethods">buildMethods</a></li><li><a href="global.html#buildNetwork">buildNetwork</a></li><li><a href="global.html#callAI">callAI</a></li><li><a href="global.html#canonicalReferences">canonicalReferences</a></li><li><a href="global.html#clusterLayout">clusterLayout</a></li><li><a href="global.html#clusterNetwork">clusterNetwork</a></li><li><a href="global.html#clusterSummary">clusterSummary</a></li><li><a href="global.html#clusteringStability">clusteringStability</a></li><li><a href="global.html#clustersConnected">clustersConnected</a></li><li><a href="global.html#coCitation">coCitation</a></li><li><a href="global.html#codeByCode">codeByCode</a></li><li><a href="global.html#coderAgreement">coderAgreement</a></li><li><a href="global.html#combine">combine</a></li><li><a href="global.html#components">components</a></li><li><a href="global.html#computeLocalCitations">computeLocalCitations</a></li><li><a href="global.html#contradictionList">contradictionList</a></li><li><a href="global.html#countBy">countBy</a></li><li><a href="global.html#countWorks">countWorks</a></li><li><a href="global.html#countryCollaboration">countryCollaboration</a></li><li><a href="global.html#countryOf">countryOf</a></li><li><a href="global.html#countryTable">countryTable</a></li><li><a href="global.html#crc32">crc32</a></li><li><a href="global.html#crossClusterTies">crossClusterTies</a></li><li><a href="global.html#degree">degree</a></li><li><a href="global.html#describeSearch">describeSearch</a></li><li><a href="global.html#descriptives">descriptives</a></li><li><a href="global.html#detectDelimiter">detectDelimiter</a></li><li><a href="global.html#detectFormat">detectFormat</a></li><li><a href="global.html#diceSimilarity">diceSimilarity</a></li><li><a href="global.html#documentTable">documentTable</a></li><li><a href="global.html#docxSections">docxSections</a></li><li><a href="global.html#docxTable">docxTable</a></li><li><a href="global.html#edgeList">edgeList</a></li><li><a href="global.html#eigenvector">eigenvector</a></li><li><a href="global.html#encodeTiff">encodeTiff</a></li><li><a href="global.html#factorialAnalysis">factorialAnalysis</a></li><li><a href="global.html#fairTopN">fairTopN</a></li><li><a href="global.html#fetchWorks">fetchWorks</a></li><li><a href="global.html#fieldCompleteness">fieldCompleteness</a></li><li><a href="global.html#fieldCoverage">fieldCoverage</a></li><li><a href="global.html#finalCodes">finalCodes</a></li><li><a href="global.html#flagFrom">flagFrom</a></li><li><a href="global.html#forceLayout">forceLayout</a></li><li><a href="global.html#fromProject">fromProject</a></li><li><a href="global.html#fromTags">fromTags</a></li><li><a href="global.html#gIndex">gIndex</a></li><li><a href="global.html#groupBy">groupBy</a></li><li><a href="global.html#guideChecklist">guideChecklist</a></li><li><a href="global.html#guideRoute">guideRoute</a></li><li><a href="global.html#hIndex">hIndex</a></li><li><a href="global.html#harmonicCloseness">harmonicCloseness</a></li><li><a href="global.html#harmonizeDocType">harmonizeDocType</a></li><li><a href="global.html#historiograph">historiograph</a></li><li><a href="global.html#impactFactors">impactFactors</a></li><li><a href="global.html#institutionOf">institutionOf</a></li><li><a href="global.html#isGuidePage">isGuidePage</a></li><li><a href="global.html#isRetracted">isRetracted</a></li><li><a href="global.html#itemsPerDoc">itemsPerDoc</a></li><li><a href="global.html#k2kChecklist">k2kChecklist</a></li><li><a href="global.html#k2kMethodsText">k2kMethodsText</a></li><li><a href="global.html#kappaWords">kappaWords</a></li><li><a href="global.html#kendallTauB">kendallTauB</a></li><li><a href="global.html#keywordByCode">keywordByCode</a></li><li><a href="global.html#keywordTable">keywordTable</a></li><li><a href="global.html#leiden">leiden</a></li><li><a href="global.html#linearFit">linearFit</a></li><li><a href="global.html#lotka">lotka</a></li><li><a href="global.html#makeRecord">makeRecord</a></li><li><a href="global.html#makeSlices">makeSlices</a></li><li><a href="global.html#mapName">mapName</a></li><li><a href="global.html#matchCoded">matchCoded</a></li><li><a href="global.html#mean">mean</a></li><li><a href="global.html#median">median</a></li><li><a href="global.html#mergeRecords">mergeRecords</a></li><li><a href="global.html#mergedExport">mergedExport</a></li><li><a href="global.html#methodsParagraphs">methodsParagraphs</a></li><li><a href="global.html#methodsPrompt">methodsPrompt</a></li><li><a href="global.html#methodsText">methodsText</a></li><li><a href="global.html#nmi">nmi</a></li><li><a href="global.html#normaliseValues">normaliseValues</a></li><li><a href="global.html#normalize">normalize</a></li><li><a href="global.html#normalizeAuthor">normalizeAuthor</a></li><li><a href="global.html#normalizeDoi">normalizeDoi</a></li><li><a href="global.html#normalizeText">normalizeText</a></li><li><a href="global.html#pageLinks">pageLinks</a></li><li><a href="global.html#pagerank">pagerank</a></li><li><a href="global.html#parseBibtex">parseBibtex</a></li><li><a href="global.html#parseBibtexEntries">parseBibtexEntries</a></li><li><a href="global.html#parseCoded">parseCoded</a></li><li><a href="global.html#parseCsv">parseCsv</a></li><li><a href="global.html#parseCsvRows">parseCsvRows</a></li><li><a href="global.html#parseDimensionsCsv">parseDimensionsCsv</a></li><li><a href="global.html#parseFile">parseFile</a></li><li><a href="global.html#parseInline">parseInline</a></li><li><a href="global.html#parseLensCsv">parseLensCsv</a></li><li><a href="global.html#parseMarkdown">parseMarkdown</a></li><li><a href="global.html#parseOpenAlexCsv">parseOpenAlexCsv</a></li><li><a href="global.html#parseOpenAlexJson">parseOpenAlexJson</a></li><li><a href="global.html#parsePolicyFile">parsePolicyFile</a></li><li><a href="global.html#parsePolicyTable">parsePolicyTable</a></li><li><a href="global.html#parsePubmed">parsePubmed</a></li><li><a href="global.html#parseReference">parseReference</a></li><li><a href="global.html#parseScopusCsv">parseScopusCsv</a></li><li><a href="global.html#parseWosPlain">parseWosPlain</a></li><li><a href="global.html#parseWosTab">parseWosTab</a></li><li><a href="global.html#pearson">pearson</a></li><li><a href="global.html#pendingVariants">pendingVariants</a></li><li><a href="global.html#periods">periods</a></li><li><a href="global.html#pngWithDpi">pngWithDpi</a></li><li><a href="global.html#policyScope">policyScope</a></li><li><a href="global.html#positionVsCitations">positionVsCitations</a></li><li><a href="global.html#prismaCounts">prismaCounts</a></li><li><a href="global.html#prismaSvg">prismaSvg</a></li><li><a href="global.html#qualityOf">qualityOf</a></li><li><a href="global.html#quantile">quantile</a></li><li><a href="global.html#ranks">ranks</a></li><li><a href="global.html#referenceKeys">referenceKeys</a></li><li><a href="global.html#referenceString">referenceString</a></li><li><a href="global.html#reportHtml">reportHtml</a></li><li><a href="global.html#resetUids">resetUids</a></li><li><a href="global.html#resolveLink">resolveLink</a></li><li><a href="global.html#resolvePolicy">resolvePolicy</a></li><li><a href="global.html#resolveReferences">resolveReferences</a></li><li><a href="global.html#risingAuthors">risingAuthors</a></li><li><a href="global.html#rng">rng</a></li><li><a href="global.html#round">round</a></li><li><a href="global.html#scoreActors">scoreActors</a></li><li><a href="global.html#searchTermCheck">searchTermCheck</a></li><li><a href="global.html#sectorOf">sectorOf</a></li><li><a href="global.html#selectionMeasures">selectionMeasures</a></li><li><a href="global.html#shapePoints">shapePoints</a></li><li><a href="global.html#shortLabel">shortLabel</a></li><li><a href="global.html#shuffle">shuffle</a></li><li><a href="global.html#slug">slug</a></li><li><a href="global.html#sourceSensitivity">sourceSensitivity</a></li><li><a href="global.html#sourceTable">sourceTable</a></li><li><a href="global.html#spearman">spearman</a></li><li><a href="global.html#splitList">splitList</a></li><li><a href="global.html#splitScopusAuthors">splitScopusAuthors</a></li><li><a href="global.html#splitScopusReferences">splitScopusReferences</a></li><li><a href="global.html#strength">strength</a></li><li><a href="global.html#stripAccents">stripAccents</a></li><li><a href="global.html#structuralHoles">structuralHoles</a></li><li><a href="global.html#subgraph">subgraph</a></li><li><a href="global.html#suggestAuthorMerges">suggestAuthorMerges</a></li><li><a href="global.html#suggestCuts">suggestCuts</a></li><li><a href="global.html#suggestMerges">suggestMerges</a></li><li><a href="global.html#sum">sum</a></li><li><a href="global.html#symmetricEigen">symmetricEigen</a></li><li><a href="global.html#tableCsv">tableCsv</a></li><li><a href="global.html#thematicEvolution">thematicEvolution</a></li><li><a href="global.html#thesaurusCoverage">thesaurusCoverage</a></li><li><a href="global.html#thinNodes">thinNodes</a></li><li><a href="global.html#thresholdEffect">thresholdEffect</a></li><li><a href="global.html#thresholdSensitivity">thresholdSensitivity</a></li><li><a href="global.html#thresholdWhereCapStops">thresholdWhereCapStops</a></li><li><a href="global.html#tidyKeyword">tidyKeyword</a></li><li><a href="global.html#toCsv">toCsv</a></li><li><a href="global.html#toGexf">toGexf</a></li><li><a href="global.html#toInt">toInt</a></li><li><a href="global.html#toProject">toProject</a></li><li><a href="global.html#toSettings">toSettings</a></li><li><a href="global.html#toVosviewer">toVosviewer</a></li><li><a href="global.html#trigrams">trigrams</a></li><li><a href="global.html#uniq">uniq</a></li><li><a href="global.html#variantKey">variantKey</a></li><li><a href="global.html#vosSimilarity">vosSimilarity</a></li><li><a href="global.html#wardClusters">wardClusters</a></li><li><a href="global.html#weightedImpact">weightedImpact</a></li><li><a href="global.html#weightedImpactBoth">weightedImpactBoth</a></li><li><a href="global.html#worksToText">worksToText</a></li><li><a href="global.html#worksUrl">worksUrl</a></li><li><a href="global.html#xlsxTable">xlsxTable</a></li><li><a href="global.html#yearMismatches">yearMismatches</a></li><li><a href="global.html#zip">zip</a></li></ul>
+</nav>
+
+<br class="clear">
+
+<footer>
+    Documentation generated by <a href="https://github.com/jsdoc/jsdoc">JSDoc 4.0.5</a>
+</footer>
+
+<script> prettyPrint(); </script>
+<script src="scripts/linenumber.js"> </script>
+</body>
+</html>

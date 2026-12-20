@@ -5,3 +5,13 @@ __pycache__/
 *.pyc
 .task-notes/
 .env
+
+# R package: generated copies and the JSS paper (kept off GitHub; see r/build-r-package.sh)
+r/inst/app/
+r/vignettes/bibliovalor-jss.Rnw
+r/vignettes/refs.bib
+r/vignettes/figure-*
+r/vignettes/jss.cls
+r/vignettes/jss.bst
+r/*.tar.gz
+r/bibliovalor.Rcheck/

@@ -6,6 +6,11 @@
 //     (in directed data these two differ by direction; undirected data cannot tell them apart)
 //   liaison: a, b, c in three different groups
 
+/**
+ * Counts the Gould and Fernandez (1989) brokerage roles of every node, given an undirected network and a group (cluster) for each node.
+ * @param {*} adj
+ * @param {*} group
+ */
 export function brokerageRoles(adj, group) {
   const n = adj.length;
   return Array.from({ length: n }, (_, b) => {

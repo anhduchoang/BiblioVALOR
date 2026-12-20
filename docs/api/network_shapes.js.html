@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>JSDoc: Source: network/shapes.js</title>
+
+    <script src="scripts/prettify/prettify.js"> </script>
+    <script src="scripts/prettify/lang-css.js"> </script>
+    <!--[if lt IE 9]>
+      <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+    <link type="text/css" rel="stylesheet" href="styles/prettify-tomorrow.css">
+    <link type="text/css" rel="stylesheet" href="styles/jsdoc-default.css">
+</head>
+
+<body>
+
+<div id="main">
+
+    <h1 class="page-title">Source: network/shapes.js</h1>
+
+    
+
+
+
+    
+    <section>
+        <article>
+            <pre class="prettyprint source linenums"><code>// Arrange the nodes of each cluster in a chosen shape, and place the clusters on the canvas.
+// DOM-free so it can be tested in Node.
+
+export const SHAPES = [
+  ['original', 'As computed (force layout)'],
+  ['circle', 'Circle (ring)'],
+  ['disc', 'Filled circle'],
+  ['oval', 'Oval'],
+  ['spiral', 'Spiral'],
+  ['star', 'Star (largest node in the centre)'],
+  ['grid', 'Grid'],
+  ['line', 'Line'],
+];
+
+export const PLACEMENTS = [
+  ['keep', 'Where the force layout put them'],
+  ['ring', 'Around a circle'],
+  ['grid', 'In a grid'],
+  ['row', 'In a row'],
+];
+
+const TAU = Math.PI * 2;
+const GOLDEN = Math.PI * (3 - Math.sqrt(5));
+
+/** Positions of n points in a shape of radius r around (0,0); the first point is the most important one. */
+export function shapePoints(shape, n, r) {
+  const pts = [];
+  if (n &lt;= 0) return pts;
+  if (n === 1) return [[0, 0]];
+  switch (shape) {
+    case 'circle':
+      for (let i = 0; i &lt; n; i++) pts.push([r * Math.cos((TAU * i) / n - Math.PI / 2), r * Math.sin((TAU * i) / n - Math.PI / 2)]);
+      break;
+    case 'oval':
+      for (let i = 0; i &lt; n; i++) pts.push([1.6 * r * Math.cos((TAU * i) / n), 0.75 * r * Math.sin((TAU * i) / n)]);
+      break;
+    case 'disc':
+      for (let i = 0; i &lt; n; i++) {
+        const rr = r * Math.sqrt((i + 0.5) / n);
+        pts.push([rr * Math.cos(i * GOLDEN), rr * Math.sin(i * GOLDEN)]);
+      }
+      break;
+    case 'spiral': {
+      const turns = Math.max(1.5, n / 10);
+      for (let i = 0; i &lt; n; i++) {
+        const t = Math.sqrt((i + 0.5) / n); // roughly even spacing along the arm
+        pts.push([r * t * Math.cos(t * turns * TAU), r * t * Math.sin(t * turns * TAU)]);
+      }
+      break;
+    }
+    case 'star':
+      pts.push([0, 0]);
+      for (let i = 1; i &lt; n; i++) pts.push([r * Math.cos((TAU * (i - 1)) / (n - 1) - Math.PI / 2), r * Math.sin((TAU * (i - 1)) / (n - 1) - Math.PI / 2)]);
+      break;
+    case 'grid': {
+      const cols = Math.ceil(Math.sqrt(n));
+      const rows = Math.ceil(n / cols);
+      const step = (2 * r) / Math.max(1, cols - 1);
+      for (let i = 0; i &lt; n; i++) pts.push([(i % cols) * step - ((cols - 1) * step) / 2, Math.floor(i / cols) * step - ((rows - 1) * step) / 2]);
+      break;
+    }
+    case 'line': {
+      const step = (2.4 * r) / (n - 1);
+      for (let i = 0; i &lt; n; i++) pts.push([i * step - 1.2 * r, 0]);
+      break;
+    }
+    default:
+      throw new Error(`Unknown shape: ${shape}`);
+  }
+  return pts;
+}
+
+/**
+ * nodes: [{x, y, cluster}] in their original (force) positions.
+ * opts: {shape, shapes: {cluster: shape}, placement, spacing, spread, sizeOf(i), W, H}
+ * Returns [[x, y], ...] in the same order as nodes.
+ */
+export function clusterLayout(nodes, opts = {}) {
+  const W = opts.W ?? 1000;
+  const H = opts.H ?? 700;
+  const spacing = opts.spacing ?? 1;
+  const spread = opts.spread ?? 1;
+  const sizeOf = opts.sizeOf || (() => 1);
+  const groups = new Map();
+  nodes.forEach((n, i) => {
+    if (!groups.has(n.cluster)) groups.set(n.cluster, []);
+    groups.get(n.cluster).push(i);
+  });
+  const ids = [...groups.keys()].sort((a, b) => groups.get(b).length - groups.get(a).length || a - b);
+  const cx0 = W / 2;
+  const cy0 = H / 2;
+  // Centres of the clusters.
+  const centre = new Map();
+  const placement = opts.placement || 'keep';
+  if (placement === 'keep') {
+    for (const c of ids) {
+      const m = groups.get(c);
+      const x = m.reduce((s, i) => s + nodes[i].x, 0) / m.length;
+      const y = m.reduce((s, i) => s + nodes[i].y, 0) / m.length;
+      centre.set(c, [cx0 + (x - cx0) * spacing, cy0 + (y - cy0) * spacing]);
+    }
+  } else if (placement === 'ring') {
+    const R = ids.length === 1 ? 0 : Math.min(W, H) * 0.34 * spacing;
+    ids.forEach((c, k) => centre.set(c, [cx0 + R * Math.cos((TAU * k) / ids.length - Math.PI / 2), cy0 + R * Math.sin((TAU * k) / ids.length - Math.PI / 2)]));
+  } else if (placement === 'grid') {
+    const cols = Math.ceil(Math.sqrt(ids.length));
+    const rows = Math.ceil(ids.length / cols);
+    const cw = (W / cols) * spacing;
+    const ch = (H / rows) * spacing;
+    ids.forEach((c, k) => centre.set(c, [cx0 + ((k % cols) - (cols - 1) / 2) * cw, cy0 + (Math.floor(k / cols) - (rows - 1) / 2) * ch]));
+  } else if (placement === 'row') {
+    const cw = (W / ids.length) * spacing;
+    ids.forEach((c, k) => centre.set(c, [cx0 + (k - (ids.length - 1) / 2) * cw, cy0]));
+  } else throw new Error(`Unknown placement: ${placement}`);
+
+  const out = nodes.map((n) => [n.x, n.y]);
+  for (const c of ids) {
+    const m = groups.get(c);
+    const shape = opts.shapes?.[c] || opts.shape || 'original';
+    const [ccx, ccy] = centre.get(c);
+    if (shape === 'original') {
+      const x = m.reduce((s, i) => s + nodes[i].x, 0) / m.length;
+      const y = m.reduce((s, i) => s + nodes[i].y, 0) / m.length;
+      for (const i of m) out[i] = [ccx + (nodes[i].x - x) * spread, ccy + (nodes[i].y - y) * spread];
+      continue;
+    }
+    const sorted = [...m].sort((a, b) => sizeOf(b) - sizeOf(a) || a - b);
+    const r = spread * 13 * Math.sqrt(m.length);
+    const pts = shapePoints(shape, sorted.length, r);
+    sorted.forEach((i, k) => (out[i] = [ccx + pts[k][0], ccy + pts[k][1]]));
+  }
+  return out;
+}
+
+/** Bounding box of points, for fitting the view. */
+export function bounds(points, pad = 0) {
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  for (const [x, y] of points) {
+    if (x &lt; x0) x0 = x;
+    if (y &lt; y0) y0 = y;
+    if (x > x1) x1 = x;
+    if (y > y1) y1 = y;
+  }
+  if (!Number.isFinite(x0)) return { x0: 0, y0: 0, x1: 1, y1: 1 };
+  return { x0: x0 - pad, y0: y0 - pad, x1: x1 + pad, y1: y1 + pad };
+}
+</code></pre>
+        </article>
+    </section>
+
+
+
+
+</div>
+
+<nav>
+    <h2><a href="index.html">Home</a></h2><h3>Modules</h3><ul><li><a href="module-bibliovalor.html">bibliovalor</a></li></ul><h3>Global</h3><ul><li><a href="global.html#DEFAULT_STARTS">DEFAULT_STARTS</a></li><li><a href="global.html#FIELD_GUIDE">FIELD_GUIDE</a></li><li><a href="global.html#GUIDE_PAGES">GUIDE_PAGES</a></li><li><a href="global.html#HELP_FOR_ROUTE">HELP_FOR_ROUTE</a></li><li><a href="global.html#POLICY_COLUMNS">POLICY_COLUMNS</a></li><li><a href="global.html#actorNetwork">actorNetwork</a></li><li><a href="global.html#addRankGap">addRankGap</a></li><li><a href="global.html#adjustedRand">adjustedRand</a></li><li><a href="global.html#affiliationLinks">affiliationLinks</a></li><li><a href="global.html#aiRequest">aiRequest</a></li><li><a href="global.html#aiText">aiText</a></li><li><a href="global.html#allCentralities">allCentralities</a></li><li><a href="global.html#analyseNetwork">analyseNetwork</a></li><li><a href="global.html#annualProduction">annualProduction</a></li><li><a href="global.html#applyCleaning">applyCleaning</a></li><li><a href="global.html#applyFilters">applyFilters</a></li><li><a href="global.html#articleNetwork">articleNetwork</a></li><li><a href="global.html#auditTrail">auditTrail</a></li><li><a href="global.html#authorTable">authorTable</a></li><li><a href="global.html#betweenness">betweenness</a></li><li><a href="global.html#bibliographicCoupling">bibliographicCoupling</a></li><li><a href="global.html#bounds">bounds</a></li><li><a href="global.html#bradford">bradford</a></li><li><a href="global.html#bridgeActors">bridgeActors</a></li><li><a href="global.html#brokerageRoles">brokerageRoles</a></li><li><a href="global.html#buildFilter">buildFilter</a></li><li><a href="global.html#buildMethods">buildMethods</a></li><li><a href="global.html#buildNetwork">buildNetwork</a></li><li><a href="global.html#callAI">callAI</a></li><li><a href="global.html#canonicalReferences">canonicalReferences</a></li><li><a href="global.html#clusterLayout">clusterLayout</a></li><li><a href="global.html#clusterNetwork">clusterNetwork</a></li><li><a href="global.html#clusterSummary">clusterSummary</a></li><li><a href="global.html#clusteringStability">clusteringStability</a></li><li><a href="global.html#clustersConnected">clustersConnected</a></li><li><a href="global.html#coCitation">coCitation</a></li><li><a href="global.html#codeByCode">codeByCode</a></li><li><a href="global.html#coderAgreement">coderAgreement</a></li><li><a href="global.html#combine">combine</a></li><li><a href="global.html#components">components</a></li><li><a href="global.html#computeLocalCitations">computeLocalCitations</a></li><li><a href="global.html#contradictionList">contradictionList</a></li><li><a href="global.html#countBy">countBy</a></li><li><a href="global.html#countWorks">countWorks</a></li><li><a href="global.html#countryCollaboration">countryCollaboration</a></li><li><a href="global.html#countryOf">countryOf</a></li><li><a href="global.html#countryTable">countryTable</a></li><li><a href="global.html#crc32">crc32</a></li><li><a href="global.html#crossClusterTies">crossClusterTies</a></li><li><a href="global.html#degree">degree</a></li><li><a href="global.html#describeSearch">describeSearch</a></li><li><a href="global.html#descriptives">descriptives</a></li><li><a href="global.html#detectDelimiter">detectDelimiter</a></li><li><a href="global.html#detectFormat">detectFormat</a></li><li><a href="global.html#diceSimilarity">diceSimilarity</a></li><li><a href="global.html#documentTable">documentTable</a></li><li><a href="global.html#docxSections">docxSections</a></li><li><a href="global.html#docxTable">docxTable</a></li><li><a href="global.html#edgeList">edgeList</a></li><li><a href="global.html#eigenvector">eigenvector</a></li><li><a href="global.html#encodeTiff">encodeTiff</a></li><li><a href="global.html#factorialAnalysis">factorialAnalysis</a></li><li><a href="global.html#fairTopN">fairTopN</a></li><li><a href="global.html#fetchWorks">fetchWorks</a></li><li><a href="global.html#fieldCompleteness">fieldCompleteness</a></li><li><a href="global.html#fieldCoverage">fieldCoverage</a></li><li><a href="global.html#finalCodes">finalCodes</a></li><li><a href="global.html#flagFrom">flagFrom</a></li><li><a href="global.html#forceLayout">forceLayout</a></li><li><a href="global.html#fromProject">fromProject</a></li><li><a href="global.html#fromTags">fromTags</a></li><li><a href="global.html#gIndex">gIndex</a></li><li><a href="global.html#groupBy">groupBy</a></li><li><a href="global.html#guideChecklist">guideChecklist</a></li><li><a href="global.html#guideRoute">guideRoute</a></li><li><a href="global.html#hIndex">hIndex</a></li><li><a href="global.html#harmonicCloseness">harmonicCloseness</a></li><li><a href="global.html#harmonizeDocType">harmonizeDocType</a></li><li><a href="global.html#historiograph">historiograph</a></li><li><a href="global.html#impactFactors">impactFactors</a></li><li><a href="global.html#institutionOf">institutionOf</a></li><li><a href="global.html#isGuidePage">isGuidePage</a></li><li><a href="global.html#isRetracted">isRetracted</a></li><li><a href="global.html#itemsPerDoc">itemsPerDoc</a></li><li><a href="global.html#k2kChecklist">k2kChecklist</a></li><li><a href="global.html#k2kMethodsText">k2kMethodsText</a></li><li><a href="global.html#kappaWords">kappaWords</a></li><li><a href="global.html#kendallTauB">kendallTauB</a></li><li><a href="global.html#keywordByCode">keywordByCode</a></li><li><a href="global.html#keywordTable">keywordTable</a></li><li><a href="global.html#leiden">leiden</a></li><li><a href="global.html#linearFit">linearFit</a></li><li><a href="global.html#lotka">lotka</a></li><li><a href="global.html#makeRecord">makeRecord</a></li><li><a href="global.html#makeSlices">makeSlices</a></li><li><a href="global.html#mapName">mapName</a></li><li><a href="global.html#matchCoded">matchCoded</a></li><li><a href="global.html#mean">mean</a></li><li><a href="global.html#median">median</a></li><li><a href="global.html#mergeRecords">mergeRecords</a></li><li><a href="global.html#mergedExport">mergedExport</a></li><li><a href="global.html#methodsParagraphs">methodsParagraphs</a></li><li><a href="global.html#methodsPrompt">methodsPrompt</a></li><li><a href="global.html#methodsText">methodsText</a></li><li><a href="global.html#nmi">nmi</a></li><li><a href="global.html#normaliseValues">normaliseValues</a></li><li><a href="global.html#normalize">normalize</a></li><li><a href="global.html#normalizeAuthor">normalizeAuthor</a></li><li><a href="global.html#normalizeDoi">normalizeDoi</a></li><li><a href="global.html#normalizeText">normalizeText</a></li><li><a href="global.html#pageLinks">pageLinks</a></li><li><a href="global.html#pagerank">pagerank</a></li><li><a href="global.html#parseBibtex">parseBibtex</a></li><li><a href="global.html#parseBibtexEntries">parseBibtexEntries</a></li><li><a href="global.html#parseCoded">parseCoded</a></li><li><a href="global.html#parseCsv">parseCsv</a></li><li><a href="global.html#parseCsvRows">parseCsvRows</a></li><li><a href="global.html#parseDimensionsCsv">parseDimensionsCsv</a></li><li><a href="global.html#parseFile">parseFile</a></li><li><a href="global.html#parseInline">parseInline</a></li><li><a href="global.html#parseLensCsv">parseLensCsv</a></li><li><a href="global.html#parseMarkdown">parseMarkdown</a></li><li><a href="global.html#parseOpenAlexCsv">parseOpenAlexCsv</a></li><li><a href="global.html#parseOpenAlexJson">parseOpenAlexJson</a></li><li><a href="global.html#parsePolicyFile">parsePolicyFile</a></li><li><a href="global.html#parsePolicyTable">parsePolicyTable</a></li><li><a href="global.html#parsePubmed">parsePubmed</a></li><li><a href="global.html#parseReference">parseReference</a></li><li><a href="global.html#parseScopusCsv">parseScopusCsv</a></li><li><a href="global.html#parseWosPlain">parseWosPlain</a></li><li><a href="global.html#parseWosTab">parseWosTab</a></li><li><a href="global.html#pearson">pearson</a></li><li><a href="global.html#pendingVariants">pendingVariants</a></li><li><a href="global.html#periods">periods</a></li><li><a href="global.html#pngWithDpi">pngWithDpi</a></li><li><a href="global.html#policyScope">policyScope</a></li><li><a href="global.html#positionVsCitations">positionVsCitations</a></li><li><a href="global.html#prismaCounts">prismaCounts</a></li><li><a href="global.html#prismaSvg">prismaSvg</a></li><li><a href="global.html#qualityOf">qualityOf</a></li><li><a href="global.html#quantile">quantile</a></li><li><a href="global.html#ranks">ranks</a></li><li><a href="global.html#referenceKeys">referenceKeys</a></li><li><a href="global.html#referenceString">referenceString</a></li><li><a href="global.html#reportHtml">reportHtml</a></li><li><a href="global.html#resetUids">resetUids</a></li><li><a href="global.html#resolveLink">resolveLink</a></li><li><a href="global.html#resolvePolicy">resolvePolicy</a></li><li><a href="global.html#resolveReferences">resolveReferences</a></li><li><a href="global.html#risingAuthors">risingAuthors</a></li><li><a href="global.html#rng">rng</a></li><li><a href="global.html#round">round</a></li><li><a href="global.html#scoreActors">scoreActors</a></li><li><a href="global.html#searchTermCheck">searchTermCheck</a></li><li><a href="global.html#sectorOf">sectorOf</a></li><li><a href="global.html#selectionMeasures">selectionMeasures</a></li><li><a href="global.html#shapePoints">shapePoints</a></li><li><a href="global.html#shortLabel">shortLabel</a></li><li><a href="global.html#shuffle">shuffle</a></li><li><a href="global.html#slug">slug</a></li><li><a href="global.html#sourceSensitivity">sourceSensitivity</a></li><li><a href="global.html#sourceTable">sourceTable</a></li><li><a href="global.html#spearman">spearman</a></li><li><a href="global.html#splitList">splitList</a></li><li><a href="global.html#splitScopusAuthors">splitScopusAuthors</a></li><li><a href="global.html#splitScopusReferences">splitScopusReferences</a></li><li><a href="global.html#strength">strength</a></li><li><a href="global.html#stripAccents">stripAccents</a></li><li><a href="global.html#structuralHoles">structuralHoles</a></li><li><a href="global.html#subgraph">subgraph</a></li><li><a href="global.html#suggestAuthorMerges">suggestAuthorMerges</a></li><li><a href="global.html#suggestCuts">suggestCuts</a></li><li><a href="global.html#suggestMerges">suggestMerges</a></li><li><a href="global.html#sum">sum</a></li><li><a href="global.html#symmetricEigen">symmetricEigen</a></li><li><a href="global.html#tableCsv">tableCsv</a></li><li><a href="global.html#thematicEvolution">thematicEvolution</a></li><li><a href="global.html#thesaurusCoverage">thesaurusCoverage</a></li><li><a href="global.html#thinNodes">thinNodes</a></li><li><a href="global.html#thresholdEffect">thresholdEffect</a></li><li><a href="global.html#thresholdSensitivity">thresholdSensitivity</a></li><li><a href="global.html#thresholdWhereCapStops">thresholdWhereCapStops</a></li><li><a href="global.html#tidyKeyword">tidyKeyword</a></li><li><a href="global.html#toCsv">toCsv</a></li><li><a href="global.html#toGexf">toGexf</a></li><li><a href="global.html#toInt">toInt</a></li><li><a href="global.html#toProject">toProject</a></li><li><a href="global.html#toSettings">toSettings</a></li><li><a href="global.html#toVosviewer">toVosviewer</a></li><li><a href="global.html#trigrams">trigrams</a></li><li><a href="global.html#uniq">uniq</a></li><li><a href="global.html#variantKey">variantKey</a></li><li><a href="global.html#vosSimilarity">vosSimilarity</a></li><li><a href="global.html#wardClusters">wardClusters</a></li><li><a href="global.html#weightedImpact">weightedImpact</a></li><li><a href="global.html#weightedImpactBoth">weightedImpactBoth</a></li><li><a href="global.html#worksToText">worksToText</a></li><li><a href="global.html#worksUrl">worksUrl</a></li><li><a href="global.html#xlsxTable">xlsxTable</a></li><li><a href="global.html#yearMismatches">yearMismatches</a></li><li><a href="global.html#zip">zip</a></li></ul>
+</nav>
+
+<br class="clear">
+
+<footer>
+    Documentation generated by <a href="https://github.com/jsdoc/jsdoc">JSDoc 4.0.5</a>
+</footer>
+
+<script> prettyPrint(); </script>
+<script src="scripts/linenumber.js"> </script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+The R package bibliovalor bundles the BiblioVALOR application in inst/app.
+
+BiblioVALOR: (C) 2026 Anh-Duc Hoang, MIT License (see LICENSE).
+
+inst/app/vendor/world-atlas: world-atlas by Mike Bostock, ISC License,
+  https://github.com/topojson/world-atlas. The map outlines come from
+  Natural Earth 1:110m, which is in the public domain.
