@@ -2,7 +2,7 @@
 
 If you use BiblioVALOR in your research, please cite the software. The app's footer gives the short form:
 
-> Please cite: A.-D. Hoang. (2027) The BiblioVALOR Package.
+> Please cite: A.-D. Hoang. (2026) The BiblioVALOR Package.
 
 > **Placeholders.** The items marked `[TO BE ADDED: …]` on this page are not available yet. They will be filled in when the archived release and the method paper exist.
 
@@ -10,15 +10,15 @@ If you use BiblioVALOR in your research, please cite the software. The app's foo
 
 APA 7:
 
-Hoang, A.-D. (2027). *The BiblioVALOR package* (Version 0.2.1) [Computer software]. [TO BE ADDED: Zenodo DOI]. https://github.com/anhduchoang/BiblioVALOR
+Hoang, A.-D. (2026). *The BiblioVALOR package* (Version 0.2.1) [Computer software]. [TO BE ADDED: Zenodo DOI]. https://github.com/anhduchoang/BiblioVALOR
 
 BibTeX:
 
 ```bibtex
-@software{hoang_bibliovalor_2027,
+@software{hoang_bibliovalor_2026,
   author  = {Hoang, Anh-Duc},
   title   = {The {BiblioVALOR} Package},
-  year    = {2027},
+  year    = {2026},
   version = {0.2.1},
   doi     = {[TO BE ADDED: Zenodo DOI]},
   url     = {https://github.com/anhduchoang/BiblioVALOR},

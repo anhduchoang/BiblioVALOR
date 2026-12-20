@@ -11,7 +11,7 @@ const NORM_NAMES = { association: 'association strength', cosine: 'cosine simila
 const UNIT_NAMES = { documents: 'documents', authors: 'authors', sources: 'sources' };
 
 export const REFERENCES = {
-  hoang2027: 'Hoang, A.-D. (2027). The BiblioVALOR package [Computer software].',
+  hoangSoftware: 'Hoang, A.-D. (2026). The BiblioVALOR package [Computer software].',
   hoang2025: 'Hoang, A.-D. (2025). Evaluating bibliometrics reviews: A practical guide for peer review and critical reading. Evaluation Review, 49(6), 1074–1102. https://doi.org/10.1177/0193841X251336839',
   aria2017: 'Aria, M., & Cuccurullo, C. (2017). bibliometrix: An R-tool for comprehensive science mapping analysis. Journal of Informetrics, 11(4), 959–975. https://doi.org/10.1016/j.joi.2017.08.007',
   page2021: 'Page, M. J., McKenzie, J. E., Bossuyt, P. M., et al. (2021). The PRISMA 2020 statement: An updated guideline for reporting systematic reviews. BMJ, 372, n71. https://doi.org/10.1136/bmj.n71',
@@ -43,7 +43,7 @@ const list = (a) => (a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} a
  * Returns { sections: [{title, paragraphs}], references: [string] }
  */
 export function buildMethods(ctx) {
-  const cite = new Set(['hoang2027', 'aria2017']);
+  const cite = new Set(['hoangSoftware', 'aria2017']);
   const n = ctx.notes || {};
   const visited = new Set(ctx.visited || []);
   const st = ctx.settings || {};
@@ -173,7 +173,7 @@ export function buildMethods(ctx) {
 
   // 5. Software, reporting and data
   cite.add('hoang2025');
-  const p5 = [`The analysis was carried out with BiblioVALOR version ${APP_VERSION} (Hoang, 2027), an independent browser application whose design learns from bibliometrix and Biblioshiny (Aria & Cuccurullo, 2017). Reporting followed the VALOR framework for verification, alignment, logging, overview and reproducibility (Hoang, 2025).`];
+  const p5 = [`The analysis was carried out with BiblioVALOR version ${APP_VERSION} (Hoang, 2026), an independent browser application whose design learns from bibliometrix and Biblioshiny (Aria & Cuccurullo, 2017). Reporting followed the VALOR framework for verification, alignment, logging, overview and reproducibility (Hoang, 2025).`];
   if (has(n.toolsUsed)) p5.push(end(n.toolsUsed));
   if (has(n.dataAvailability)) p5.push(end(n.dataAvailability));
   sections.push({ title: 'Software and data availability', paragraphs: [p5.join(' ')] });

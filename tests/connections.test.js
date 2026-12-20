@@ -127,7 +127,7 @@ test('methods text follows what was done, and the guide checklist reacts to note
   assert.match(text, /document types: article \(peer-reviewed work only; 5 removed\)/);
   assert.match(text, /Bibliographic coupling \(Kessler, 1963\)/);
   assert.match(text, /3 clusters with modularity 0\.412/);
-  assert.match(text, /BiblioVALOR version 0\.2\.1 \(Hoang, 2027\)/);
+  assert.match(text, /BiblioVALOR version 0\.2\.1 \(Hoang, 2026\)/);
   assert.match(text, /VALOR framework .*\(Hoang, 2025\)/);
   assert.ok(m.references.some((r) => r.startsWith('Kessler')));
   assert.ok(!/Callon/.test(text), 'thematic map not opened, so not described');

@@ -12,7 +12,7 @@ export function viewAbout() {
     ),
     card('User guide and citation',
       h('p', {}, 'The user guide explains every screen and function step by step, with examples from the open sample. ', h('a', { href: '#guide' }, 'Open the user guide'), '. Each screen also has a Help link to its page.'),
-      h('p', {}, 'Please cite: A.-D. Hoang. (2027) The BiblioVALOR Package. ', h('a', { href: '#guide/how-to-cite' }, 'How to cite BiblioVALOR'), ' gives the full reference and the methods to cite with it.'),
+      h('p', {}, 'Please cite: A.-D. Hoang. (2026) The BiblioVALOR Package. ', h('a', { href: '#guide/how-to-cite' }, 'How to cite BiblioVALOR'), ' gives the full reference and the methods to cite with it.'),
     ),
     card('Acknowledgements',
       h('p', {}, 'BiblioVALOR is an independent implementation. Its design learns from bibliometrix and Biblioshiny, and we acknowledge them as its basis. It does not use or copy their code and is not affiliated with their authors.'),
