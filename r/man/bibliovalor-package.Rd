@@ -32,10 +32,5 @@ Useful links:
 \author{
 \strong{Maintainer}: Anh-Duc Hoang \email{duchoang@viasm.edu.vn} (\href{https://orcid.org/0000-0002-0862-6724}{ORCID}) [copyright holder]
 
-Other contributors:
-\itemize{
-  \item Mike Bostock (world-atlas map files in inst/app/vendor) [copyright holder]
-}
-
 }
 \keyword{internal}

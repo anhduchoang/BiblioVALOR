@@ -5,9 +5,7 @@ Version: 0.2.1
 Authors@R: c(
     person("Anh-Duc", "Hoang", email = "duchoang@viasm.edu.vn",
            role = c("aut", "cre", "cph"),
-           comment = c(ORCID = "0000-0002-0862-6724")),
-    person("Mike", "Bostock", role = "cph",
-           comment = "world-atlas map files in inst/app/vendor"))
+           comment = c(ORCID = "0000-0002-0862-6724")))
 Description: Runs 'BiblioVALOR', an open application for bibliometric
     data cleaning, analysis and interpretation, on the user's own computer.
     It imports and merges 'Web of Science', 'Scopus', 'OpenAlex' and other
@@ -22,6 +20,7 @@ Description: Runs 'BiblioVALOR', an open application for bibliometric
     this package bundles it and serves it locally, so no data leave the
     computer.
 License: MIT + file LICENSE
+Copyright: See file inst/COPYRIGHTS.
 URL: https://github.com/anhduchoang/BiblioVALOR,
     https://anhduchoang.github.io/BiblioVALOR/
 BugReports: https://github.com/anhduchoang/BiblioVALOR/issues
