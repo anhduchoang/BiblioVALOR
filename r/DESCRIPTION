@@ -1,6 +1,6 @@
 Package: bibliovalor
 Type: Package
-Title: BiblioVALOR: Bibliometric Cleaning, Analysis, Interpretation, and Validation in the Browser
+Title: Bibliometric Cleaning, Analysis, Interpretation, and Validation in the Browser
 Version: 0.2.1
 Authors@R: c(
     person("Anh-Duc", "Hoang", email = "duchoang@viasm.edu.vn",
