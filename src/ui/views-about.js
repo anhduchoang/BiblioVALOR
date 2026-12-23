@@ -13,7 +13,7 @@ export function viewAbout() {
     ),
     card('User guide and citation',
       h('p', {}, 'The user guide explains every screen and function step by step, with examples from the open sample. ', h('a', { href: '#guide' }, 'Open the user guide'), '. Each screen also has a Help link to its page.'),
-      h('p', {}, 'Please cite: A.-D. Hoang. (2026). BiblioVALOR: Bibliometric Data Cleaning, Analysis, and Interpretation with Built-In Validation in the Web Browser. arXiv:2612.34500. ', h('a', { href: 'https://doi.org/10.48550/arXiv.2612.34500', target: '_blank', rel: 'noopener' }, 'https://doi.org/10.48550/arXiv.2612.34500'), ' ', h('a', { href: '#guide/how-to-cite' }, 'How to cite BiblioVALOR'), ' gives the full reference, the software record and the methods to cite with it.'),
+      h('p', {}, 'Please cite: Hoang, A. D. (2026). BiblioVALOR: Bibliometric Data Cleaning, Analysis, and Interpretation with Built-In Validation in the Web Browser. arXiv. ', h('a', { href: 'https://doi.org/10.48550/arXiv.2612.34500', target: '_blank', rel: 'noopener' }, 'https://doi.org/10.48550/arXiv.2612.34500'), ' ', h('a', { href: '#guide/how-to-cite' }, 'How to cite BiblioVALOR'), ' gives the full reference, the software record and the methods to cite with it.'),
     ),
     card('Acknowledgements',
       h('p', {}, 'BiblioVALOR is an independent implementation. Its design learns from bibliometrix and Biblioshiny, and we acknowledge them as its basis. It does not use or copy their code and is not affiliated with their authors.'),

@@ -46,7 +46,7 @@ test('guide: the weighted impact page says it is a new method under discussion',
 
 test('guide: how to cite keeps the footer line and marks the missing items', () => {
   const t = read('how-to-cite');
-  assert.ok(t.includes('A.-D. Hoang. (2026). BiblioVALOR: Bibliometric Data Cleaning, Analysis, and Interpretation with Built-In Validation in the Web Browser. arXiv:2612.34500.'));
+  assert.ok(t.includes('Hoang, A. D. (2026). BiblioVALOR: Bibliometric Data Cleaning, Analysis, and Interpretation with Built-In Validation in the Web Browser. arXiv. https://doi.org/10.48550/arXiv.2612.34500'));
   assert.ok(t.includes('https://doi.org/10.48550/arXiv.2612.34500'), 'arXiv paper DOI');
   assert.ok(!t.includes('TO BE ADDED'), 'no placeholders left');
   assert.ok(!t.includes('[TO BE ADDED: Zenodo DOI'), 'Zenodo DOI filled in');

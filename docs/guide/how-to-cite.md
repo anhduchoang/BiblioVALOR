@@ -2,15 +2,15 @@
 
 If you use BiblioVALOR in your research, please cite the paper that describes it. The app's footer gives the short form:
 
-> Please cite: A.-D. Hoang. (2026). BiblioVALOR: Bibliometric Data Cleaning, Analysis, and Interpretation with Built-In Validation in the Web Browser. arXiv:2612.34500.
+> Please cite: Hoang, A. D. (2026). BiblioVALOR: Bibliometric Data Cleaning, Analysis, and Interpretation with Built-In Validation in the Web Browser. arXiv. https://doi.org/10.48550/arXiv.2612.34500
 
-In this guide, the software is cited as Hoang (2026a), the validation dataset as Hoang (2026b) and the paper as Hoang (2026c), so that the three works by the same author in the same year can be told apart.
+In this guide and in the paper, the software is cited as Hoang (2026a) and the validation dataset as Hoang (2026b), so that the two works by the same author in the same year can be told apart.
 
 ## Suggested citation: the paper
 
 The design and the validation layer of BiblioVALOR, and the weighted impact analysis, are described in:
 
-Hoang, A.-D. (2026c). BiblioVALOR: Bibliometric Data Cleaning, Analysis, and Interpretation with Built-In Validation in the Web Browser. arXiv preprint arXiv:2612.34500. https://doi.org/10.48550/arXiv.2612.34500
+Hoang, A. D. (2026). BiblioVALOR: Bibliometric Data Cleaning, Analysis, and Interpretation with Built-In Validation in the Web Browser. arXiv. https://doi.org/10.48550/arXiv.2612.34500
 
 BibTeX:
 
