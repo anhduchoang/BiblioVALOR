@@ -26,6 +26,8 @@ Anh-Duc Hoang. (2026a). anhduchoang/BiblioVALOR: BiblioVALOR Software for Biblio
 
 Hoang, A.-D. (2026b). Research on Study of artificial intelligence (AI) and mathematical problem solving. [Dataset]. Zenodo. https://doi.org/10.5281/zenodo.25433280
 
+Hoang, A.-D. (2026c). *BiblioVALOR: Bibliometric Data Cleaning, Analysis, and Interpretation with Built-In Validation in the Web Browser*. arXiv preprint arXiv:2612.34500. https://doi.org/10.48550/arXiv.2612.34500
+
 Hoang, A.-D., & Hoang, G. Q.-A. (2026). *Data for the project “A typology for the bibliometric tracing of epistemic change, illustrated with two episodes from educational research”* [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25093069
 
 Hoang, A-D., & Hoang, G. Q-A. (Under review). *What kind of change do we measure? A typology for the bibliometric tracing of epistemic change, illustrated with two episodes from educational research* [Manuscript under review].

@@ -28,7 +28,7 @@ export function viewProject(go) {
     h('img', { class: 'logo', src: 'assets/logo.png', alt: 'BiblioVALOR logo', width: 640, height: 450 }),
     h('h2', {}, 'Project'),
     h('p', { class: 'lede' }, 'BiblioVALOR helps you run a bibliometric analysis and check whether its findings hold. Everything runs in your browser: uploaded files are not stored on external servers.'),
-    h('p', {}, 'Please cite: A.-D. Hoang. (2026) The BiblioVALOR Package. ', h('a', { href: '#guide/how-to-cite' }, 'How to cite BiblioVALOR'), ' gives the full reference and the methods to cite with it.'),
+    h('p', {}, 'Please cite: A.-D. Hoang. (2026). BiblioVALOR: Bibliometric Data Cleaning, Analysis, and Interpretation with Built-In Validation in the Web Browser. arXiv:2612.34500. ', h('a', { href: 'https://doi.org/10.48550/arXiv.2612.34500', target: '_blank', rel: 'noopener' }, 'https://doi.org/10.48550/arXiv.2612.34500'), ' ', h('a', { href: '#guide/how-to-cite' }, 'How to cite BiblioVALOR'), ' gives the full reference, the software record and the methods to cite with it.'),
     card('About this review',
       field('Title', textInput(p.title, (v) => { p.title = v; store.save(); }, { placeholder: 'For example: Teacher noticing research, 2000–2025' })),
       field('Research questions', h('textarea', { rows: 3, onchange: (e) => { p.questions = e.target.value; store.save(); } }, p.questions || ''), 'The report repeats them so each result can be read against a question.'),

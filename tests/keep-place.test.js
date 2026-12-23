@@ -67,7 +67,7 @@ test('start: a bare address opens the Project screen, whatever was saved', () =>
 test('project: the Project screen says how to cite BiblioVALOR', async () => {
   const vd = await import('../src/ui/views-data.js');
   const text = vd.viewProject(() => {}).textContent;
-  assert.ok(text.includes('Please cite: A.-D. Hoang. (2026) The BiblioVALOR Package. How to cite BiblioVALOR gives the full reference and the methods to cite with it.'));
+  assert.ok(text.includes('Please cite: A.-D. Hoang. (2026). BiblioVALOR: Bibliometric Data Cleaning, Analysis, and Interpretation with Built-In Validation in the Web Browser. arXiv:2612.34500. https://doi.org/10.48550/arXiv.2612.34500 How to cite BiblioVALOR gives the full reference, the software record and the methods to cite with it.'));
 });
 
 test('samples: trying the open sample replaces the synthetic one instead of adding to it', async () => {

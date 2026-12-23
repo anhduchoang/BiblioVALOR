@@ -1,12 +1,33 @@
 # How to cite BiblioVALOR
 
-If you use BiblioVALOR in your research, please cite the software. The app's footer gives the short form:
+If you use BiblioVALOR in your research, please cite the paper that describes it. The app's footer gives the short form:
 
-> Please cite: A.-D. Hoang. (2026) The BiblioVALOR Package.
+> Please cite: A.-D. Hoang. (2026). BiblioVALOR: Bibliometric Data Cleaning, Analysis, and Interpretation with Built-In Validation in the Web Browser. arXiv:2612.34500.
 
-In this guide and in the method paper, the software is cited as Hoang (2026a) and the validation dataset as Hoang (2026b), so that the two works by the same author in the same year can be told apart.
+In this guide, the software is cited as Hoang (2026a), the validation dataset as Hoang (2026b) and the paper as Hoang (2026c), so that the three works by the same author in the same year can be told apart.
 
-> **Placeholder.** The item marked `[TO BE ADDED: …]` on this page is not available yet. It will be filled in when the method paper has been published.
+## Suggested citation: the paper
+
+The design and the validation layer of BiblioVALOR, and the weighted impact analysis, are described in:
+
+Hoang, A.-D. (2026c). BiblioVALOR: Bibliometric Data Cleaning, Analysis, and Interpretation with Built-In Validation in the Web Browser. arXiv preprint arXiv:2612.34500. https://doi.org/10.48550/arXiv.2612.34500
+
+BibTeX:
+
+```bibtex
+@misc{hoang_bibliovalor_arxiv_2026,
+  author        = {Hoang, Anh-Duc},
+  title         = {{BiblioVALOR}: Bibliometric Data Cleaning, Analysis, and Interpretation with Built-In Validation in the Web Browser},
+  year          = {2026},
+  eprint        = {2612.34500},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.DL},
+  doi           = {10.48550/arXiv.2612.34500},
+  url           = {https://arxiv.org/abs/2612.34500}
+}
+```
+
+Cite the paper when you use or discuss BiblioVALOR or its methods (for example the validation checks or the weighted impact analysis), and the software record below when you report results made with a specific version. Citing both is best.
 
 ## The software
 
@@ -38,15 +59,8 @@ The Zenodo record archives the release; its DOI is https://doi.org/10.5281/zenod
 | Source code (GitHub repository) | https://github.com/anhduchoang/BiblioVALOR |
 | Live site (GitHub Pages) | https://anhduchoang.github.io/BiblioVALOR/ |
 | Archived release (Zenodo) | https://doi.org/10.5281/zenodo.25437071 |
+| Paper (arXiv) | https://arxiv.org/abs/2612.34500 |
 | This user guide | `docs/guide/` in the repository, and the Guide link in the app; https://anhduchoang.github.io/BiblioVALOR/#guide |
-
-## The method paper
-
-The design and the validation layer of BiblioVALOR, and the weighted impact analysis, are described in:
-
-[TO BE ADDED: method paper citation (planned for the Journal of Statistical Software)]
-
-Cite the method paper when you use or discuss the methods (for example the validation checks or the weighted impact analysis), and the software when you report results made with it. Citing both is best.
 
 ## Methods the app builds on
 

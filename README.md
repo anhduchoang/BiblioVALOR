@@ -10,7 +10,7 @@ It runs entirely in the browser and works offline. Uploaded files are not stored
 
 ## User guide
 
-The user guide explains every screen and function step by step, with worked examples from the open sample. Start at [docs/guide/index.md](docs/guide/index.md). Inside the app, the **Guide** link in the header opens the same pages, and each screen has a **Help** link to its own page. How to cite BiblioVALOR is in [docs/guide/how-to-cite.md](docs/guide/how-to-cite.md).
+The user guide explains every screen and function step by step, with worked examples from the open sample. Start at [docs/guide/index.md](docs/guide/index.md). Inside the app, the **Guide** link in the header opens the same pages, and each screen has a **Help** link to its own page. How to cite BiblioVALOR is in [docs/guide/how-to-cite.md](docs/guide/how-to-cite.md). The paper describing it is on arXiv: Hoang, A.-D. (2026). BiblioVALOR: Bibliometric Data Cleaning, Analysis, and Interpretation with Built-In Validation in the Web Browser. arXiv:2612.34500. https://doi.org/10.48550/arXiv.2612.34500
 
 ## What it does
 
@@ -148,4 +148,6 @@ Map outlines come from Natural Earth 1:110m (public domain) through world-atlas 
 
 ⓒ 2026 Anh-Duc Hoang. Released under the MIT License; see `LICENSE`.
 
-Archived release on Zenodo: https://doi.org/10.5281/zenodo.25437071. Please cite: Anh-Duc Hoang. (2026). anhduchoang/BiblioVALOR: BiblioVALOR Software for Bibliometrics data cleaning, analysis, and interpretations (Version Bibliometrics) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25437071
+Please cite the paper: Hoang, A.-D. (2026). BiblioVALOR: Bibliometric Data Cleaning, Analysis, and Interpretation with Built-In Validation in the Web Browser. arXiv preprint arXiv:2612.34500. https://doi.org/10.48550/arXiv.2612.34500
+
+Archived release on Zenodo: https://doi.org/10.5281/zenodo.25437071. To cite the software itself: Anh-Duc Hoang. (2026). anhduchoang/BiblioVALOR: BiblioVALOR Software for Bibliometrics data cleaning, analysis, and interpretations (Version Bibliometrics) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25437071

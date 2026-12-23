@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use BiblioVALOR, please cite it as below."
+message: "If you use BiblioVALOR, please cite the paper below (preferred-citation). The software record is given above it."
 title: "anhduchoang/BiblioVALOR: BiblioVALOR Software for Bibliometrics data cleaning, analysis, and interpretations"
 type: software
 authors:
@@ -11,3 +11,18 @@ doi: 10.5281/zenodo.25437071
 license: MIT
 repository-code: "https://github.com/anhduchoang/BiblioVALOR"
 url: "https://anhduchoang.github.io/BiblioVALOR/"
+preferred-citation:
+  type: article
+  title: "BiblioVALOR: Bibliometric Data Cleaning, Analysis, and Interpretation with Built-In Validation in the Web Browser"
+  authors:
+    - family-names: Hoang
+      given-names: Anh-Duc
+      orcid: "https://orcid.org/0000-0002-0862-6724"
+  year: 2026
+  doi: 10.48550/arXiv.2612.34500
+  url: "https://arxiv.org/abs/2612.34500"
+  repository: arXiv
+  identifiers:
+    - type: other
+      value: "arXiv:2612.34500"
+      description: arXiv identifier
