@@ -17,7 +17,7 @@ BibTeX:
 ```bibtex
 @misc{hoang_bibliovalor_arxiv_2026,
   author        = {Hoang, Anh-Duc},
-  title         = {{BiblioVALOR}: Bibliometric Data Cleaning, Analysis, and Interpretation with Built-In Validation in the Web Browser},
+  title         = "{BiblioVALOR}: Bibliometric Data Cleaning, Analysis, and Interpretation with Built-In Validation in the Web Browser",
   year          = {2026},
   eprint        = {2612.34500},
   archivePrefix = {arXiv},
