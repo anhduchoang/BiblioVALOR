@@ -136,7 +136,7 @@ docs/                 method notes, the user guide (docs/guide/) and the API hel
 
 ## Acknowledgement
 
-BiblioVALOR is an independent implementation. Its design learns from bibliometrix and Biblioshiny, which we acknowledge as its basis. It does not use or copy their code and is not affiliated with their authors.
+BiblioVALOR is an independent implementation, co-developed by Anh-Duc Hoang and Claude. Its design learns from bibliometrix and Biblioshiny, which we acknowledge as its basis. It does not use or copy their code and is not affiliated with their authors.
 
 Aria, M., & Cuccurullo, C. (2017). bibliometrix: An R-tool for comprehensive science mapping analysis. *Journal of Informetrics, 11*(4), 959–975. https://doi.org/10.1016/j.joi.2017.08.007
 

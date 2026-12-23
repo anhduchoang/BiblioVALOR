@@ -74,4 +74,4 @@ The menu on the left follows the order of a bibliometric review. Most people go 
 
 ## Where BiblioVALOR comes from
 
-BiblioVALOR is an independent implementation. Its design learns from bibliometrix and Biblioshiny (Aria & Cuccurullo, 2017), which it acknowledges as its basis, but it does not use or copy their code. Its validation layer follows the VALOR framework (Verification, Alignment, Logging, Overview, Reproducibility) for reading bibliometric reviews (Hoang, 2025). See [How to cite](how-to-cite.md) and [References](references.md).
+BiblioVALOR is an independent implementation, co-developed by Anh-Duc Hoang and Claude. Its design learns from bibliometrix and Biblioshiny (Aria & Cuccurullo, 2017), which it acknowledges as its basis, but it does not use or copy their code. Its validation layer follows the VALOR framework (Verification, Alignment, Logging, Overview, Reproducibility) for reading bibliometric reviews (Hoang, 2025). See [How to cite](how-to-cite.md) and [References](references.md).
