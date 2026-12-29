@@ -5,6 +5,7 @@ import { parseCsv } from '../csv.js';
 import { splitList, toInt } from '../util.js';
 
 function pick(rec, candidates) {
+  for (const c of candidates) if (rec[c] !== undefined && rec[c] !== '') return rec[c];
   const keys = Object.keys(rec);
   for (const c of candidates) {
     const k = keys.find((x) => x.toLowerCase() === c.toLowerCase());
@@ -98,23 +99,33 @@ function shortOpenAlexId(s) {
  * @param {*} [file='']
  */
 export function parseOpenAlexCsv(text, file = '') {
-  const { records } = parseCsv(text, { delimiter: ',' });
+  // Two layouts: the older API-style columns (display_name, publication_year, ...) and the
+  // openalex.org website export, which uses labels (Title, Author, Year, Cites, Work ID, ...).
+  // Either can come back from a spreadsheet saved with semicolons, so the delimiter is detected.
+  const { header, records: rows } = parseCsv(text);
+  // Look each column up once by its lower-case name; a large export has thousands of rows.
+  const lowerKeys = header.map((h) => h.toLowerCase());
+  const records = rows.map((row) => {
+    const o = {};
+    header.forEach((h, i) => (o[lowerKeys[i]] = row[h]));
+    return o;
+  });
   const multi = (s) => splitList(s, /\|/);
   return records.map((r) => {
-    const authors = multi(pick(r, ['authorships.author.display_name', 'author_names', 'authors']));
+    const authors = multi(pick(r, ['authorships.author.display_name', 'author_names', 'authors', 'author']));
     const rec = makeRecord(
       {
         title: pick(r, ['display_name', 'title']),
         authors,
-        year: toInt(pick(r, ['publication_year'])),
-        source: pick(r, ['primary_location.source.display_name', 'host_venue.display_name', 'source_display_name']),
+        year: toInt(pick(r, ['publication_year', 'year'])) ?? toInt(String(pick(r, ['publication_date', 'date'])).slice(0, 4)),
+        source: pick(r, ['primary_location.source.display_name', 'host_venue.display_name', 'source_display_name', 'source']),
         doi: pick(r, ['doi']),
         abstract: pick(r, ['abstract']),
-        authorKeywords: multi(pick(r, ['keywords.display_name', 'keywords'])),
-        indexKeywords: multi(pick(r, ['topics.display_name', 'concepts.display_name'])),
-        references: multi(pick(r, ['referenced_works'])).map(shortOpenAlexId).filter(Boolean),
-        tc: toInt(pick(r, ['cited_by_count'])) ?? 0,
-        affiliations: multi(pick(r, ['authorships.institutions.display_name', 'authorships.raw_affiliation_strings'])),
+        authorKeywords: multi(pick(r, ['keywords.display_name', 'keywords', 'keyword'])),
+        indexKeywords: multi(pick(r, ['topics.display_name', 'concepts.display_name', 'topic', 'concept'])),
+        references: multi(pick(r, ['referenced_works', 'cites'])).map(shortOpenAlexId).filter(Boolean),
+        tc: toInt(pick(r, ['cited_by_count', 'citation count'])) ?? 0,
+        affiliations: multi(pick(r, ['authorships.institutions.display_name', 'authorships.raw_affiliation_strings', 'institution'])),
         docType: pick(r, ['type']),
         language: pick(r, ['language']),
         volume: pick(r, ['biblio.volume']),
@@ -124,9 +135,9 @@ export function parseOpenAlexCsv(text, file = '') {
       'OpenAlex',
       file,
     );
-    const countries = multi(pick(r, ['authorships.countries']));
+    const countries = multi(pick(r, ['authorships.countries', 'country'])).map(countryName);
     if (countries.length && !rec.countries.length) rec.countries = [...new Set(countries)];
-    rec.extId = shortOpenAlexId(pick(r, ['id']));
+    rec.extId = shortOpenAlexId(pick(r, ['id', 'work id']));
     return rec;
   });
 }

@@ -34,7 +34,7 @@ To take a file out, press **Remove** on its card.
 | PubMed | MEDLINE (.nbib or .txt) | Save › Format: PubMed (MEDLINE) | Author keywords, MeSH terms, affiliations; no citation counts or references |
 | Lens.org | CSV | Export › CSV with references | Keywords, MeSH or fields of study, references, affiliations, citations |
 | Dimensions | CSV | Export › Bibliographic mapping or full CSV | Fields of research, references (when exported), affiliations, citations; no author keywords |
-| OpenAlex | CSV or JSON | Download from the OpenAlex web interface, or save API results as JSON | Keywords, topics, referenced works (as OpenAlex IDs), institutions, citations |
+| OpenAlex | CSV or JSON | Use Export > CSV on openalex.org (the labelled columns such as Title, Author, Year, Cites and Work ID, or the older API column names; a copy saved from a spreadsheet with semicolons also works), or save API results as JSON | Keywords, topics, referenced works (as OpenAlex IDs), institutions, citations |
 | Other | BibTeX | Any BibTeX file, for example from Zotero or Google Scholar | Whatever fields the file holds; often no references or citation counts |
 
 Co-citation, bibliographic coupling, the historiograph and local citations need cited references. Keyword analyses need keywords. Country maps need affiliations. Export with cited references whenever you can.

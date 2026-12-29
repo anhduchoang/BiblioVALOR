@@ -32,7 +32,7 @@ const FORMAT_ROWS = [
   { source: 'PubMed', format: 'MEDLINE (.nbib or .txt)', how: 'Save → Format: PubMed (MEDLINE).', gives: 'Author keywords, MeSH terms, affiliations. No citation counts or references.' },
   { source: 'Lens.org', format: 'CSV', how: 'Export → CSV with references.', gives: 'Keywords, MeSH or fields of study, references, affiliations, citations.' },
   { source: 'Dimensions', format: 'CSV', how: 'Export → Bibliographic mapping or full CSV.', gives: 'Fields of research, references (when exported), affiliations, citations. No author keywords.' },
-  { source: 'OpenAlex', format: 'CSV or JSON', how: 'Download from the OpenAlex web interface, or save API results as JSON.', gives: 'Keywords, topics, referenced works (as OpenAlex ids), institutions, citations.' },
+  { source: 'OpenAlex', format: 'CSV or JSON', how: 'Use Export > CSV on openalex.org (labelled columns such as Title, Author, Year, Cites and Work ID, or the older API column names; a copy saved from a spreadsheet with semicolons also works), or save API results as JSON.', gives: 'Keywords, topics, referenced works (as OpenAlex ids), institutions, citations.' },
   { source: 'Other', format: 'BibTeX', how: 'Any BibTeX file, for example from Zotero or Google Scholar.', gives: 'Whatever fields the file holds; often no references or citation counts.' },
 ];
 

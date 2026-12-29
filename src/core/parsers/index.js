@@ -36,6 +36,9 @@ export function detectFormat(text, fileName = '') {
   if (lower.includes('publication id') && lower.includes('dimensions')) return 'dimensions-csv';
   if (lower.includes('source title') && (lower.includes('eid') || lower.includes('cited by'))) return 'scopus-csv';
   if (lower.includes('publication_year') || lower.includes('authorships') || lower.includes('display_name')) return 'openalex-csv';
+  // The openalex.org website export labels its columns (Title, Author, Year, Cites, Work ID, ...).
+  const cols = new Set(firstLine.split(/[,;\t]/).map((c) => c.replace(/^\s*"|"\s*$/g, '').trim().toLowerCase()));
+  if (cols.has('work id') && cols.has('title') && (cols.has('year') || cols.has('cites'))) return 'openalex-csv';
   if (/\.nbib$/i.test(fileName)) return 'pubmed';
   return null;
 }

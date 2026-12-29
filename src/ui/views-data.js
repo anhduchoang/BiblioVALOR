@@ -111,16 +111,29 @@ export async function loadSample() {
   store.changed('screen');
 }
 
+// Messages about the last upload. They live outside the view, because the view is drawn again
+// after the files are read and a message kept only on the old page would never be seen.
+let uploadNotes = [];
+const SUPPORTED = 'Web of Science (plain text or tab-delimited), Scopus (CSV or BibTeX), PubMed, Lens.org CSV, Dimensions CSV, and OpenAlex (CSV from openalex.org or JSON).';
+
 export function viewUpload(go) {
   const s = store.state;
   const input = h('input', { type: 'file', multiple: true, class: 'hidden', onchange: (e) => readFiles(e.target.files) });
-  const status = h('div', { class: 'status' });
+  const status = h('div', { class: 'status', role: 'status' }, ...uploadNotes.map((n) => h('p', { class: 'warn' }, n)));
   async function readFiles(list) {
+    const notes = [];
     for (const f of list) {
-      const text = await f.text();
-      const res = addFile(f.name, text);
-      if (!res.records.length) status.append(h('p', { class: 'warn' }, `${f.name}: ${res.warnings.join(' ')}`));
+      status.replaceChildren(h('p', { class: 'muted' }, `Reading ${f.name}…`));
+      await new Promise((r) => setTimeout(r, 0)); // let the message show before a large file is parsed
+      try {
+        const res = addFile(f.name, await f.text());
+        if (!res.records.length) notes.push(`${f.name} was not added. ${res.warnings.join(' ')} BiblioVALOR reads ${SUPPORTED}`);
+      } catch (err) {
+        notes.push(`${f.name} could not be read: ${err?.message || err}. If it is one of the supported formats, please report the problem with the first line of the file.`);
+      }
     }
+    uploadNotes = notes;
+    input.value = '';
     go('upload');
   }
   const drop = h('div', { class: 'drop', onclick: () => input.click(), ondragover: (e) => { e.preventDefault(); drop.classList.add('over'); }, ondragleave: () => drop.classList.remove('over'), ondrop: (e) => { e.preventDefault(); drop.classList.remove('over'); readFiles(e.dataTransfer.files); } },
