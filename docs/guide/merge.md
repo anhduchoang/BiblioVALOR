@@ -24,7 +24,7 @@ Always, after uploading. Even a single export can contain duplicates, and two da
 2. Check **Overlap between databases**: how many documents each database, or combination of databases, holds.
 3. If two databases hold the same papers, read **Citation counts where two databases hold the same paper**: the number of shared papers, the mean citations in each, the mean difference, and Spearman's rho between the two counts.
 4. Under **Which database to trust first**, order the databases with the arrows. When merged records disagree, fields are taken from the first database in the list. Citation counts are kept for each database.
-5. Under **Pairs to review**, compare each pair: the title similarity, whether the first author and year match, and a summary of both records. Press **Same paper: merge** or **Different papers**. You can change your decision later.
+5. Under **Pairs to review**, compare each pair: the title similarity, whether the first author and year match, and a summary of both records. Press **Same paper: merge** or **Different papers**. To decide many pairs at once, tick them (or use **Select all**, or **Tick the ones not reviewed**) and press **Same paper: merge ticked**, **Different papers: ticked** or **Clear decision on ticked**. You can change your decision later.
 6. Optionally, use **Export the merged data** to download one CSV with every document (see below).
 7. Press **Next: clean keywords and names**.
 

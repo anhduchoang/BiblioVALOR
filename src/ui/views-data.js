@@ -169,19 +169,57 @@ function compTable(files) {
   return table(rows, [{ key: 'field', label: 'Field' }, ...dbs.map((d) => ({ key: d, label: d, num: true, render: (r) => h('span', { class: r[d] < 0.5 ? 'bad' : r[d] < 0.9 ? 'mid' : '' }, pct(r[d])) }))], { limit: 0, name: 'field-completeness' });
 }
 
+const pairTicks = new Set();
+
 export function viewMerge(go) {
   if (!store.state.files.length) return needData(go);
   const m = merged();
   const r = m.report;
   const d = store.state.decisions;
   const pending = m.reviewPairs.filter((p) => p.decision === 'not reviewed');
-  const decide = (key, accept) => {
-    d.accepted = d.accepted.filter((k) => k !== key);
-    d.rejected = d.rejected.filter((k) => k !== key);
-    (accept ? d.accepted : d.rejected).push(key);
+  // accept: true = same paper, false = different papers, null = back to not reviewed.
+  const setDecision = (keys, accept) => {
+    const ks = new Set(keys);
+    d.accepted = d.accepted.filter((k) => !ks.has(k));
+    d.rejected = d.rejected.filter((k) => !ks.has(k));
+    if (accept !== null) (accept ? d.accepted : d.rejected).push(...ks);
+    for (const k of ks) pairTicks.delete(k);
     store.changed('merge');
     go('merge');
   };
+  const decide = (key, accept) => setDecision([key], accept);
+  // Ticked pairs, for deciding many at once. Ticks are kept while the page is redrawn.
+  const allKeys = m.reviewPairs.map((p) => p.key);
+  for (const k of [...pairTicks]) if (!allKeys.includes(k)) pairTicks.delete(k);
+  const boxes = [];
+  const selectAll = h('input', { type: 'checkbox', 'aria-label': 'Select all pairs', onchange: (e) => {
+    for (const k of allKeys) e.target.checked ? pairTicks.add(k) : pairTicks.delete(k);
+    for (const b of boxes) b.checked = e.target.checked;
+    sync();
+  } });
+  const tickedCount = h('span', { class: 'muted small' });
+  const bulk = (label, accept, cls = 'btn small') => h('button', { class: cls, onclick: () => pairTicks.size && setDecision([...pairTicks], accept) }, label);
+  const bulkButtons = [bulk('Same paper: merge ticked', true), bulk('Different papers: ticked', false, 'btn small ghost'), bulk('Clear decision on ticked', null, 'btn small ghost')];
+  function sync() {
+    const n = allKeys.filter((k) => pairTicks.has(k)).length;
+    selectAll.checked = n > 0 && n === allKeys.length;
+    selectAll.indeterminate = n > 0 && n < allKeys.length;
+    tickedCount.textContent = `${n} of ${allKeys.length} ticked`;
+    for (const b of bulkButtons) b.disabled = n === 0;
+  }
+  const tickBox = (p) => {
+    const b = h('input', { type: 'checkbox', checked: pairTicks.has(p.key), 'aria-label': 'Tick this pair', onchange: (e) => {
+      e.target.checked ? pairTicks.add(p.key) : pairTicks.delete(p.key);
+      sync();
+    } });
+    boxes.push(b);
+    return b;
+  };
+  const toolbar = h('div', { class: 'row pair-tools' },
+    h('label', { class: 'checks' }, selectAll, ' Select all'),
+    tickedCount, ...bulkButtons,
+    h('button', { class: 'btn small ghost', onclick: () => { pairTicks.clear(); for (const k of allKeys) if (m.reviewPairs.find((p) => p.key === k).decision === 'not reviewed') pairTicks.add(k); for (const [i, b] of boxes.entries()) b.checked = pairTicks.has(allKeys[i]); sync(); } }, 'Tick the ones not reviewed'),
+  );
   const pri = d.priority.filter((x) => r.perDatabase[x] != null);
   const move = (i, dir) => {
     const list = d.priority;
@@ -191,6 +229,7 @@ export function viewMerge(go) {
     store.changed('merge');
     go('merge');
   };
+  sync();
   return h('div', {},
     h('h2', {}, 'Merge and remove duplicates'),
     h('div', { class: 'stats' },
@@ -206,8 +245,10 @@ export function viewMerge(go) {
       h('ol', { class: 'prio' }, pri.map((db, i) => h('li', {}, db, ' ', i > 0 ? h('button', { class: 'btn small ghost', onclick: () => move(i, -1) }, '↑') : null, i < pri.length - 1 ? h('button', { class: 'btn small ghost', onclick: () => move(i, 1) }, '↓') : null))),
     ) : null,
     card(`Pairs to review (${m.reviewPairs.length})`,
+      m.reviewPairs.length ? h('p', { class: 'muted small' }, 'Tick pairs, or use Select all, then decide them together. The buttons on each pair still decide that pair alone.') : null,
+      m.reviewPairs.length ? toolbar : null,
       m.reviewPairs.length ? h('div', { class: 'pairs' }, m.reviewPairs.map((p) => h('div', { class: `pair ${p.decision.replace(' ', '-')}` },
-        h('div', {}, h('strong', {}, `${(p.similarity * 100).toFixed(0)}% similar title`), p.sameAuthor ? ' · same first author' : ' · different first author', p.sameYear ? ' · same year' : ' · different year', h('span', { class: 'muted' }, ` · ${p.decision}`)),
+        h('div', {}, h('label', { class: 'checks pair-tick' }, tickBox(p)), h('strong', {}, `${(p.similarity * 100).toFixed(0)}% similar title`), p.sameAuthor ? ' · same first author' : ' · different first author', p.sameYear ? ' · same year' : ' · different year', h('span', { class: 'muted' }, ` · ${p.decision}`)),
         h('div', { class: 'grid2' }, recSummary(p.a), recSummary(p.b)),
         h('div', { class: 'row' }, h('button', { class: 'btn small', onclick: () => decide(p.key, true) }, 'Same paper: merge'), h('button', { class: 'btn small ghost', onclick: () => decide(p.key, false) }, 'Different papers')),
       ))) : h('p', { class: 'muted' }, 'No uncertain pairs. Every duplicate was matched by DOI or an almost identical title.'),
