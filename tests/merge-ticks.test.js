@@ -55,3 +55,42 @@ test('ticked pairs are decided together, and a decision can be cleared', () => {
   assert.ok(store.state.decisions.accepted.includes(keys[1]));
   assert.equal(merged().reviewPairs.find((p) => p.key === keys[0]).decision, 'not reviewed');
 });
+
+test('a record that is not real can be removed from a pair, counted, and restored', async () => {
+  const { prismaCounts } = await import('../src/core/screen.js');
+  const d = store.state.decisions;
+  d.accepted = []; d.rejected = []; d.removed = [];
+  store.changed('merge');
+  const before = merged();
+  const pair = before.reviewPairs[0];
+  const read = before.report.read;
+  let nodes = render();
+  button(nodes, 'Remove right (not real)').click();
+  assert.deepEqual(d.removed, [pair.b.uid]);
+  const after = merged();
+  assert.equal(after.report.read, read, 'records read still counts every record');
+  assert.equal(after.report.removedByUser, 1);
+  assert.equal(after.removedRecords[0].uid, pair.b.uid);
+  assert.ok(!after.records.some((r) => (r.mergedFrom || [r.uid]).includes(pair.b.uid)), 'the removed record is in no merged document');
+  assert.ok(!after.reviewPairs.some((p) => p.a.uid === pair.b.uid || p.b.uid === pair.b.uid), 'its pairs leave the review list');
+  const files = store.state.files.map((f) => ({ db: f.db, count: f.records.length }));
+  const pc = prismaCounts({ files, merge: after.report, steps: [], included: after.records.length });
+  assert.equal(pc.removedOther, 1);
+  assert.equal(pc.screened, pc.identified - pc.duplicatesRemoved - 1);
+  nodes = render();
+  button(nodes, 'Restore all').click();
+  assert.deepEqual(d.removed, []);
+  assert.equal(merged().report.removedByUser, 0);
+});
+
+test('ticked pairs can lose their right-hand record in one go', () => {
+  const d = store.state.decisions;
+  d.removed = []; store.changed('merge');
+  const pairs = merged().reviewPairs;
+  const nodes = render();
+  const perPair = boxes(nodes).filter((b) => b.attrs['aria-label'] === 'Tick this pair');
+  perPair[0].checked = true; fire(perPair[0], 'change');
+  button(nodes, 'Remove right record of ticked').click();
+  assert.deepEqual(d.removed, [pairs[0].b.uid]);
+  d.removed = []; store.changed('merge');
+});

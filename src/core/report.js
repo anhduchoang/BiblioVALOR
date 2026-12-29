@@ -20,7 +20,7 @@ export function methodsText(ctx) {
   if (merge)
     p.push(
       `Records were merged in BiblioVALOR. Duplicates were matched first by DOI and then by title similarity (trigram Dice coefficient of at least 0.95 with the same first author and year; pairs from 0.85 were reviewed by hand). ` +
-        `${merge.input} records became ${merge.output} unique documents (${merge.removed} duplicates removed; ${merge.matchedAcrossByDoi} matched across databases by DOI and ${merge.matchedAcrossByTitle} by title). ` +
+        `${merge.read ?? merge.input} records became ${merge.output} unique documents (${merge.removed} duplicates removed${merge.removedByUser ? `; ${merge.removedByUser} records removed by hand because they were not real records, such as copies with no authors` : ''}; ${merge.matchedAcrossByDoi} matched across databases by DOI and ${merge.matchedAcrossByTitle} by title). ` +
         `When databases disagreed, fields were taken in the order ${merge.priority.join(', ')}.` +
         (merge.tcComparison && Number.isFinite(merge.tcComparison.spearman) ? ` Citation counts for overlapping documents agreed with Spearman's rho = ${merge.tcComparison.spearman.toFixed(2)}.` : ''),
     );

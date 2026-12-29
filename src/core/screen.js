@@ -50,7 +50,8 @@ export function prismaCounts({ files, merge, steps, included, searchCounts = {} 
     identifiedPerDatabase: Object.entries(fromFiles).map(([db, n]) => ({ db, n, reportedBySearch: searchCounts[db] ?? null })),
     identified,
     duplicatesRemoved: merge ? merge.removed : 0,
-    screened: identified - (merge ? merge.removed : 0),
+    removedOther: merge?.removedByUser || 0,
+    screened: identified - (merge ? merge.removed : 0) - (merge?.removedByUser || 0),
     excluded,
     included,
   };
@@ -71,7 +72,8 @@ export function prismaSvg(p) {
   let y = 20;
   let svg = '';
   svg += box(20, y, 400, h1, idLines);
-  svg += box(460, y, 280, 48, [`Duplicates removed: n = ${p.duplicatesRemoved}`]);
+  const rmLines = [`Duplicates removed: n = ${p.duplicatesRemoved}`, ...(p.removedOther ? [`Removed as not real records: n = ${p.removedOther}`] : [])];
+  svg += box(460, y, 280, 30 + rmLines.length * 18, rmLines);
   svg += arrow(420, y + 24, 460, y + 24);
   svg += arrow(220, y + h1, 220, y + h1 + 30);
   y += h1 + 30;

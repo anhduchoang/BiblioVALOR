@@ -19,6 +19,7 @@ export function emptyState() {
       priority: [...DEFAULT_PRIORITY],
       accepted: [],
       rejected: [],
+      removed: [], // uids of records the user removed as not real (for example a copy with no authors)
       thesaurus: { keywords: {}, removeKeywords: [], authors: {} },
       filters: [],
       clusterLabels: {},
@@ -139,9 +140,15 @@ export function removeFile(id) {
 
 export function merged() {
   if (!store.cache.merge) {
-    const all = store.state.files.flatMap((f) => f.records);
+    const every = store.state.files.flatMap((f) => f.records);
     const d = store.state.decisions;
-    store.cache.merge = mergeRecords(all, { priority: d.priority, acceptedPairs: new Set(d.accepted), rejectedPairs: new Set(d.rejected) });
+    const gone = new Set(d.removed || []);
+    const all = gone.size ? every.filter((r) => !gone.has(r.uid)) : every;
+    const m = mergeRecords(all, { priority: d.priority, acceptedPairs: new Set(d.accepted), rejectedPairs: new Set(d.rejected) });
+    // Records the user removed stay listed, so they can be restored and counted in the report and PRISMA.
+    m.removedRecords = gone.size ? every.filter((r) => gone.has(r.uid)) : [];
+    m.report = { ...m.report, read: every.length, removedByUser: m.removedRecords.length };
+    store.cache.merge = m;
   }
   return store.cache.merge;
 }

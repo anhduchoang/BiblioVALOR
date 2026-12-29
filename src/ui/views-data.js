@@ -188,6 +188,17 @@ export function viewMerge(go) {
     go('merge');
   };
   const decide = (key, accept) => setDecision([key], accept);
+  // Records that are not real (for example a copy with no authors) can be taken out of the data and restored later.
+  const setRemoved = (uids, remove) => {
+    const now = new Set(d.removed || []);
+    for (const u of uids) remove ? now.add(u) : now.delete(u);
+    d.removed = [...now];
+    pairTicks.clear();
+    store.changed('merge');
+    go('merge');
+  };
+  const byKey = new Map(m.reviewPairs.map((p) => [p.key, p]));
+  const removeTicked = (side) => pairTicks.size && setRemoved([...pairTicks].map((k) => byKey.get(k)?.[side]?.uid).filter(Boolean), true);
   // Ticked pairs, for deciding many at once. Ticks are kept while the page is redrawn.
   const allKeys = m.reviewPairs.map((p) => p.key);
   for (const k of [...pairTicks]) if (!allKeys.includes(k)) pairTicks.delete(k);
@@ -199,7 +210,9 @@ export function viewMerge(go) {
   } });
   const tickedCount = h('span', { class: 'muted small' });
   const bulk = (label, accept, cls = 'btn small') => h('button', { class: cls, onclick: () => pairTicks.size && setDecision([...pairTicks], accept) }, label);
-  const bulkButtons = [bulk('Same paper: merge ticked', true), bulk('Different papers: ticked', false, 'btn small ghost'), bulk('Clear decision on ticked', null, 'btn small ghost')];
+  const bulkButtons = [bulk('Same paper: merge ticked', true), bulk('Different papers: ticked', false, 'btn small ghost'), bulk('Clear decision on ticked', null, 'btn small ghost'),
+    h('button', { class: 'btn small ghost', onclick: () => removeTicked('a') }, 'Remove left record of ticked'),
+    h('button', { class: 'btn small ghost', onclick: () => removeTicked('b') }, 'Remove right record of ticked')];
   function sync() {
     const n = allKeys.filter((k) => pairTicks.has(k)).length;
     selectAll.checked = n > 0 && n === allKeys.length;
@@ -233,7 +246,8 @@ export function viewMerge(go) {
   return h('div', {},
     h('h2', {}, 'Merge and remove duplicates'),
     h('div', { class: 'stats' },
-      stat(r.input, 'records read'), stat(r.output, 'unique documents'), stat(r.removed, 'duplicates removed'),
+      stat(r.read ?? r.input, 'records read'), stat(r.output, 'unique documents'), stat(r.removed, 'duplicates removed'),
+      r.removedByUser ? stat(r.removedByUser, 'removed as not real') : null,
       stat(r.matchedAcrossByDoi, 'matched across databases by DOI'), stat(r.matchedAcrossByTitle, 'matched by title'), stat(pending.length, 'pairs to review'),
     ),
     card('Overlap between databases', table(r.overlap, [{ key: 'combo', label: 'Held by' }, { key: 'count', label: 'Documents', num: true }], { limit: 0, name: 'overlap' })),
@@ -250,16 +264,24 @@ export function viewMerge(go) {
       m.reviewPairs.length ? h('div', { class: 'pairs' }, m.reviewPairs.map((p) => h('div', { class: `pair ${p.decision.replace(' ', '-')}` },
         h('div', {}, h('label', { class: 'checks pair-tick' }, tickBox(p)), h('strong', {}, `${(p.similarity * 100).toFixed(0)}% similar title`), p.sameAuthor ? ' · same first author' : ' · different first author', p.sameYear ? ' · same year' : ' · different year', h('span', { class: 'muted' }, ` · ${p.decision}`)),
         h('div', { class: 'grid2' }, recSummary(p.a), recSummary(p.b)),
-        h('div', { class: 'row' }, h('button', { class: 'btn small', onclick: () => decide(p.key, true) }, 'Same paper: merge'), h('button', { class: 'btn small ghost', onclick: () => decide(p.key, false) }, 'Different papers')),
+        h('div', { class: 'row' }, h('button', { class: 'btn small', onclick: () => decide(p.key, true) }, 'Same paper: merge'), h('button', { class: 'btn small ghost', onclick: () => decide(p.key, false) }, 'Different papers'),
+          h('button', { class: 'btn small ghost', title: 'Take the left record out of the data, for example a copy that does not really exist. You can restore it below.', onclick: () => setRemoved([p.a.uid], true) }, 'Remove left (not real)'),
+          h('button', { class: 'btn small ghost', title: 'Take the right record out of the data, for example a copy that does not really exist. You can restore it below.', onclick: () => setRemoved([p.b.uid], true) }, 'Remove right (not real)')),
       ))) : h('p', { class: 'muted' }, 'No uncertain pairs. Every duplicate was matched by DOI or an almost identical title.'),
     ),
+    m.removedRecords.length ? card(`Records you removed (${m.removedRecords.length})`,
+      h('p', { class: 'muted' }, 'These records are left out of every analysis, the report and the exports. The report and the PRISMA diagram count them as removed before screening. Restore one to bring it back.'),
+      h('p', {}, h('button', { class: 'btn small ghost', onclick: () => setRemoved(m.removedRecords.map((x) => x.uid), false) }, 'Restore all')),
+      h('div', { class: 'pairs' }, m.removedRecords.map((x) => h('div', { class: 'pair' }, recSummary(x), h('div', { class: 'row' }, h('button', { class: 'btn small ghost', onclick: () => setRemoved([x.uid], false) }, 'Restore'))))),
+    ) : null,
     exportCard(go, 'merge', { withPolicy: false }),
     h('div', { class: 'next' }, h('button', { class: 'btn primary', onclick: () => go('clean') }, 'Next: clean keywords and names')),
   );
 }
 
 function recSummary(r) {
-  return h('div', { class: 'rec' }, h('div', {}, r.title), h('div', { class: 'muted small' }, `${r.authors.slice(0, 3).join(', ')}${r.authors.length > 3 ? ' et al.' : ''} · ${r.year ?? 'n.d.'} · ${r.source} · ${r.db}${r.doi ? ` · ${r.doi}` : ''}`));
+  const who = r.authors.length ? `${r.authors.slice(0, 3).join(', ')}${r.authors.length > 3 ? ' et al.' : ''}` : null;
+  return h('div', { class: 'rec' }, h('div', {}, r.title), h('div', { class: 'muted small' }, who ? `${who} · ` : h('span', { class: 'warn' }, 'No authors · '), `${r.year ?? 'n.d.'} · ${r.source || 'no source'} · ${r.db}${r.doi ? ` · ${r.doi}` : ' · no DOI'}`));
 }
 
 function stat(n, label) {
