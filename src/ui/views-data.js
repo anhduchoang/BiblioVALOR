@@ -9,6 +9,7 @@ import { prismaCounts, prismaSvg } from '../core/screen.js';
 import { countBy } from '../core/util.js';
 import { openProjectText, saveProject } from './project-io.js';
 import { openAlexCard } from './openalex-ui.js';
+import { xlsxToCsv, isZip } from '../core/xlsx.js';
 
 export function viewProject(go) {
   const s = store.state;
@@ -114,7 +115,7 @@ export async function loadSample() {
 // Messages about the last upload. They live outside the view, because the view is drawn again
 // after the files are read and a message kept only on the old page would never be seen.
 let uploadNotes = [];
-const SUPPORTED = 'Web of Science (plain text or tab-delimited), Scopus (CSV or BibTeX), PubMed, Lens.org CSV, Dimensions CSV, and OpenAlex (CSV from openalex.org or JSON).';
+const SUPPORTED = 'Web of Science (plain text or tab-delimited), Scopus (CSV or BibTeX), PubMed, Lens.org CSV, Dimensions CSV, OpenAlex (CSV from openalex.org or JSON), and any of these tables saved as an Excel .xlsx file.';
 
 export function viewUpload(go) {
   const s = store.state;
@@ -126,7 +127,14 @@ export function viewUpload(go) {
       status.replaceChildren(h('p', { class: 'muted' }, `Reading ${f.name}…`));
       await new Promise((r) => setTimeout(r, 0)); // let the message show before a large file is parsed
       try {
-        const res = addFile(f.name, await f.text());
+        if (/\.(xls|numbers|ods)$/i.test(f.name)) {
+          notes.push(`${f.name} was not added. Save it as .xlsx or CSV and upload it again.`);
+          continue;
+        }
+        const buf = await f.arrayBuffer();
+        // an Excel workbook (.xlsx): read its first sheet from the header row on
+        const text = isZip(buf) ? await xlsxToCsv(buf) : new TextDecoder('utf-8').decode(buf);
+        const res = addFile(f.name, text);
         if (!res.records.length) notes.push(`${f.name} was not added. ${res.warnings.join(' ')} BiblioVALOR reads ${SUPPORTED}`);
       } catch (err) {
         notes.push(`${f.name} could not be read: ${err?.message || err}. If it is one of the supported formats, please report the problem with the first line of the file.`);
@@ -138,7 +146,7 @@ export function viewUpload(go) {
   }
   const drop = h('div', { class: 'drop', onclick: () => input.click(), ondragover: (e) => { e.preventDefault(); drop.classList.add('over'); }, ondragleave: () => drop.classList.remove('over'), ondrop: (e) => { e.preventDefault(); drop.classList.remove('over'); readFiles(e.dataTransfer.files); } },
     h('strong', {}, 'Drop export files here, or click to choose'),
-    h('span', { class: 'muted' }, Object.values(FORMATS).map((f) => f.label).join(' · ')),
+    h('span', { class: 'muted' }, Object.values(FORMATS).map((f) => f.label).join(' · ') + ' · Excel (.xlsx) copies of these tables'),
     input,
   );
   const files = s.files.map((f) => card(`${f.name}`,

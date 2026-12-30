@@ -20,6 +20,7 @@
  * @module bibliovalor
  */
 export * as parsers from './parsers/index.js';
+export * as xlsx from './xlsx.js';
 export * as model from './model.js';
 export * as merge from './merge.js';
 export * as clean from './clean.js';
