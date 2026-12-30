@@ -49,7 +49,7 @@ export function splitScopusReferences(s) {
  * @param {*} [file='']
  */
 export function parseScopusCsv(text, file = '') {
-  const { records } = parseCsv(text, { delimiter: ',' });
+  const { records } = parseCsv(text); // comma, or semicolon when saved from a spreadsheet
   return records.map((r) => {
     const full = splitList(col(r, 'Author full names')).map((x) => x.replace(/\s*\(\d+\)\s*$/, ''));
     const authors = splitScopusAuthors(col(r, 'Authors'));

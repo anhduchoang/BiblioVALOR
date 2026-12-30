@@ -13,7 +13,7 @@ After you have run your search in Web of Science, Scopus or another database and
 ## Step by step
 
 1. Drop one or more export files on the box **Drop export files here, or click to choose**, or click it to pick files.
-2. Each file appears as a card with its format and number of records. Warnings (for example, a missing field) are listed on the card.
+2. Each file appears as a card with its format and number of records. Warnings are listed on the card, including **Not found in this file:** with every field the file has none of, so a missing column shows at once.
 3. On each card, record:
    - **Search string used**: the exact query, for example `TS=("teacher noticing")`.
    - **Date of this export**.
@@ -36,6 +36,13 @@ To take a file out, press **Remove** on its card.
 | Dimensions | CSV | Export › Bibliographic mapping or full CSV | Fields of research, references (when exported), affiliations, citations; no author keywords |
 | OpenAlex | CSV or JSON | Use Export > CSV on openalex.org (the labelled columns such as Title, Author, Year, Cites and Work ID, or the older API column names; a copy saved from a spreadsheet with semicolons also works), or save API results as JSON | Keywords, topics, referenced works (as OpenAlex IDs), institutions, citations |
 | Other | BibTeX | Any BibTeX file, for example from Zotero or Google Scholar | Whatever fields the file holds; often no references or citation counts |
+| Other | CSV or tab-separated table | Any table with a title column and a year or author column, for example a Zotero CSV | The fields its columns hold, matched by name (see below) |
+
+Exports saved from a spreadsheet with semicolons, and files with or without a byte-order mark, are read the same way.
+
+### Columns matched by name
+
+Databases rename columns from time to time. If a known export's usual columns are not found (most titles or years would be missing), the app reads the file again by matching column names to fields, for example **Article Title** or **TI** to title, and **Publication Year** or **PY** to year. Any other table of records with a title column and a year or author column, such as a CSV from Zotero, is read the same way. The card then says **columns matched by name** and lists which column each field came from, so you can check it. A file without a title column is not added, and the message says why.
 
 Co-citation, bibliographic coupling, the historiograph and local citations need cited references. Keyword analyses need keywords. Country maps need affiliations. Export with cited references whenever you can.
 

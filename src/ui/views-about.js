@@ -34,6 +34,7 @@ const FORMAT_ROWS = [
   { source: 'Dimensions', format: 'CSV', how: 'Export → Bibliographic mapping or full CSV.', gives: 'Fields of research, references (when exported), affiliations, citations. No author keywords.' },
   { source: 'OpenAlex', format: 'CSV or JSON', how: 'Use Export > CSV on openalex.org (labelled columns such as Title, Author, Year, Cites and Work ID, or the older API column names; a copy saved from a spreadsheet with semicolons also works), or save API results as JSON.', gives: 'Keywords, topics, referenced works (as OpenAlex ids), institutions, citations.' },
   { source: 'Other', format: 'BibTeX', how: 'Any BibTeX file, for example from Zotero or Google Scholar.', gives: 'Whatever fields the file holds; often no references or citation counts.' },
+  { source: 'Other', format: 'CSV or tab-separated table', how: 'Any table with a title column and a year or author column, for example a Zotero CSV.', gives: 'The fields its columns hold, matched by name; the Upload card lists which column each field came from.' },
 ];
 
 const EXTRA_ROWS = [

@@ -7,6 +7,8 @@ import { thematicEvolution, factorialAnalysis, suggestCuts } from '../core/conce
 import { coCitation, historiograph, bibliographicCoupling, COUPLING_UNITS } from '../core/intellectual.js';
 import { countryCollaboration } from '../core/social.js';
 import { toGexf } from '../core/export.js';
+import { lookupWorkNames } from '../core/openalex.js';
+import { openAlexConfig } from './connections.js';
 import { thematicMap, clusterColor, signedScatter, evolutionChart, historiographChart, scatter } from './charts.js';
 import { networkView } from './netview.js';
 import { CLUSTERING_METHODS } from '../core/network/leiden.js';
@@ -121,7 +123,9 @@ export function viewCocitation(go) {
   if (!recs.length) return needData(go);
   const s = store.state.settings.cocitation;
   const upd = setter('cocitation', 'cocitation', go);
-  const res = memo('cocitation:' + JSON.stringify(s), () => coCitation(recs, s));
+  const names = (store.state.refNames ||= {});
+  const res = memo('cocitation:' + JSON.stringify(s) + ':' + Object.keys(names).length, () => coCitation(recs, { ...s, names }));
+  const lookupCard = res.unresolvedIds.length ? namesCard(res, go) : null;
   const withRefs = recs.filter((r) => r.references.length).length;
   const info = h('div', { class: 'nodeinfo muted' }, 'Click a node to see its numbers.');
   return h('div', {},
@@ -136,10 +140,35 @@ export function viewCocitation(go) {
     ),
       h('p', { class: 'muted small' }, `${withRefs} of ${recs.length} documents have cited references. ${res.distinctReferences} distinct works after joining spellings that share a DOI or the same first author, year, volume and page. ${res.nodes.length} works shown, ${res.clusters.length} clusters.`),
       withRefs < recs.length * 0.8 ? h('p', { class: 'warn small' }, 'Many documents have no references. Exports without the cited references field cannot be used for co-citation; re-export with "Full record and cited references" (WoS) or "References" (Scopus).') : null),
+    lookupCard,
     card('Map', res.nodes.length ? h('div', {}, networkView(res.nodes, res.graph.adj, { key: 'cocitation', title: 'Co-citation network', clusters: res.clusters, sizeLabel: 'Citations here', labelCount: 25, tip: (n) => `${n.label}\n${n.citations} citations${n.inDataset ? ' (also in this dataset)' : ''}`, onSelect: (n) => (info.textContent = n ? `${n.label}: cited by ${n.citations} documents, cluster ${n.cluster + 1}, betweenness ${n.betweenness.toFixed(3)}${n.doi ? `, DOI ${n.doi}` : ''}` : 'Click a node to see its numbers.') }), info,
       h('div', { class: 'row' }, h('span', { class: 'muted small' }, 'Export for Gephi (GEXF):'), exportButtons('cocitation.gexf', () => toGexf({ ...res, nodes: res.nodes.map((n) => ({ ...n, occurrences: n.citations })) }), 'application/xml'))) : h('p', { class: 'warn' }, 'No cited works meet the threshold.')),
     card('Cited works', table(res.nodes.map((n) => ({ ...n, no: n.cluster + 1, local: n.inDataset ? 'yes' : '' })), [{ key: 'label', label: 'Cited work' }, { key: 'no', label: 'Cluster', num: true }, { key: 'citations', label: 'Citations here', num: true }, { key: 'local', label: 'In dataset' }, { key: 'doi', label: 'DOI' }, { key: 'betweenness', label: 'Betweenness', num: true, fmt: (v) => v.toFixed(3) }], { sortKey: 'citations', name: 'cocitation' })),
   );
+}
+
+// OpenAlex lists cited works by id. Those in the dataset get their names from their own record; for the
+// rest, this card looks the names up on OpenAlex (only when the user has turned OpenAlex on in Settings).
+const LOOKUP_MAX = 1000;
+function namesCard(res, go) {
+  const conn = openAlexConfig();
+  const n = res.unresolvedIds.length;
+  const status = h('p', { class: 'muted small', role: 'status' });
+  const intro = h('p', {}, `${res.unresolvedShown} of the ${res.nodes.length} works on the map, and ${n.toLocaleString()} cited works in all, are known only by their OpenAlex id (such as ${res.unresolvedIds[0]}), because they are not in your data. `,
+    conn ? `Look up their authors and years on OpenAlex to label them by name. The ${Math.min(n, LOOKUP_MAX).toLocaleString()} most cited are looked up; only the ids are sent.` : 'Turn on OpenAlex in Settings to look up their authors and years. Until then they are labelled "OpenAlex W…".');
+  const btn = conn ? h('button', { class: 'btn small primary', onclick: async () => {
+    btn.disabled = true;
+    try {
+      const got = await lookupWorkNames(res.unresolvedIds.slice(0, LOOKUP_MAX), conn, (u, i) => fetch(u, i), { onProgress: (a, b) => (status.textContent = `Looking up ${a} of ${b}…`) });
+      Object.assign(store.state.refNames ||= {}, got);
+      store.save();
+      go('cocitation');
+    } catch (err) {
+      status.textContent = err.message;
+      btn.disabled = false;
+    }
+  } }, 'Look up names on OpenAlex') : h('button', { class: 'btn small ghost', onclick: () => go('settings') }, 'Set it up in Settings');
+  return card('Cited works without names', intro, h('div', { class: 'row' }, btn), status);
 }
 
 export function viewHistoriograph(go) {

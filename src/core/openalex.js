@@ -141,10 +141,19 @@ export async function resolveReferences(works, conn, fetchFn, { top = 300, signa
     if (id) counts.set(id, (counts.get(id) || 0) + 1);
   }
   const want = [...counts].sort((a, b) => b[1] - a[1]).slice(0, top).map(([id]) => id);
+  return lookupWorkNames(want, conn, fetchFn, { signal, onProgress });
+}
+
+/**
+ * Look up OpenAlex works by id (W123) and write each as a reference string with author, year and source.
+ * Ids OpenAlex does not return are left out of the map.
+ */
+export async function lookupWorkNames(ids, conn, fetchFn, { signal, onProgress } = {}) {
+  const want = [...new Set(ids.map(shortId).filter(Boolean))];
   const map = {};
   for (let i = 0; i < want.length; i += 50) {
-    const ids = want.slice(i, i + 50);
-    const url = worksUrl({ extraFilter: `openalex:${ids.join('|')}` }, conn, { perPage: 50, cursor: '', select: 'id,doi,publication_year,authorships,primary_location,biblio' });
+    const part = want.slice(i, i + 50);
+    const url = worksUrl({ extraFilter: `openalex:${part.join('|')}` }, conn, { perPage: 50, cursor: '', select: 'id,doi,publication_year,authorships,primary_location,biblio' });
     const data = await getJson(url, fetchFn, signal);
     for (const w of data.results || []) map[shortId(w.id)] = referenceString(w);
     onProgress?.(Math.min(i + 50, want.length), want.length);

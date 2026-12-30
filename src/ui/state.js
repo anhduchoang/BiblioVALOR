@@ -32,6 +32,7 @@ export function emptyState() {
     views: { net: {}, labels: {}, visited: [] },
     policy: { name: '', map: {}, table: null, measure: '' },
     coded: { name: '', text: '' },
+    refNames: {}, // OpenAlex work id -> reference string, looked up so cited works show author and year
     reference: { name: '', text: '' },
     settings: {
       coword: { ...DEFAULT_NETWORK },

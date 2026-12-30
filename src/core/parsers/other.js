@@ -1,7 +1,7 @@
 // Lens.org CSV, Dimensions CSV and OpenAlex CSV/JSON exports.
 // Column names vary between export versions, so each field is looked up from a list of candidates.
 import { makeRecord } from '../model.js';
-import { parseCsv } from '../csv.js';
+import { parseCsv, detectDelimiter } from '../csv.js';
 import { splitList, toInt } from '../util.js';
 
 function pick(rec, candidates) {
@@ -20,7 +20,7 @@ function pick(rec, candidates) {
  * @param {*} [file='']
  */
 export function parseLensCsv(text, file = '') {
-  const { records } = parseCsv(text, { delimiter: ',' });
+  const { records } = parseCsv(text);
   return records.map((r) => {
     const ps = pick(r, ['Start Page']);
     const pe = pick(r, ['End Page']);
@@ -59,7 +59,8 @@ export function parseLensCsv(text, file = '') {
 export function parseDimensionsCsv(text, file = '') {
   const firstLine = String(text).replace(/^\uFEFF/, '').split(/\r?\n/, 1)[0];
   const skip = /^"?About the data/i.test(firstLine) ? 1 : 0;
-  const { records } = parseCsv(text, { delimiter: ',', skip });
+  const body = String(text).replace(/^\uFEFF/, '');
+  const { records } = parseCsv(text, { delimiter: detectDelimiter(skip ? body.slice(body.indexOf('\n') + 1) : body), skip });
   return records.map((r) => {
     const rec = makeRecord(
       {

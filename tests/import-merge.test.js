@@ -13,7 +13,7 @@ test('formats are detected and every record is read', () => {
   assert.equal(S.wos.records.length, key.wosRecords);
   assert.equal(S.scopus.format, 'scopus-csv');
   assert.equal(S.scopus.records.length, key.scopusRecords);
-  assert.deepEqual(S.wos.warnings, []);
+  assert.deepEqual(S.wos.warnings, ['Not found in this file: index keywords.']); // the synthetic WoS file has no Keywords Plus
 });
 
 test('merging finds the planted duplicates, including those without DOI', () => {

@@ -20,12 +20,22 @@ function initialsOf(given) {
  * Normalize an author name to the "SURNAME INITIALS" key used for counting and networks,
  * e.g. "Hoang, Anh Duc" -> "HOANG AD", "Anh Duc Hoang" -> "HOANG AD", "Hoang A.D." -> "HOANG AD".
  */
+const GROUP_WORDS = /\b(committee|council|task force|section|group|association|society|organi[sz]ation|institute|consortium|collaborat\w*|investigators|network|academy|board|foundation|department|ministry|agency|services|centers?|centres?|commission|federation|university|working party|panel|team|study|alliance|office)\b/i;
+/** True for a group or organisation listed as an author. */
+export function isGroupAuthor(s) {
+  const t = String(s || '').trim();
+  if (!t || t.includes(',')) return false;
+  return GROUP_WORDS.test(t) && t.split(/\s+/).length >= 2;
+}
+
 export function normalizeAuthor(raw) {
   let s = String(raw ?? '')
     .replace(/\(\d+\)/g, '') // Scopus author ids
     .replace(/\s+/g, ' ')
     .trim();
   if (!s || /^\[?anonymous\]?$/i.test(s)) return '';
+  // Group authors ("U.S. Preventive Services Task Force", "Committee on ...") are kept whole, not cut into surname and initials.
+  if (isGroupAuthor(s)) return stripAccents(s).toUpperCase().replace(/[^A-Z0-9'&\- ]/g, '').replace(/\s+/g, ' ').trim();
   let surname;
   let given;
   if (s.includes(',')) {

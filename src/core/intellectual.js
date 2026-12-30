@@ -19,7 +19,7 @@ export function parseReference(raw) {
   // written as arXiv's own DOI so that spellings with and without a DOI meet
   const arxiv = (doi.startsWith('10.48550/') || !doi) && ref.match(/arxiv[:.\s]*(\d{4}\.\d{4,5})/i);
   if (arxiv) doi = `10.48550/arxiv.${arxiv[1]}`;
-  const s = stripAccents(ref);
+  const s = stripAccents(ref).replace(/[\u2010-\u2014]/g, '-');
   let surname = '';
   let initial = '';
   let year = null;
@@ -30,8 +30,13 @@ export function parseReference(raw) {
   if (wos) {
     // WoS: "Shulman LS, 1986, EDUC RESEARCHER, V15, P4, DOI ..."
     const name = wos[1].trim().split(/\s+/);
-    surname = name[0];
-    initial = (name[1] || '').charAt(0);
+    if (name.length > 2 && !/^[A-Z]{1,4}$/.test(name[name.length - 1])) {
+      // a group author, such as "AMERICAN PSYCHIATRIC ASSOCIATION, 2013, ..."
+      surname = name.join(' ');
+    } else {
+      surname = name[0];
+      initial = (name[1] || '').charAt(0);
+    }
     year = +wos[2];
     source = wos[3].trim();
     volume = (wos[4].match(/\bV(\d+)/) || [])[1] || '';
@@ -76,7 +81,8 @@ export function parseReference(raw) {
       }
     } else if (tail) source = tail.split(',')[0].trim();
   }
-  surname = surname.toUpperCase().replace(/[^A-Z'\-]/g, '');
+  surname = surname.toUpperCase().replace(/[^A-Z'\- ]/g, '').replace(/\s+/g, ' ').trim();
+  if (surname.length > 32) surname = surname.slice(0, 31) + '…';
   const label = surname && year ? `${surname} ${initial}${initial ? ' ' : ''}(${year})${source ? `, ${source.length > 28 ? source.slice(0, 27) + '…' : source}` : ''}` : doi ? `doi:${doi}` : ref.slice(0, 60);
   return { surname, initial, year, volume, page, doi, source, label };
 }
@@ -94,7 +100,19 @@ function referenceKeys(p, raw) {
  * Give every cited reference a canonical id, joining spellings that share a DOI or an
  * author-year-volume-page key (so a WoS and a Scopus form of the same work meet).
  */
-export function canonicalReferences(records) {
+export function canonicalReferences(records, { names = {} } = {}) {
+  // OpenAlex lists cited works by id (W123). Write each id as a readable reference when we can:
+  // from the work's own record if it is in the dataset, else from names looked up on OpenAlex.
+  const byWork = new Map();
+  for (const r of records) for (const id of [r.extId, ...(r.extIds || [])]) if (id && /^W\d+$/.test(id)) byWork.set(id, r);
+  const readable = (raw) => {
+    const w = String(raw || '').trim();
+    if (!/^W\d+$/.test(w)) return { raw, openalex: '' };
+    const local = byWork.get(w);
+    if (local) return { raw: recordReference(local), openalex: w };
+    if (names[w]) return { raw: names[w], openalex: w };
+    return { raw: w, openalex: w, unresolved: true };
+  };
   const parent = new Map();
   const find = (x) => {
     while (parent.get(x) !== x) {
@@ -110,26 +128,34 @@ export function canonicalReferences(records) {
     if (ra !== rb) parent.set(rb, ra);
   };
   const parsed = records.map((r) =>
-    r.references.map((raw) => {
+    r.references.map((orig) => {
+      const { raw, openalex, unresolved } = readable(orig);
       const p = parseReference(raw);
+      if (unresolved) p.label = `OpenAlex ${openalex}`;
       const keys = referenceKeys(p, raw);
+      if (openalex) keys.push(`oa:${openalex}`);
       keys.forEach(add);
       for (let i = 1; i < keys.length; i++) union(keys[0], keys[i]);
-      return { p, keys, raw };
+      return { p, keys, raw, openalex, unresolved };
     }),
   );
   const info = new Map();
   const perDoc = parsed.map((list) => {
     const ids = new Set();
-    for (const { p, keys, raw } of list) {
+    for (const { p, keys, raw, openalex, unresolved } of list) {
       const id = find(keys[0]);
       ids.add(id);
       const cur = info.get(id);
       // Prefer a label that has a short source (WoS style) and a DOI
-      if (!cur) info.set(id, { label: p.label, doi: p.doi, year: p.year, surname: p.surname, examples: [raw] });
+      if (!cur) info.set(id, { label: p.label, doi: p.doi, year: p.year, surname: p.surname, examples: [raw], openalex, unresolved: !!unresolved });
       else {
+        if (!cur.openalex && openalex) cur.openalex = openalex;
+        if (cur.unresolved && !unresolved) {
+          cur.unresolved = false;
+          cur.label = p.label;
+        }
         if (!cur.doi && p.doi) cur.doi = p.doi;
-        if (p.source && p.source.length < 30 && (!cur.label.includes(',') || cur.label.length > p.label.length)) cur.label = p.label;
+        if (!unresolved && p.source && p.source.length < 30 && (!cur.label.includes(',') || cur.label.length > p.label.length)) cur.label = p.label;
         if (cur.examples.length < 3 && !cur.examples.includes(raw)) cur.examples.push(raw);
       }
     }
@@ -139,8 +165,8 @@ export function canonicalReferences(records) {
 }
 
 /** Co-citation network: two references are linked when the same document cites both. */
-export function coCitation(records, { minCitations = 3, topN = 60, normalization = 'association', resolution = 1, seed = 1, algorithm = 'leiden' } = {}) {
-  const { perDoc, info } = canonicalReferences(records);
+export function coCitation(records, { minCitations = 3, topN = 60, normalization = 'association', resolution = 1, seed = 1, algorithm = 'leiden', names = {} } = {}) {
+  const { perDoc, info } = canonicalReferences(records, { names });
   const g = buildNetwork(perDoc, { minOcc: minCitations, topN, normalization });
   // make labels readable and unique
   const seen = new Map();
@@ -152,17 +178,25 @@ export function coCitation(records, { minCitations = 3, topN = 60, normalization
     return l;
   });
   const byDoi = new Map(records.filter((r) => r.doi).map((r) => [r.doi, r]));
+  const byWork = new Map();
+  for (const r of records) for (const w of [r.extId, ...(r.extIds || [])]) if (w) byWork.set(w, r);
+  // OpenAlex ids still without a name, most cited first, so the screen can offer to look them up
+  const citedCount = new Map();
+  perDoc.forEach((ids) => ids.forEach((x) => citedCount.set(x, (citedCount.get(x) || 0) + 1)));
+  const unresolvedIds = [...info].filter(([, v]) => v.unresolved).sort((a, b) => (citedCount.get(b[0]) || 0) - (citedCount.get(a[0]) || 0)).map(([, v]) => v.openalex);
   const cl = g.labels.length ? clusterNetwork(g, { algorithm, resolution, seed }) : { membership: [], quality: 0, adj: g.adj };
   const { membership, quality } = cl;
   const cent = allCentralities(g.raw);
   const pos = g.labels.length ? forceLayout(cl.adj, { membership, seed }) : [];
   const nodes = g.labels.map((id, i) => {
     const inf = info.get(id) || {};
-    const local = inf.doi ? byDoi.get(inf.doi) : null;
+    const local = (inf.doi ? byDoi.get(inf.doi) : null) || (inf.openalex ? byWork.get(inf.openalex) : null);
     return {
       id: i,
       key: id,
       label: display[i],
+      openalex: inf.openalex || '',
+      unresolved: !!inf.unresolved,
       doi: inf.doi || '',
       year: inf.year,
       inDataset: !!local,
@@ -188,8 +222,21 @@ export function coCitation(records, { minCitations = 3, topN = 60, normalization
     components: new Set(comp).size,
     edges: g.raw.reduce((t, m) => t + m.size, 0) / 2,
     distinctReferences: info.size,
+    unresolvedIds,
+    unresolvedShown: nodes.filter((n) => n.unresolved).length,
     citingDocuments: perDoc.filter((x) => x.length).length,
   };
+}
+
+/** A record written as a Web of Science style reference, so a cited work in the dataset gets a readable label. */
+export function recordReference(r) {
+  const out = [(r.authors[0] || 'ANON').trim()];
+  if (r.year) out.push(String(r.year));
+  if (r.source) out.push(String(r.source).toUpperCase());
+  if (r.volume) out.push(`V${r.volume}`);
+  if (r.pages) out.push(`P${String(r.pages).split(/[-–]/)[0]}`);
+  if (r.doi) out.push(`DOI ${r.doi}`);
+  return out.join(', ');
 }
 
 /** Short label for a record: first author surname and year. */
