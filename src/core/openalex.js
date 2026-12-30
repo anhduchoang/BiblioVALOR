@@ -115,10 +115,12 @@ const shortId = (s) => (String(s || '').match(/W\d+/) || [''])[0];
 
 /** A Web of Science style reference string, so cited works get readable labels: "SURNAME I, 2019, SOURCE, V12, P34, DOI 10.x". */
 export function referenceString(w) {
-  const a = w.authorships?.[0]?.author?.display_name || '';
+  const a = w.authorships?.[0]?.author?.display_name || w.authorships?.[0]?.raw_author_name || '';
   const parts = a.trim().split(/\s+/).filter(Boolean);
-  const surname = parts.length ? parts[parts.length - 1].toUpperCase() : 'ANON';
-  const initials = parts.slice(0, -1).map((p) => p[0]?.toUpperCase() || '').join('');
+  // with no author, the start of the title stands in, so the work is still recognisable
+  const title = String(w.display_name || w.title || '').replace(/[,;]/g, ' ').split(/\s+/).filter(Boolean).slice(0, 5).join(' ').toUpperCase();
+  const surname = parts.length ? parts[parts.length - 1].toUpperCase() : title ? `${title}…` : 'ANON';
+  const initials = parts.length ? parts.slice(0, -1).map((p) => p[0]?.toUpperCase() || '').join('') : '';
   const out = [`${surname}${initials ? ' ' + initials : ''}`];
   if (w.publication_year) out.push(String(w.publication_year));
   const src = w.primary_location?.source?.display_name;
@@ -153,7 +155,7 @@ export async function lookupWorkNames(ids, conn, fetchFn, { signal, onProgress }
   const map = {};
   for (let i = 0; i < want.length; i += 50) {
     const part = want.slice(i, i + 50);
-    const url = worksUrl({ extraFilter: `openalex:${part.join('|')}` }, conn, { perPage: 50, cursor: '', select: 'id,doi,publication_year,authorships,primary_location,biblio' });
+    const url = worksUrl({ extraFilter: `openalex:${part.join('|')}` }, conn, { perPage: 50, cursor: '', select: 'id,doi,display_name,publication_year,authorships,primary_location,biblio' });
     const data = await getJson(url, fetchFn, signal);
     for (const w of data.results || []) map[shortId(w.id)] = referenceString(w);
     onProgress?.(Math.min(i + 50, want.length), want.length);

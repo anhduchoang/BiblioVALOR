@@ -4,7 +4,7 @@
 
 ## What it does
 
-The Settings screen holds the project file buttons, the chart colours, and the optional connections to outside services: OpenAlex (search and import records) and an AI model (polish the wording of the methods text). BiblioVALOR runs on your computer and works fully offline. Each connection stays off until you turn it on here.
+The Settings screen holds the project file buttons, the chart colours, and the optional connections to outside services: OpenAlex (search and import records), names of cited works, and an AI model (polish the wording of the methods text). BiblioVALOR runs on your computer and works fully offline. The search and AI connections stay off until you turn them on here. The lookup of names of cited works is on, because it sends only public OpenAlex IDs; you can turn it off.
 
 ## Project file
 
@@ -26,6 +26,12 @@ OpenAlex is a free, open index of scholarly works. When this is on, the [Upload]
 
 Searches go from your computer to api.openalex.org only when you press Count or Import on the Upload screen.
 
+## Names of cited works (OpenAlex)
+
+OpenAlex lists the works a paper cites by ID (such as W2115375295), not by author and year. With **Look up names of cited works automatically** ticked, the [co-citation](co-citation.md) screen looks up the authors and years of the cited works it shows, so the map is labelled by name. Only those IDs go to api.openalex.org, never your records. If you filled in an email or key in the OpenAlex card, the lookup uses them too. The names are kept with your project, so each ID is looked up once.
+
+Untick it to keep everything on your computer. The co-citation map then shows **OpenAlex W…** labels, with a **Look up names now** button for a one-off lookup.
+
 ## AI writing assistant (optional)
 
 The [Report](report.md) screen always writes the methods text itself, offline. If you set up a model here, it can also polish that text. Only the methods text is sent, never your records.
@@ -46,17 +52,19 @@ The last card summarises what is sent where, given your current settings:
 
 - Your files and records stay in this browser, in its storage and in the project files you save.
 - With OpenAlex on, your search terms and filters go to api.openalex.org when you press Count or Import.
+- With names of cited works on, the OpenAlex IDs of the cited works shown on the co-citation map go to api.openalex.org.
 - With the AI assistant on, the methods text (not the records) goes to the service you chose when you press Polish.
 - Keys are kept only in this browser, outside the saved work and project files.
 
-**Turn off and forget all connections** switches both off and deletes their settings and keys from this browser.
+**Turn off and forget all connections** switches all three off and deletes their settings and keys from this browser.
 
 ## Defaults
 
 | Setting | Default |
 | --- | --- |
 | Chart colours | BiblioVALOR |
-| OpenAlex | Off |
+| OpenAlex search | Off |
+| Names of cited works | On |
 | AI model | Off; service Claude; remember key on |
 
 ## Cautions

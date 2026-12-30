@@ -33,6 +33,7 @@ export function emptyState() {
     policy: { name: '', map: {}, table: null, measure: '' },
     coded: { name: '', text: '' },
     refNames: {}, // OpenAlex work id -> reference string, looked up so cited works show author and year
+    refNamesMissing: [], // OpenAlex ids that the lookup did not find, so they are not asked again
     reference: { name: '', text: '' },
     settings: {
       coword: { ...DEFAULT_NETWORK },

@@ -8,7 +8,7 @@ import { coCitation, historiograph, bibliographicCoupling, COUPLING_UNITS } from
 import { countryCollaboration } from '../core/social.js';
 import { toGexf } from '../core/export.js';
 import { lookupWorkNames } from '../core/openalex.js';
-import { openAlexConfig } from './connections.js';
+import { citedNamesConfig } from './connections.js';
 import { thematicMap, clusterColor, signedScatter, evolutionChart, historiographChart, scatter } from './charts.js';
 import { networkView } from './netview.js';
 import { CLUSTERING_METHODS } from '../core/network/leiden.js';
@@ -124,8 +124,9 @@ export function viewCocitation(go) {
   const s = store.state.settings.cocitation;
   const upd = setter('cocitation', 'cocitation', go);
   const names = (store.state.refNames ||= {});
-  const res = memo('cocitation:' + JSON.stringify(s) + ':' + Object.keys(names).length, () => coCitation(recs, { ...s, names }));
-  const lookupCard = res.unresolvedIds.length ? namesCard(res, go) : null;
+  const missing = store.state.refNamesMissing || [];
+  const res = memo('cocitation:' + JSON.stringify(s) + ':' + Object.keys(names).length + ':' + missing.length, () => coCitation(recs, { ...s, names, missing }));
+  const lookupCard = res.unresolvedShown ? namesCard(res, go) : null;
   const withRefs = recs.filter((r) => r.references.length).length;
   const info = h('div', { class: 'nodeinfo muted' }, 'Click a node to see its numbers.');
   return h('div', {},
@@ -147,28 +148,49 @@ export function viewCocitation(go) {
   );
 }
 
-// OpenAlex lists cited works by id. Those in the dataset get their names from their own record; for the
-// rest, this card looks the names up on OpenAlex (only when the user has turned OpenAlex on in Settings).
-const LOOKUP_MAX = 1000;
+// OpenAlex lists cited works by id. Those in the dataset get their names from their own record; the ids
+// shown on the map are looked up on OpenAlex by themselves (unless the user turned that off in Settings),
+// once each, and kept with the project. Ids OpenAlex does not return are remembered so they are not asked again.
+let lookupRunning = '';
 function namesCard(res, go) {
-  const conn = openAlexConfig();
-  const n = res.unresolvedIds.length;
+  const missing = new Set(store.state.refNamesMissing || []);
+  const want = res.nodes.filter((n) => n.unresolved && !missing.has(n.openalex)).map((n) => n.openalex);
+  const notFound = res.nodes.filter((n) => n.unresolved && missing.has(n.openalex)).length;
+  if (!want.length && !notFound) return null;
+  const conn = citedNamesConfig();
   const status = h('p', { class: 'muted small', role: 'status' });
-  const intro = h('p', {}, `${res.unresolvedShown} of the ${res.nodes.length} works on the map, and ${n.toLocaleString()} cited works in all, are known only by their OpenAlex id (such as ${res.unresolvedIds[0]}), because they are not in your data. `,
-    conn ? `Look up their authors and years on OpenAlex to label them by name. The ${Math.min(n, LOOKUP_MAX).toLocaleString()} most cited are looked up; only the ids are sent.` : 'Turn on OpenAlex in Settings to look up their authors and years. Until then they are labelled "OpenAlex W…".');
-  const btn = conn ? h('button', { class: 'btn small primary', onclick: async () => {
-    btn.disabled = true;
+  const run = async (ids, btn) => {
+    const key = ids.join('|');
+    if (lookupRunning === key) return;
+    lookupRunning = key;
+    if (btn) btn.disabled = true;
+    status.textContent = `Looking up the names of ${ids.length} cited works on OpenAlex…`;
     try {
-      const got = await lookupWorkNames(res.unresolvedIds.slice(0, LOOKUP_MAX), conn, (u, i) => fetch(u, i), { onProgress: (a, b) => (status.textContent = `Looking up ${a} of ${b}…`) });
-      Object.assign(store.state.refNames ||= {}, got);
+      const got = await lookupWorkNames(ids, conn || {}, (u, i) => fetch(u, i), { onProgress: (a, b) => (status.textContent = `Looking up names on OpenAlex: ${a} of ${b}…`) });
+      Object.assign((store.state.refNames ||= {}), got);
+      store.state.refNamesMissing = [...new Set([...(store.state.refNamesMissing || []), ...ids.filter((id) => !got[id])])];
       store.save();
-      go('cocitation');
+      if (location.hash.slice(1).startsWith('cocitation')) go('cocitation');
     } catch (err) {
-      status.textContent = err.message;
-      btn.disabled = false;
+      status.textContent = `The names could not be looked up (${err.message}). The works keep their OpenAlex ids; try again when you are online.`;
+      if (btn) btn.disabled = false;
+    } finally {
+      lookupRunning = '';
     }
-  } }, 'Look up names on OpenAlex') : h('button', { class: 'btn small ghost', onclick: () => go('settings') }, 'Set it up in Settings');
-  return card('Cited works without names', intro, h('div', { class: 'row' }, btn), status);
+  };
+  if (want.length && conn) {
+    setTimeout(() => run(want), 0);
+    return card('Names of cited works',
+      h('p', { class: 'muted' }, `${want.length} of the works on the map are listed only by OpenAlex id. Their authors and years are being looked up on OpenAlex; only the ids are sent. You can turn this off in Settings.`),
+      status);
+  }
+  if (want.length) {
+    const btn = h('button', { class: 'btn small primary', onclick: () => run(want, btn) }, 'Look up names now');
+    return card('Names of cited works',
+      h('p', {}, `${want.length} of the works on the map are listed only by OpenAlex id, because looking up names is turned off in Settings. They are labelled "OpenAlex W…".`),
+      h('div', { class: 'row' }, btn, h('button', { class: 'btn small ghost', onclick: () => go('settings') }, 'Settings')), status);
+  }
+  return card('Names of cited works', h('p', { class: 'muted small' }, `${notFound} of the works on the map were not found on OpenAlex, so they keep their id and are marked "not found".`));
 }
 
 export function viewHistoriograph(go) {

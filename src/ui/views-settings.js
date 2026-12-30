@@ -49,6 +49,13 @@ export function viewSettings(go) {
     oaStatus,
   );
 
+  // Names of cited works
+  const names = conn.citedNames;
+  const namesCard = card('Names of cited works (OpenAlex)',
+    h('p', {}, 'OpenAlex lists the works a paper cites by id (such as W2115375295), not by author and year. When this is on, the co-citation screen looks up the authors and years of the cited works it shows, so the map is labelled by name. Only those ids go to api.openalex.org, never your records. The names are kept with your project, so each id is looked up once.'),
+    tick('Look up names of cited works automatically', names.enabled, (v) => { names.enabled = v; save(); go('settings'); }),
+  );
+
   // AI
   const ai = conn.ai;
   const d = AI_DEFAULTS[ai.provider] || AI_DEFAULTS.anthropic;
@@ -88,11 +95,13 @@ export function viewSettings(go) {
       projectButtons(() => go('upload'))),
     paletteCard,
     oaCard,
+    namesCard,
     aiCard,
     card('What leaves this computer',
       h('ul', {},
         h('li', {}, 'Your files and records stay in this browser. Work is saved in the browser\'s storage and in project files you save.'),
-        h('li', {}, oa.enabled ? 'OpenAlex is on: your search terms and filters go to api.openalex.org when you press Count or Import.' : 'OpenAlex is off.'),
+        h('li', {}, oa.enabled ? 'OpenAlex is on: your search terms and filters go to api.openalex.org when you press Count or Import.' : 'OpenAlex search is off.'),
+        h('li', {}, names.enabled ? 'Names of cited works: the OpenAlex ids of cited works shown on the co-citation map go to api.openalex.org, to get their authors and years.' : 'Looking up names of cited works is off.'),
         h('li', {}, ai.enabled ? `The AI assistant is on: the methods text (not the records) goes to ${ai.provider === 'anthropic' ? 'Anthropic' : ai.endpoint || d.endpoint} when you press Polish.` : 'The AI assistant is off.'),
         h('li', {}, 'Keys are kept only in this browser, outside the saved work and project files.'),
       ),

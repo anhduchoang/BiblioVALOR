@@ -37,16 +37,24 @@ Web of Science and Scopus write references differently, and authors cite the sam
 OpenAlex lists cited works by ID (for example W2115375295), not by author and year. The app gives each one a name in this order:
 
 1. If the cited work is also in your data, its own record gives the first author, year and source.
-2. If you have looked it up, the name OpenAlex returned is used.
-3. Otherwise the map shows it as **OpenAlex W…**, and the card **Cited works without names** says how many there are.
+2. Otherwise the app looks it up on OpenAlex by itself when the map opens, and labels it by first author, year and journal, such as GRANTHAM-MCGREGOR S (2007), THE LANCET. The card **Names of cited works** shows the progress, and the map redraws when the names arrive, usually within a few seconds.
 
-On that card, **Look up names on OpenAlex** sends the IDs of the 1,000 most cited unnamed works to OpenAlex and labels them by first author and year. Only the IDs are sent. It needs OpenAlex turned on in [Settings](settings.md); the names are kept with your project. A work OpenAlex does not return keeps its ID. Groups listed as authors, such as a task force or a committee, keep their whole name.
+Only the IDs of the works on the map go to api.openalex.org, never your records, and no key or setting is needed. The names are kept with your project, so each ID is looked up once, also when you change the number of works shown. Some details:
+
+- A cited work with no author is named by the first words of its title.
+- Groups listed as authors, such as a task force or a committee, keep their whole name.
+- A work that OpenAlex does not return keeps its ID and is marked **(not found)**.
+- If you are offline, the works keep their IDs and the card says so; open the map again when you are online.
+
+To keep everything on your computer, untick **Look up names of cited works automatically** in [Settings](settings.md). The map then shows **OpenAlex W…** labels, and the card has a **Look up names now** button for a one-off lookup.
+
+On the 5,714-record OpenAlex file we tested, 35 of the 60 works on the map were IDs at first; after the lookup, all 60 had names. With 100 works shown, all 100 did.
 
 ## Example: the open sample
 
 All 1,834 documents have reference lists, with 53,284 distinct cited works. With the defaults, 60 works are shown in 3 clusters.
 
-In the open sample the references are OpenAlex IDs, so the map's labels are IDs. The most co-cited works are:
+In the open sample the references are OpenAlex IDs, which the app turns into names as described above. The most co-cited works are:
 
 | OpenAlex ID | Work | Cited by |
 | --- | --- | --- |
@@ -55,7 +63,7 @@ In the open sample the references are OpenAlex IDs, so the map's labels are IDs.
 | W1729856091 | Coffield et al. (2004), Learning styles and pedagogy in post-16 learning: a systematic and critical review | 207 |
 | W2566218372 | Kirschner (2016), Stop propagating the learning styles myth (also in the dataset) | 125 |
 
-Pashler et al. is cited by every document, because the sample was built from the papers that cite it. Works that are in the sample, such as Kirschner (2016), are labelled by author and year straight away. For the rest, press **Look up names on OpenAlex** (see above), or import from OpenAlex through the Upload screen with **Look up the 300 most cited references** ticked.
+Pashler et al. is cited by every document, because the sample was built from the papers that cite it. Works that are in the sample, such as Kirschner (2016), are labelled by author and year straight away; the rest are named by the OpenAlex lookup.
 
 ## Cautions
 

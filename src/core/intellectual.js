@@ -100,7 +100,8 @@ function referenceKeys(p, raw) {
  * Give every cited reference a canonical id, joining spellings that share a DOI or an
  * author-year-volume-page key (so a WoS and a Scopus form of the same work meet).
  */
-export function canonicalReferences(records, { names = {} } = {}) {
+export function canonicalReferences(records, { names = {}, missing = [] } = {}) {
+  const notFound = new Set(missing);
   // OpenAlex lists cited works by id (W123). Write each id as a readable reference when we can:
   // from the work's own record if it is in the dataset, else from names looked up on OpenAlex.
   const byWork = new Map();
@@ -131,7 +132,7 @@ export function canonicalReferences(records, { names = {} } = {}) {
     r.references.map((orig) => {
       const { raw, openalex, unresolved } = readable(orig);
       const p = parseReference(raw);
-      if (unresolved) p.label = `OpenAlex ${openalex}`;
+      if (unresolved) p.label = `OpenAlex ${openalex}${notFound.has(openalex) ? ' (not found)' : ''}`;
       const keys = referenceKeys(p, raw);
       if (openalex) keys.push(`oa:${openalex}`);
       keys.forEach(add);
@@ -165,8 +166,8 @@ export function canonicalReferences(records, { names = {} } = {}) {
 }
 
 /** Co-citation network: two references are linked when the same document cites both. */
-export function coCitation(records, { minCitations = 3, topN = 60, normalization = 'association', resolution = 1, seed = 1, algorithm = 'leiden', names = {} } = {}) {
-  const { perDoc, info } = canonicalReferences(records, { names });
+export function coCitation(records, { minCitations = 3, topN = 60, normalization = 'association', resolution = 1, seed = 1, algorithm = 'leiden', names = {}, missing = [] } = {}) {
+  const { perDoc, info } = canonicalReferences(records, { names, missing });
   const g = buildNetwork(perDoc, { minOcc: minCitations, topN, normalization });
   // make labels readable and unique
   const seen = new Map();
@@ -230,7 +231,9 @@ export function coCitation(records, { minCitations = 3, topN = 60, normalization
 
 /** A record written as a Web of Science style reference, so a cited work in the dataset gets a readable label. */
 export function recordReference(r) {
-  const out = [(r.authors[0] || 'ANON').trim()];
+  // with no author, the start of the title stands in, so the work is still recognisable
+  const title = String(r.title || '').replace(/[,;]/g, ' ').split(/\s+/).filter(Boolean).slice(0, 5).join(' ').toUpperCase();
+  const out = [(r.authors[0] || (title ? `${title}…` : 'ANON')).trim()];
   if (r.year) out.push(String(r.year));
   if (r.source) out.push(String(r.source).toUpperCase());
   if (r.volume) out.push(`V${r.volume}`);

@@ -4,6 +4,8 @@ const KEY = 'bibliovalor-connections-v1';
 
 const DEFAULTS = {
   openalex: { enabled: false, email: '', apiKey: '' },
+  // Names of cited works listed only by OpenAlex id: looked up by default, since only public ids are sent
+  citedNames: { enabled: true },
   ai: { enabled: false, provider: 'anthropic', endpoint: '', model: '', apiKey: '', remember: true },
 };
 
@@ -14,7 +16,7 @@ export function getConnections() {
   try {
     saved = JSON.parse(localStorage.getItem(KEY) || '{}');
   } catch {}
-  const c = { openalex: { ...DEFAULTS.openalex, ...(saved.openalex || {}) }, ai: { ...DEFAULTS.ai, ...(saved.ai || {}) } };
+  const c = { openalex: { ...DEFAULTS.openalex, ...(saved.openalex || {}) }, citedNames: { ...DEFAULTS.citedNames, ...(saved.citedNames || {}) }, ai: { ...DEFAULTS.ai, ...(saved.ai || {}) } };
   if (memoryOnly && !c.ai.remember) c.ai.apiKey = memoryOnly;
   return c;
 }
@@ -33,8 +35,16 @@ export function setConnections(c) {
 export function forgetConnections() {
   memoryOnly = null;
   try {
-    localStorage.removeItem(KEY);
+    // "turn off" includes the name lookup, which is otherwise on by default
+    localStorage.setItem(KEY, JSON.stringify({ citedNames: { enabled: false } }));
   } catch {}
+}
+
+/** Settings for looking up names of cited OpenAlex works, or null when the user turned it off. */
+export function citedNamesConfig() {
+  const c = getConnections();
+  if (!c.citedNames.enabled) return null;
+  return { email: c.openalex.email, apiKey: c.openalex.apiKey };
 }
 
 export const AI_PROVIDERS = [
