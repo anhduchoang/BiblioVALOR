@@ -36,14 +36,17 @@ To take a file out, press **Remove** on its card.
 | Dimensions | CSV | Export › Bibliographic mapping or full CSV | Fields of research, references (when exported), affiliations, citations; no author keywords |
 | OpenAlex | CSV or JSON | Use Export > CSV on openalex.org (the labelled columns such as Title, Author, Year, Cites and Work ID, or the older API column names; a copy saved from a spreadsheet with semicolons also works), or save API results as JSON | Keywords, topics, referenced works (as OpenAlex IDs), institutions, citations |
 | Other | BibTeX | Any BibTeX file, for example from Zotero or Google Scholar | Whatever fields the file holds; often no references or citation counts |
+| Web of Science | Excel (.xls) | Export › Excel | Author keywords, Keywords Plus, addresses, citations; cited references often empty |
 | Any of the above | Excel workbook (.xlsx) | Open the CSV export in Excel or Numbers and save as .xlsx | The same fields as the CSV |
 | Other | CSV or tab-separated table | Any table with a title column and a year or author column, for example a Zotero CSV | The fields its columns hold, matched by name (see below) |
 
 Exports saved from a spreadsheet with semicolons, and files with or without a byte-order mark, are read the same way.
 
-### Excel workbooks (.xlsx)
+### Excel workbooks (.xlsx and .xls)
 
-An export opened in Excel or Numbers and saved as .xlsx can be uploaded as it is. The app reads the first sheet, starting at the header row, so a title row that Numbers puts above the header is skipped. Older .xls files and .numbers files are not read: save them as .xlsx or CSV first. Numbers turn values such as ISSNs into numbers and can drop a leading zero; the CSV straight from the database keeps them as they were.
+An export opened in Excel or Numbers and saved as .xlsx can be uploaded as it is, and so can an older .xls file, such as the Excel export of Web of Science. The app reads the first sheet, starting at the header row, so a title row that Numbers puts above the header is skipped. Files saved in Numbers' own format (.numbers) are not read: save them as .xlsx or CSV first.
+
+The Web of Science Excel export is read by its column names. Citations come from **Times Cited, WoS Core**, as in the plain-text export, and countries from **Addresses**. Its **Cited References** column is often empty, so use the plain-text export (Full record and cited references) for co-citation, coupling and the historiograph. Numbers turn values such as ISSNs into numbers and can drop a leading zero; the CSV straight from the database keeps them as they were.
 
 ### Columns matched by name
 

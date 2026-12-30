@@ -12,7 +12,7 @@ Always, after uploading. Even a single export can contain duplicates, and two da
 
 ## How duplicates are found
 
-1. **Same DOI.** Records with the same DOI are merged.
+1. **Same DOI.** Records with the same DOI are merged. Records from the same database with the same record id (Web of Science UT, Scopus EID, OpenAlex work id or PMID) are merged too, so two exports of one search, such as a Web of Science text file and its Excel export, meet even where DOIs are missing.
 2. **Same or very similar title.** For records published within one year of each other, titles are compared after normalising case, accents and punctuation, using the similarity of their three-letter sequences (Dice coefficient). Titles of very different length are not compared.
    - A pair is merged automatically when the titles are at least 95% similar and the first author's surname and the year are the same, or when the titles are identical and the first author's surname is the same.
    - A pair whose titles are at least 85% similar but that does not meet those rules goes to **Pairs to review**. It is merged only if you accept it.

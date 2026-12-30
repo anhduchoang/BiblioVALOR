@@ -49,6 +49,18 @@ export function mergeRecords(records, opts = {}) {
     } else byDoi.set(r.doi, i);
   });
 
+  // Step 1b: the database's own record id (WoS UT, Scopus EID, OpenAlex work id, PMID). Two exports
+  // of one database, such as a WoS text file and its Excel export, share these even where DOIs are missing.
+  const byExt = new Map();
+  records.forEach((r, i) => {
+    if (!r.extId) return;
+    const key = `${r.db}|${String(r.extId).toUpperCase()}`;
+    if (byExt.has(key)) {
+      uf.union(byExt.get(key), i);
+      if (!how.has(i)) how.set(i, 'id');
+    } else byExt.set(key, i);
+  });
+
   // DOIs held by each group so far (keyed by union-find root)
   const groupDois = new Map();
   records.forEach((r, i) => {

@@ -9,7 +9,8 @@ import { splitList, toInt } from '../util.js';
 /** Column names each field can come from, in order of preference. Compared without case, spaces or punctuation. */
 export const FIELD_ALIASES = {
   title: ['title', 'article title', 'document title', 'ti', 'display_name', 'work title', 'item title', 'publication title of the item'],
-  authors: ['author full names', 'authors', 'author', 'author/s', 'au', 'af', 'author names', 'author_names', 'authorships.author.display_name', 'creators', 'creator'],
+  // the short form first: it matches what WoS plain text (AU) and Scopus give, so records from two exports meet
+  authors: ['authors', 'au', 'author', 'author/s', 'author full names', 'af', 'author names', 'author_names', 'authorships.author.display_name', 'creators', 'creator'],
   year: ['year', 'publication year', 'publication_year', 'py', 'pubyear', 'pub year', 'year published', 'date', 'publication date', 'publication_date', 'date published', 'issued'],
   source: ['source title', 'source', 'journal', 'journal title', 'so', 'publication title', 'publication', 'journal/book', 'container title', 'source_display_name', 'primary_location.source.display_name', 'anthology title', 'venue'],
   doi: ['doi', 'di', 'digital object identifier'],
@@ -17,8 +18,9 @@ export const FIELD_ALIASES = {
   authorKeywords: ['author keywords', 'keywords', 'keyword', 'de', 'manual tags', 'tags', 'subject', 'keywords.display_name'],
   indexKeywords: ['index keywords', 'keywords plus', 'id', 'mesh terms', 'mesh', 'concept', 'concepts', 'topic', 'topics', 'fields of study', 'fields of research', 'automatic tags', 'topics.display_name', 'concepts.display_name'],
   references: ['references', 'cited references', 'cr', 'cites', 'referenced_works', 'reference list', 'works cited'],
-  tc: ['cited by', 'times cited', 'citation count', 'citations', 'tc', 'cited_by_count', 'scholarly citation count', 'citing works count', 'times cited, all databases', 'z9'],
-  affiliations: ['affiliations', 'affiliation', 'c1', 'institution', 'institutions', 'authors affiliations', 'author affiliations', 'addresses', 'authorships.institutions.display_name'],
+  tc: ['cited by', 'times cited', 'times cited, wos core', 'citation count', 'citations', 'tc', 'cited_by_count', 'scholarly citation count', 'citing works count', 'times cited, all databases', 'z9'],
+  // Web of Science's "Addresses" (C1) names the country; its "Affiliations" column holds institution names only
+  affiliations: ['c1', 'addresses', 'affiliations', 'affiliation', 'institution', 'institutions', 'authors affiliations', 'author affiliations', 'authorships.institutions.display_name'],
   docType: ['document type', 'type', 'publication type', 'item type', 'dt', 'pt'],
   language: ['language', 'language of original document', 'la'],
   volume: ['volume', 'vl', 'biblio.volume'],
@@ -70,7 +72,8 @@ export function parseRecordTable(text, file = '', db = 'Table') {
   const get = (r, f) => (mapping[f] ? r[mapping[f]] ?? '' : '');
   const seps = {};
   for (const f of ['authors', 'authorKeywords', 'indexKeywords', 'references', 'affiliations', 'country']) seps[f] = listSeparator(rows.map((r) => get(r, f)));
-  const list = (r, f) => splitList(get(r, f), seps[f]);
+  // "[Doe, J; Tran, M] Example Univ, Hanoi, Vietnam" (WoS addresses): the bracketed author names go
+  const list = (r, f) => splitList(f === 'affiliations' ? String(get(r, f)).replace(/\[[^\]]*\]\s*/g, '') : get(r, f), seps[f]);
   const records = rows
     .filter((r) => get(r, 'title'))
     .map((r) => {

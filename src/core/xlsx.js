@@ -103,7 +103,11 @@ const csvCell = (v) => (/[",\n\r]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v);
  * nearly empty (Numbers puts the sheet name in the first row) are left out.
  */
 export async function xlsxToCsv(buf) {
-  const rows = await readXlsx(buf);
+  return rowsToCsv(await readXlsx(buf));
+}
+
+/** Rows as CSV text, from the header row on (the first of the top rows with at least three filled cells). */
+export function rowsToCsv(rows) {
   const filled = (r) => r.filter((x) => String(x).trim()).length;
   let start = rows.findIndex((r, i) => i < 20 && filled(r) >= 3);
   if (start < 0) start = 0;

@@ -45,7 +45,7 @@ test('Web of Science tab-delimited, and a copy saved as CSV with full column nam
   const full = ['Publication Type', 'Authors', 'Author Full Names', 'Article Title', 'Source Title', 'Language', 'Document Type', 'Author Keywords', 'Keywords Plus', 'Abstract', 'Addresses', 'Cited References', 'Times Cited, WoS Core', 'Times Cited, All Databases', 'Publication Year', 'Volume', 'Start Page', 'DOI', 'UT (Unique WOS ID)'];
   const res = parseFile(table(full, [wosRow(1), wosRow(2)]), 'savedrecs.csv');
   check(res, { format: 'table', label: 'WoS as CSV' });
-  assert.equal(res.records[0].tc, 4);
+  assert.equal(res.records[0].tc, 3); // WoS Core, as TC in the plain-text export
   assert.equal(res.records[0].extId, 'WOS:000001');
 });
 

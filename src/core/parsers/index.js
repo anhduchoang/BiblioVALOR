@@ -84,7 +84,11 @@ export function parseFile(text, fileName = '', forcedFormat = null) {
       warnings.push(`The usual ${def.label} columns were not all found, so columns were matched by name: ${describeMapping(alt.mapping)}. Please check that the fields look right.`);
     } else if (!records.length && header.length) warnings.push(`Column names found: ${header.slice(0, 15).join(', ')}${header.length > 15 ? ', …' : ''}.`);
   }
-  if (usedFormat === 'table' && format === 'table') warnings.push(`Columns matched by name: ${describeMapping(mapColumns(headerOf(text)))}.`);
+  if (usedFormat === 'table' && format === 'table') {
+    const db = guessDatabase(headerOf(text));
+    if (db !== 'Table') label = `${DB_NAMES[db] || db} table (columns matched by name)`;
+    warnings.push(`Columns matched by name: ${describeMapping(mapColumns(headerOf(text)))}.`);
+  }
   const n = records.length;
   const share = (fn) => (n ? records.filter(fn).length / n : 0);
   if (!n) warnings.push('No records were found in this file.');
@@ -102,6 +106,7 @@ export function parseFile(text, fileName = '', forcedFormat = null) {
   return { format: usedFormat, label, records, warnings };
 }
 
+const DB_NAMES = { WoS: 'Web of Science', Scopus: 'Scopus', Lens: 'Lens.org', Dimensions: 'Dimensions', OpenAlex: 'OpenAlex', PubMed: 'PubMed' };
 const FIELD_NAMES = { title: 'title', authors: 'authors', year: 'year', source: 'source', doi: 'DOI', abstract: 'abstract', authorKeywords: 'author keywords', indexKeywords: 'index keywords', references: 'references', tc: 'citations', affiliations: 'affiliations', docType: 'document type', id: 'record id' };
 function describeMapping(m) {
   return Object.entries(FIELD_NAMES).filter(([f]) => m[f]).map(([f, name]) => `${name} from "${m[f]}"`).join('; ') || 'none';
