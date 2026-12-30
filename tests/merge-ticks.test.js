@@ -65,7 +65,7 @@ test('a record that is not real can be removed from a pair, counted, and restore
   const pair = before.reviewPairs[0];
   const read = before.report.read;
   let nodes = render();
-  button(nodes, 'Remove right (not real)').click();
+  button(nodes, 'Remove right').click();
   assert.deepEqual(d.removed, [pair.b.uid]);
   const after = merged();
   assert.equal(after.report.read, read, 'records read still counts every record');
